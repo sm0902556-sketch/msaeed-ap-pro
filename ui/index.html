@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="ui-ver" content="300">
+<script>(function(){try{var m=localStorage.getItem('ms_theme');m=m?JSON.parse(m):'auto';var l=m==='light'||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);if(l)document.documentElement.setAttribute('data-theme','light')}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>M saeed AP Pro</title>
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:600;src:url(fonts/cairo-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:800;src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+
+/* ===== THEME: dark (default) ===== */
+:root{
+  --bg:#0B0A12;--bg2:#13111F;--card:#171427;--field:#0F0D1B;--line:#262038;--line2:#362E50;
+  --tx:#EEEAF9;--tx2:#DCD3FF;--mut:#9C94B8;--dim:#625A80;
+  --cy:#A78BFA;--cy2:#7C3AED;--cyT:rgba(167,139,250,.13);--cyB:rgba(167,139,250,.55);
+  --gr:#A3E635;--grT:rgba(163,230,53,.10);--grB:rgba(163,230,53,.5);
+  --rd:#FB7185;--rdT:rgba(251,113,133,.10);
+  --am:#FBBF24;--amT:rgba(251,191,36,.10);--amB:rgba(251,191,36,.45);--amTx:#FDE68A;
+  --gold:#F0ABFC;--gold2:#C026D3;
+  --hdr:rgba(11,10,18,.82);--ov:rgba(4,3,10,.72);--toast:#211C36;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.32);
+  --onCy:#FFFFFF;--term:#07060D;
+  --swOff:#3A1622;--swOffB:#5E2335;--swOn:#24330E;--swOnB:#4D7C0F;
+  --glow1:rgba(124,58,237,.22);--glow2:rgba(192,38,211,.14);
+  --b5:#38BDF8;--b5T:rgba(56,189,248,.10);--b5B:rgba(56,189,248,.6);--b24:#FB923C;--b24T:rgba(251,146,60,.10);--b24B:rgba(251,146,60,.6);
+  --grad:linear-gradient(135deg,#7C3AED 0%,#C026D3 100%);--grad2:linear-gradient(135deg,#A3E635,#65A30D);
+  color-scheme:dark;
+}
+/* ===== THEME: light ===== */
+html[data-theme=light]{
+  --bg:#F6F4FC;--bg2:#F9F8FE;--card:#FFFFFF;--field:#FFFFFF;--line:#E7E3F3;--line2:#D4CDE8;
+  --tx:#1A1530;--tx2:#3B1F7A;--mut:#635C80;--dim:#A39CBE;
+  --cy:#7C3AED;--cy2:#5B21B6;--cyT:rgba(124,58,237,.08);--cyB:rgba(124,58,237,.5);
+  --gr:#4D7C0F;--grT:rgba(101,163,13,.10);--grB:rgba(101,163,13,.5);
+  --rd:#E11D48;--rdT:rgba(225,29,72,.07);
+  --am:#B45309;--amT:rgba(217,119,6,.09);--amB:rgba(217,119,6,.45);--amTx:#92400E;
+  --gold:#A21CAF;--gold2:#701A75;
+  --hdr:rgba(255,255,255,.88);--ov:rgba(26,21,48,.42);--toast:#1A1530;
+  --shadow:0 1px 2px rgba(26,21,48,.05),0 8px 22px rgba(26,21,48,.07);
+  --onCy:#FFFFFF;--term:#0D0B16;
+  --swOff:#FDE8EE;--swOffB:#F7B4C6;--swOn:#ECFCCB;--swOnB:#A3E635;
+  --glow1:rgba(124,58,237,.08);--glow2:rgba(192,38,211,.06);
+  --b5:#0369A1;--b5T:rgba(3,105,161,.07);--b5B:rgba(3,105,161,.55);--b24:#C2410C;--b24T:rgba(194,65,12,.07);--b24B:rgba(194,65,12,.5);
+  --grad:linear-gradient(135deg,#7C3AED 0%,#C026D3 100%);--grad2:linear-gradient(135deg,#84CC16,#4D7C0F);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,system-ui,"Segoe UI",Tahoma,sans-serif;font-size:15px}
+body{padding-bottom:150px;background:radial-gradient(1100px 480px at 100% -10%,var(--glow1) 0%,transparent 60%),radial-gradient(900px 400px at -20% 0%,var(--glow2) 0%,transparent 55%),var(--bg);min-height:100vh;transition:background-color .25s,color .25s}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* header (mobile) */
+header{position:sticky;top:0;z-index:20;background:var(--hdr);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;box-shadow:0 6px 18px rgba(124,58,237,.35);flex:none}
+.brand h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.2px}
+.brand .sub{font-size:12px;color:var(--mut);margin-top:-2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim);display:inline-block;flex:none}
+.dot.on{background:var(--gr);box-shadow:0 0 8px var(--gr)}
+.conn{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);border:1px solid var(--line2);padding:4px 10px;border-radius:20px;max-width:40%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.thm{width:36px;height:36px;border-radius:11px;border:1px solid var(--line2);background:var(--bg2);display:grid;place-items:center;color:var(--tx);flex:none;padding:0}
+.thm svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs{display:flex;gap:6px;margin-top:10px;background:var(--bg2);padding:5px;border-radius:14px;border:1px solid var(--line)}
+.tab{flex:1;border:1px solid transparent;background:none;padding:8px 2px;border-radius:10px;color:var(--mut);font-weight:700;font-size:12.5px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.tab:hover{color:var(--tx)}
+.tab.act{color:#fff;border-color:transparent;background:var(--grad);box-shadow:0 4px 14px rgba(124,58,237,.35)}
+.tab.act .badge{border-color:#fff;color:#fff}
+.badge{min-width:20px;height:20px;border-radius:10px;border:1.5px solid var(--gr);color:var(--gr);font-size:11px;display:inline-grid;place-items:center;padding:0 5px}
+
+main{padding:12px}
+.page{display:none}.page.act{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card.ok{border-color:var(--grB)}
+.ch{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.ic{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--grad);box-shadow:0 4px 12px rgba(124,58,237,.3)}
+.ic.g{background:linear-gradient(135deg,#84CC16,#4D7C0F)}.ic.p{background:linear-gradient(135deg,#38BDF8,#0369A1)}.ic.o{background:linear-gradient(135deg,#FB923C,#C2410C)}
+.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ch h2{margin:0;font-size:16px;font-weight:800}
+.ch p{margin:1px 0 0;font-size:12px;color:var(--mut)}
+.pill{margin-inline-start:auto;font-size:11.5px;padding:3px 10px;border-radius:20px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap;display:flex;align-items:center;gap:5px;background:none}
+.pill.on{color:var(--gr);border-color:var(--grB)}
+.pill.cy{color:var(--cy);border-color:var(--cyB)}
+
+/* fields */
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.f{position:relative;margin-top:12px}
+.f label{position:absolute;top:-9px;inset-inline-start:12px;background:var(--card);padding:0 6px;font-size:11.5px;color:var(--mut);z-index:1;border-radius:4px}
+.f input,.f select{width:100%;background:var(--field);border:1.5px solid var(--line2);border-radius:12px;padding:13px 12px;outline:none;font-weight:700;font-size:15.5px;transition:border-color .15s,box-shadow .15s}
+.f input::placeholder{color:var(--dim);font-weight:600}
+.f input:focus,.f select:focus{border-color:var(--cy);box-shadow:0 0 0 3px var(--cyT)}
+.f input.ip{direction:ltr;text-align:center;letter-spacing:.5px;font-size:17px}
+.f .eye{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mut);padding:6px}
+.f .eye svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:center}
+.chips .lb{font-size:12px;color:var(--mut)}
+.chip{border:1px solid var(--line2);background:var(--bg2);padding:5px 11px;border-radius:9px;font-size:13px;font-weight:700;direction:ltr;color:var(--tx2);transition:.15s}
+.chip:hover{border-color:var(--cyB)}
+.chip.act{border-color:transparent;color:#fff;background:var(--grad)}
+.chip.dfs{color:var(--am)}
+
+/* buttons */
+.btn{width:100%;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;background:var(--grad);margin-top:14px;transition:filter .15s,transform .05s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.99)}
+.btn.g{background:var(--grad2);color:#1A2E05}
+.btn.cy{background:var(--grad);color:var(--onCy);box-shadow:0 6px 20px rgba(124,58,237,.3)}
+.btn.ghost{background:var(--bg2);border:1px solid var(--line2);color:var(--tx)}
+.btn.sm{padding:10px;font-size:14px;margin-top:8px}
+.btn:disabled{opacity:.5;filter:none;cursor:default}
+.btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dev{margin-top:12px;border:1px solid var(--line2);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;background:var(--bg2)}
+.dev .ok{width:28px;height:28px;border-radius:50%;background:var(--gr);display:grid;place-items:center;flex:none}
+.dev .ok svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none}
+.dev b{font-size:14px}.dev small{display:block;color:var(--mut);font-size:12px}
+
+/* segmented */
+.seg{display:flex;gap:8px;margin-top:4px}
+.seg button{flex:1;border:1.5px solid var(--line2);background:var(--bg2);border-radius:14px;padding:11px 8px;text-align:center;transition:.15s}
+.seg button b{display:block;font-size:14.5px}
+.seg button small{color:var(--mut);font-size:11.5px}
+.seg button.act{border-color:var(--cy);background:var(--cyT);box-shadow:inset 0 0 0 1px var(--cy)}
+.seg button.act b{color:var(--cy)}
+.seg.s3 button{padding:9px 4px}.seg.s3 button b{font-size:13px}
+
+/* toggles */
+.tg{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:10px;background:var(--bg2)}
+.tg .t{flex:1;min-width:0;overflow-wrap:anywhere}.tg .t b{font-size:14px;display:block}.tg .t small{color:var(--mut);font-size:12px;line-height:1.5;display:block}
+.sw{width:54px;height:30px;border-radius:15px;background:var(--swOff);border:1px solid var(--swOffB);position:relative;flex:none;transition:.2s;cursor:pointer}
+.sw:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:var(--rd);transition:.2s}
+.sw.on{background:var(--swOn);border-color:var(--swOnB)}
+.sw.on:after{inset-inline-start:27px;background:var(--gr);box-shadow:0 0 8px var(--grB)}
+.adv{margin-top:12px;color:var(--cy);font-weight:700;font-size:13.5px;background:none;border:0;display:flex;align-items:center;gap:6px;padding:4px 0}
+.adv svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.5;transition:.2s}
+.adv.open svg{transform:rotate(180deg)}
+.hid{display:none!important}
+
+/* footer contact */
+.footer{border:1.5px solid var(--cyB);border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px;margin:6px 0 14px;background:var(--grT);cursor:pointer}
+.footer .wa{width:44px;height:44px;border-radius:50%;background:var(--gr);display:grid;place-items:center;flex:none}
+.footer .wa svg{width:22px;height:22px;fill:#fff}
+.footer b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:15px}
+.footer .num{color:var(--gr);font-weight:800;font-size:17px;letter-spacing:1px;direction:ltr;display:inline-block}
+.footer small{color:var(--mut);font-size:11.5px}
+
+/* bottom bar (mobile) */
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 30%)}
+.sum{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 10px;margin-bottom:8px}
+.sum span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum .c{color:var(--cy)}.sum .g{color:var(--gr)}.sum .a{color:var(--am)}
+.bar .btn{margin:0;font-size:16px;padding:15px;box-shadow:0 6px 22px var(--cyT)}
+
+/* terminal (always dark for readability) */
+.term{background:var(--term);border:1px solid var(--line);border-radius:14px;padding:12px;height:calc(100vh - 290px);min-height:300px;overflow:auto;direction:ltr;text-align:left;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-all;color:#cbd5e1}
+.term .l-cmd{color:#7dd3fc}.term .l-ok{color:#4ade80}.term .l-err{color:#f87171}.term .l-sec{color:#E8B64C;font-weight:700}.term .l-sys{color:#a78bfa}.term .l-out{color:#cbd5e1}.term .l-dim{color:#64748b}
+.term .ar{direction:rtl;text-align:right;font-family:Cairo,sans-serif;display:block}
+.tbar{display:flex;gap:8px;margin-bottom:8px}
+.tbar .btn{margin:0}
+.cmdrow{display:flex;gap:8px;margin-top:8px}
+.cmdrow input{flex:1;background:var(--field);border:1px solid var(--line2);border-radius:12px;padding:11px;direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:13px;outline:none}
+.cmdrow input:focus{border-color:var(--cy)}
+.cmdrow button{width:auto;margin:0;padding:0 16px}
+
+/* hardware */
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:13.5px}
+.kv:last-child{border:0}.kv span{color:var(--mut)}.kv b{direction:ltr;text-align:left;word-break:break-all}
+.radio{border:1px solid var(--line2);border-radius:12px;padding:10px;margin-top:8px;background:var(--bg2)}
+.radio .h{display:flex;justify-content:space-between;font-weight:800}
+.radio small{color:var(--mut)}
+.freq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.freq button{border:1px solid var(--line2);background:var(--bg2);border-radius:11px;padding:9px 6px;text-align:center}
+.freq button b{display:block;font-size:15px;color:var(--tx2)}
+.freq button small{font-size:11px;color:var(--mut);direction:ltr;display:block}
+.freq button.dfs b{color:var(--am)}
+.freq button.act{border-color:var(--cy);background:var(--cyT)}.freq button.act b{color:var(--cy)}
+.empty{color:var(--mut);font-size:13px;text-align:center;padding:18px 8px;line-height:1.8}
+.tpl{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:12px;padding:9px 10px;margin-top:8px;background:var(--bg2)}
+.tpl .n{flex:1}.tpl .n b{display:block;font-size:14px}.tpl .n small{color:var(--mut);font-size:11.5px}
+.tpl button{border:1px solid var(--line2);background:none;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:700}
+.tpl button.ap{color:var(--cy);border-color:var(--cyB)}
+.tpl button.del{color:var(--rd)}
+.hist{font-size:12.5px;border-bottom:1px dashed var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:8px}
+.hist b{direction:ltr}
+
+/* modals */
+.ov{position:fixed;inset:0;background:var(--ov);backdrop-filter:blur(4px);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.show{display:flex}
+.modal{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line2);border-top:4px solid var(--cy);border-radius:24px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .18s ease}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px}
+.modal h3 svg{width:22px;height:22px;stroke:var(--cy);fill:none;stroke-width:2.2}
+.modal p.d{color:var(--mut);font-size:13px;margin:0 0 10px}
+.li{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.li:last-child{border:0}
+.li span{color:var(--mut)}.li b{font-weight:800}
+.li .r{color:var(--rd)}.li .g{color:var(--gr)}
+.warn{border:1px solid var(--amB);background:var(--amT);color:var(--amTx);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:10px;line-height:1.6}
+.warn.info{border-color:var(--cyB);background:var(--cyT);color:var(--tx)}
+.warn.ok{border-color:var(--grB);background:var(--grT);color:var(--gr)}
+.mbtns{display:flex;gap:10px;margin-top:14px}
+.mbtns .btn{margin:0}
+.big{font-size:26px;font-weight:800;color:var(--cy);direction:ltr;text-align:center;margin:10px 0;letter-spacing:1px}
+.okc{width:64px;height:64px;border-radius:50%;margin:4px auto 8px;background:var(--grT);border:2px solid var(--gr);display:grid;place-items:center}
+.okc svg{width:32px;height:32px;stroke:var(--gr);stroke-width:3;fill:none}
+.spin{width:18px;height:18px;border:2.5px solid var(--line2);border-top-color:var(--cy);border-radius:50%;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:var(--toast);color:#fff;border:1px solid var(--line2);padding:9px 16px;border-radius:12px;font-size:13.5px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:90%;box-shadow:var(--shadow)}
+.toast.show{opacity:1}
+.txt-err{color:var(--rd)}.txt-warn{color:var(--am)}.txt-dim{color:var(--dim)}
+
+/* devices tab */
+.rg{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:12px;padding:8px 10px;margin-top:8px;background:var(--bg2)}
+.rgGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rc{border:1px solid var(--line2);border-radius:12px;padding:8px 9px;background:var(--bg2);transition:.15s}
+.rc:hover{border-color:var(--cyB)}
+.rc .t{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.rc .t b{direction:ltr;unicode-bidi:isolate;font-size:15px;color:var(--tx2)}
+.rc small{color:var(--mut);font-size:11px;direction:ltr;display:block;text-align:right}
+.rc .bb{display:flex;gap:6px;margin-top:6px}.rc .bb .ib{flex:1;height:32px;min-width:0;white-space:nowrap;font-size:12.5px;padding:0 4px}.rc .bb .ib:last-child{flex:.55}
+.rc.busy{border-color:var(--cy);box-shadow:0 0 0 3px var(--cyT)}
+.cnt{font-size:11px;color:var(--gr);border:1px solid var(--grB);border-radius:10px;padding:1px 7px;white-space:nowrap}
+.ib{border:1px solid var(--line2);background:var(--card);border-radius:10px;min-width:38px;height:36px;padding:0 9px;font-size:13px;font-weight:700;color:var(--tx);display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:.15s}
+.ib:hover{border-color:var(--cyB)}
+.ib.cy{color:var(--cy);border-color:var(--cyB)}.ib.g{color:var(--gr);border-color:var(--grB)}.ib.rd{color:var(--rd)}
+.ib:disabled{opacity:.45;cursor:default}
+.grp{margin-top:8px;padding:9px 10px;border:1px solid var(--line2);border-radius:11px;background:var(--bg2);align-items:center;cursor:pointer;font-size:12.5px;color:var(--gold);font-weight:800;display:flex;justify-content:space-between}
+.grp .ar{transition:.2s;display:inline-block}.grp.open .ar{transform:rotate(180deg)}
+.gbody{padding:0 4px}
+.dv{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:8px 2px}
+.dv:last-child{border-bottom:0}
+.dv .n{flex:1;min-width:0}.dv .n b{font-size:14px}.dv .n .ip{direction:ltr;unicode-bidi:isolate;display:block;text-align:right;font-weight:800;font-size:14.5px;color:var(--tx2)}
+.dv .n small{color:var(--mut);font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tagx{font-size:10.5px;border-radius:6px;padding:0 5px;border:1px solid var(--line2);color:var(--mut);margin-inline-start:4px}
+.tagx.on{color:var(--gr);border-color:var(--grB)}
+.prog{height:6px;border-radius:3px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width .2s}
+.srch{width:100%;background:var(--field);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;outline:none;margin-top:10px}
+.srch:focus{border-color:var(--cy)}
+.f.b5 input{color:var(--b5);border-color:var(--b5B);background:linear-gradient(0deg,var(--b5T),var(--b5T)),var(--field);font-size:17px}
+.f.b5 input:focus{border-color:var(--b5);box-shadow:0 0 0 3px var(--b5T)}
+.f.b24 input{color:var(--b24);border-color:var(--b24B);background:linear-gradient(0deg,var(--b24T),var(--b24T)),var(--field);font-size:17px}
+.f.b24 input:focus{border-color:var(--b24);box-shadow:0 0 0 3px var(--b24T)}
+.f.b5 label{color:var(--b5)}.f.b24 label{color:var(--b24)}
+.bt{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:0 6px;margin-inline-start:5px;direction:ltr;line-height:17px;vertical-align:1px}
+.bt5{background:var(--b5);color:#fff}.bt24{background:var(--b24);color:#fff}
+.c5{color:var(--b5)!important;font-weight:800}.c24{color:var(--b24)!important;font-weight:800}
+.chb{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}
+.chb .k{width:58px;flex:none;font-weight:800;direction:ltr;text-align:right;unicode-bidi:isolate}
+.chb .bar2{flex:1;height:10px;border-radius:5px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.chb .bar2 i{display:block;height:100%;border-radius:5px}
+.chb .v{width:72px;flex:none;color:var(--mut);font-size:11.5px;text-align:left;direction:rtl}
+.chb.best .k{color:var(--gr)}.chb.cur .k:after{content:" •";color:var(--mut)}
+.bhead{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px;font-weight:800;font-size:14px}
+.bpick{font-size:12.5px;border-radius:9px;padding:2px 10px;border:1px solid var(--grB);color:var(--gr);background:var(--grT)}
+.nets{margin-top:10px;max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.nets div{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 9px;border-bottom:1px dashed var(--line)}
+.nets div:last-child{border:0}.nets span{direction:ltr;unicode-bidi:isolate}
+/* ===== v3 components ===== */
+.hero{display:flex;align-items:center;gap:14px;padding:20px 18px;border-radius:26px;background:var(--grad);color:#fff;box-shadow:0 14px 40px rgba(124,58,237,.35);position:relative;overflow:hidden;margin-bottom:14px}
+.hero:after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero:before{content:"";position:absolute;inset:-50px auto auto -30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hlogo{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:26px;font-weight:800;flex:none;backdrop-filter:blur(4px)}
+.htx h2{margin:0;font-size:21px;font-weight:800}.htx p{margin:2px 0 0;font-size:12.5px;opacity:.9}
+.hver{margin-inline-start:auto;font-size:12px;font-weight:800;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;z-index:1}
+.stitle{font-size:13px;font-weight:800;color:var(--mut);margin:14px 4px 8px}
+.eng{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ec{position:relative;text-align:right;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow);transition:.15s}
+.ec:hover{border-color:var(--cyB);transform:translateY(-2px)}
+.ec.act{border-color:var(--cy);box-shadow:0 0 0 2px var(--cyB),var(--shadow)}
+.ec b{font-size:15px}.ec small{color:var(--mut);font-size:11.5px;line-height:1.5}
+.ec i{position:absolute;top:12px;left:12px;font-style:normal;font-size:10.5px;font-weight:800;border-radius:10px;padding:1px 8px;background:var(--bg2);color:var(--dim);border:1px solid var(--line2)}
+.ec i.ok{color:var(--gr);border-color:var(--grB);background:var(--grT)}
+.ec.soon{opacity:.6}
+.ei{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:4px}
+.ei svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ei.sm{width:26px;height:26px;border-radius:9px;margin:0}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qa button{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 4px;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--tx)}
+.qa button span{font-size:22px}
+.enghead{display:flex;align-items:center;gap:8px;margin:0 2px 12px;font-size:14px}
+.enghead .ib{margin-inline-start:auto;font-size:12px;height:32px}
+.soonb{opacity:.5}
+.updbar{display:flex;align-items:center;gap:10px;border-radius:18px;padding:12px 14px;margin-bottom:12px;background:var(--grT);border:1px solid var(--grB)}
+.updbar b{font-size:14px}.updbar small{display:block;color:var(--mut);font-size:12px}
+.updbar .btn{width:auto;margin:0;padding:9px 14px;font-size:13px;flex:none;margin-inline-start:auto}
+.rd{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:14px;padding:10px;margin-top:8px;background:var(--bg2)}
+.rd .ty{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:none}
+.rd .n{flex:1;min-width:0}.rd .n b{display:block;font-size:14px}.rd .n .ip{direction:ltr;unicode-bidi:isolate;font-weight:800;color:var(--tx2)}
+.rd .n small{color:var(--mut);font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd .far{color:var(--am);font-size:11px}
+body.pc .eng{grid-template-columns:repeat(5,1fr)}
+body.pc .hero{padding:26px}
+.smart{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.smart button{border:1.5px solid var(--line2);background:var(--bg2);border-radius:16px;padding:10px;text-align:right;display:flex;flex-direction:column;gap:2px}
+.smart button span{font-size:20px}.smart button b{font-size:13.5px}.smart button small{font-size:11px;color:var(--mut);line-height:1.4}
+.smart button.act{border-color:var(--cy);background:var(--cyT);box-shadow:0 0 0 1px var(--cy)}
+body.pc .smart{grid-template-columns:repeat(4,1fr)}
+.note{font-size:12px;color:var(--mut);line-height:1.7;margin-top:8px}
+
+/* theme switch (sidebar) */
+.tsw{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.tsw button{flex:1;border:0;background:none;border-radius:9px;padding:7px 4px;font-size:12.5px;font-weight:700;color:var(--mut);display:flex;align-items:center;justify-content:center;gap:5px}
+.tsw button svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tsw button.act{background:var(--card);color:var(--tx);box-shadow:var(--shadow)}
+
+/* ===== MOBILE: bottom navigation ===== */
+body:not(.pc){padding-bottom:210px}
+body:not(.pc)>.tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;margin:0;border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);gap:4px}
+body:not(.pc)>.tabs .tab{flex-direction:column;gap:2px;font-size:11px;padding:7px 2px;border-radius:14px}
+body:not(.pc)>.tabs .tab svg{width:20px;height:20px}
+body:not(.pc)>.tabs .tab .badge{position:absolute;margin:-4px 0 0 26px;min-width:16px;height:16px;font-size:9.5px;background:var(--card)}
+body:not(.pc)>.tabs .tab{position:relative}
+body:not(.pc) .bar{bottom:68px;padding-bottom:10px;background:linear-gradient(180deg,transparent,var(--bg) 35%)}
+body:not(.pc) .toast{bottom:240px}
+body:not(.pc) header{border-radius:0 0 22px 22px}
+
+/* ===== DESKTOP LAYOUT ===== */
+.side{display:none}
+body.pc{padding:0}
+body.pc header{display:none}
+body.pc .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:0;bottom:0;right:0;width:272px;padding:18px 14px;background:var(--card);border-left:1px solid var(--line);overflow-y:auto;z-index:25}
+body.pc .side>*{flex:none}
+body.pc .side .brand{padding:2px 4px 6px}
+body.pc .side .conn{margin:0;max-width:none;justify-content:flex-start;padding:8px 12px;border-radius:12px;font-size:12.5px}
+body.pc .side .tabs{flex-direction:column;background:none;border:0;padding:0;margin:0;gap:4px}
+body.pc .side .tab{justify-content:flex-start;padding:11px 14px;font-size:14.5px;border-radius:12px;gap:10px}
+body.pc .side .tab svg{width:18px;height:18px}
+body.pc .side .tab .badge{margin-inline-start:auto}
+body.pc .side .slabel{font-size:11.5px;color:var(--dim);font-weight:700;padding:0 6px;margin-bottom:-8px}
+body.pc .side .bar{position:static;padding:0;background:none;margin-top:auto}
+body.pc .side .sum{flex-direction:column;gap:3px;padding:10px 12px;font-size:12.5px}
+body.pc .side .bar .btn{font-size:14px;padding:13px 10px;white-space:nowrap}
+body.pc .side .footer{margin:0;padding:9px 10px;gap:9px}
+body.pc .side .footer .wa{width:34px;height:34px}body.pc .side .footer .wa svg{width:18px;height:18px}
+body.pc .side .footer .num{font-size:14px}
+body.pc main{margin-right:272px;padding:22px 26px 30px;min-height:100vh}
+body.pc main>section{max-width:1400px;margin:0 auto}
+body.pc .ptitle{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+body.pc .ptitle h2{margin:0;font-size:21px;font-weight:800}
+body.pc .ptitle p{margin:2px 0 0;color:var(--mut);font-size:13px}
+body.pc .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+body.pc .cols>.col>.card:last-child{margin-bottom:0}
+body.pc .card{margin-bottom:16px;padding:18px}
+body.pc .term{height:calc(100vh - 220px)}
+body.pc .rgGrid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}
+body.pc .freq{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+body.pc .toast{bottom:28px;left:calc(50% - 136px)}
+body.pc .ov{padding-right:272px}
+body.pc ::-webkit-scrollbar{width:10px;height:10px}
+body.pc ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--bg)}
+body.pc ::-webkit-scrollbar-track{background:transparent}
+body:not(.pc) .ptitle{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">M</div>
+    <div>
+      <h1>M saeed AP Pro</h1>
+      <div class="sub">مبرمج الأكسس بوينت - OpenWrt</div>
+    </div>
+    <div class="conn" id="hdrConn"><span class="dot" id="hdrDot"></span><span id="hdrTxt">غير متصل</span></div>
+    <button class="thm" id="thmBtn" title="الوضع الداكن / الفاتح"></button>
+  </div>
+  <div class="tabs">
+    <button class="tab act" data-p="home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>الرئيسية</button>
+    <button class="tab" data-p="set"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>الإعدادات</button>
+    <button class="tab" data-p="dev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>الأجهزة</button>
+    <button class="tab" data-p="term"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>الطرفية<span class="badge" id="logBadge">0</span></button>
+    <button class="tab" data-p="hw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19 5a10 10 0 010 14M5 19A10 10 0 015 5"/></svg>العتاد</button>
+  </div>
+</header>
+
+<aside class="side" id="side"></aside>
+<main>
+<!-- ============ HOME ============ -->
+<section class="page act" id="p-home">
+  <div class="hero">
+    <div class="hlogo">M</div>
+    <div class="htx"><h2>M saeed AP Pro</h2><p>منصة برمجة الأكسسات والراوترات بضغطة واحدة</p></div>
+    <span class="hver ltr" id="verTag">v3.0</span>
+  </div>
+  <div id="updBox"></div>
+  <div class="stitle">اختر نوع الجهاز</div>
+  <div class="eng" id="engGrid">
+    <button class="ec" data-e="owrt"><span class="ei" style="background:linear-gradient(135deg,#7C3AED,#C026D3)"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg></span><b>OpenWrt</b><small>أكسسات وراوترات OpenWrt عبر SSH</small><i class="ok">نشط</i></button>
+    <button class="ec" data-e="ubnt"><span class="ei" style="background:linear-gradient(135deg,#0EA5E9,#1D4ED8)"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 7l5-4 5 4M4 13a8 8 0 0016 0"/></svg></span><b>Ubiquiti airOS</b><small>NanoStation • LiteBeam • Nano 5000/6000</small><i class="ok">نشط</i></button>
+    <button class="ec" data-e="bb"><span class="ei" style="background:linear-gradient(135deg,#F97316,#BE123C)"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M7 16h.01M11 16h.01M15 12V5M19 12V8"/></svg></span><b>راوترات البرودباند</b><small>PPPoE + واي فاي: Padavan • Hello G800 • Tomato</small><i class="ok">نشط</i></button>
+    <button class="ec soon" data-e="mt"><span class="ei" style="background:linear-gradient(135deg,#64748B,#334155)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span><b>MikroTik</b><small>RouterOS API</small><i>قريباً</i></button>
+    <button class="ec soon" data-e="tpl"><span class="ei" style="background:linear-gradient(135deg,#64748B,#334155)"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0114 0M12 19.5h.01M8.5 16a5 5 0 017 0"/></svg></span><b>TP-Link الأصلية</b><small>WR840N (تشفير GDPR)</small><i>قريباً</i></button>
+  </div>
+  <div class="stitle">اختصارات سريعة</div>
+  <div class="qa">
+    <button data-go="radar"><span>📡</span>رادار الأجهزة</button>
+    <button data-go="dev"><span>🗂</span>الرينجات</button>
+    <button data-go="best"><span>📶</span>أفضل تردد</button>
+    <button data-go="term"><span>⌨️</span>الطرفية</button>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="ch" style="margin-bottom:6px"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7L21 8M21 3v5h-5"/></svg></div>
+      <div><h2>التحديثات</h2><p id="updInfo">البرنامج بيتحدث تلقائياً من غير تنزيل APK</p></div></div>
+    <button class="btn ghost sm" id="btnUpd">🔄 فحص التحديثات دلوقتي</button>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section class="page" id="p-set">
+  <div class="ptitle"><div><h2>برمجة الأكسس</h2><p>بيانات الاتصال وإعدادات الوايرلس والشبكة</p></div></div>
+
+  <div class="card" id="sshCard">
+    <div class="ch">
+      <div class="ic" id="sshIc"><svg viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01M8 9a6 6 0 018 0M5.5 6.5a10 10 0 0113 0"/></svg></div>
+      <div><h2>بيانات الراوتر والاتصال (SSH)</h2><p>الاتصال المباشر عبر المنفذ 22 (Dropbear)</p></div>
+      <div class="pill" id="sshPill"><span class="dot" id="sshDot"></span><span id="sshTxt">غير متصل</span></div>
+    </div>
+    <div class="row">
+      <div class="f" style="flex:2.3"><label>آي بي الراوتر (IP)</label><input class="ip" id="host" inputmode="decimal" value="192.168.1.1"></div>
+      <div class="f"><label>المنفذ</label><input class="ip" id="port" inputmode="numeric" value="22"></div>
+    </div>
+    <div class="chips" id="hostChips">
+      <span class="lb">آيبيهات شائعة:</span>
+      <button class="chip" data-v="192.168.1.1">192.168.1.1</button>
+      <button class="chip" data-v="192.168.10.1">192.168.10.1</button>
+      <button class="chip" data-v="192.168.0.1">192.168.0.1</button>
+      <button class="chip" data-v="192.168.100.1">192.168.100.1</button>
+      <button class="chip" id="autoGw" style="direction:rtl">📡 اكتشاف تلقائي</button>
+    </div>
+    <div class="row">
+      <div class="f"><label>المستخدم</label><input id="user" value="root" autocapitalize="off" autocorrect="off" style="direction:ltr;text-align:center"></div>
+      <div class="f"><label>كلمة المرور</label><input id="pass" type="password" placeholder="فارغة افتراضياً" style="direction:ltr;text-align:center"><button class="eye" data-eye="pass"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    </div>
+    <button class="btn" id="btnCheck"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>فحص الاتصال وقراءة مواصفات الجهاز</span></button>
+    <button class="btn ghost sm" id="btnOpenPage"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg><span>فتح صفحة الأكسس</span></button>
+    <div id="devBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ic g"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg></div>
+      <div><h2>إعدادات الوايرلس (5GHz + 2.4GHz)</h2><p id="wSub">شبكة 5GHz وشبكة 2.4GHz بأسماء منفصلة</p></div>
+      <div class="pill cy" id="wPill">Dual-Band</div>
+    </div>
+    <div class="stitle" style="margin-top:0">أوضاع البرمجة الذكية (ضغطة واحدة)</div>
+    <div class="smart" id="smartModes">
+      <button data-m="apb"><span>📡</span><b>AP Bridge 5G</b><small>5G بس • قفل 2.4 و DHCP و IPv6</small></button>
+      <button data-m="street"><span>🛣</span><b>راوتر الشوارع</b><small>2.4 + 5G بوضع AP WDS</small></button>
+      <button data-m="cwds"><span>📥</span><b>استقبال Client WDS</b><small>التقاط 5G وتمريره للـ LAN</small></button>
+      <button data-m="custom"><span>⚙️</span><b>مخصص</b><small>تحكم كامل في كل خانة</small></button>
+    </div>
+    <div class="seg" id="modeSeg" style="margin-top:12px">
+      <button data-v="ap" class="act"><b>📡 إرسال (AP)</b><small>بث شبكة 5GHz للعملاء</small></button>
+      <button data-v="sta"><b>📥 استقبال (Client)</b><small>التقاط شبكة 5GHz وإدخالها</small></button>
+    </div>
+    <div class="f b5" style="margin-top:16px"><label><span id="ssidLbl">اسم الشبكة (5G SSID)</span><span class="bt bt5">5G</span></label><input id="ssid" style="direction:ltr;text-align:center" placeholder="مثال: MyWiFi_5G"><button class="eye" id="rndSsid" title="اسم عشوائي"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></div>
+    <div class="seg s3" id="encSeg" style="margin-top:14px">
+      <button data-v="none" class="act"><b>🔓 بدون تشفير</b><small>Open</small></button>
+      <button data-v="psk2"><b>🔒 WPA2</b><small>موصى به</small></button>
+      <button data-v="sae-mixed"><b>🛡 WPA3</b><small>WPA2/3</small></button>
+    </div>
+    <div class="f hid" id="keyWrap"><label>كلمة السر (8 خانات على الأقل)</label><input id="wkey" type="password" style="direction:ltr;text-align:center"><button class="eye" data-eye="wkey"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+
+    <div class="tg"><div class="t"><b>WDS (ربط شفاف)</b><small>لازم يبقى شغال على الإرسال والاستقبال عشان الـ Client WDS يمرّر النت للـ LAN</small></div><div class="sw" data-k="wds"></div></div>
+    <div class="f hid" id="bssidW"><label>قفل على ماك البرج (BSSID) — اختياري</label><input id="bssid" style="direction:ltr;text-align:center" placeholder="AA:BB:CC:DD:EE:FF"></div>
+    <div id="apOnly">
+      <button class="btn ghost sm" id="btnBest" style="margin-top:14px"><svg viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/></svg><span>📡 فحص الشبكات المحيطة واختيار أفضل تردد</span></button>
+      <div class="chips" id="chChips" style="margin-top:10px"><span class="lb">قناة البث:</span></div>
+      <div class="chips" id="bwChips"><span class="lb">عرض النطاق:</span>
+        <button class="chip" data-v="20">20MHz</button><button class="chip" data-v="40">40MHz</button><button class="chip act" data-v="80">80MHz</button>
+      </div>
+      <div class="row">
+        <div class="f"><label>قوة الإرسال (dBm)</label><select id="txp"><option value="">تلقائي (الأقصى)</option><option>30</option><option>27</option><option>25</option><option>23</option><option>20</option><option>17</option><option>14</option></select></div>
+        <div class="f"><label>كود الدولة</label><select id="country"><option value="">بدون تغيير</option><option value="EG">EG مصر</option><option value="US">US</option><option value="SA">SA</option><option value="AE">AE</option><option value="DE">DE</option><option value="00">00 عالمي</option></select></div>
+      </div>
+      <div class="tg"><div class="t"><b>عزل العملاء (Isolate Clients)</b><small>يمنع الأجهزة المتوصلة إنها تكلم بعض (للهوت سبوت)</small></div><div class="sw on" data-k="isolate"></div></div>
+      <div class="tg"><div class="t"><b>Disassociate On Low Acknowledgement</b><small>لو مقفول، الراوتر مش هيفصل العميل لما إشارته تضعف</small></div><div class="sw" data-k="lowAck"></div></div>
+      <div class="tg"><div class="t"><b>إخفاء اسم الشبكة (Hidden SSID)</b><small>الشبكة متظهرش في قائمة الواي فاي</small></div><div class="sw" data-k="hidden"></div></div>
+    </div>
+    <div class="tg"><div class="t"><b>🚫 إيقاف تردد 2.4GHz تماماً</b><small>لو شغلته، الـ 2.4 هتتقفل والبث هيبقى 5GHz بس</small></div><div class="sw" data-k="off24"></div></div>
+    <div id="box24">
+      <div class="f b24" style="margin-top:16px"><label>اسم شبكة 2.4GHz (SSID)<span class="bt bt24">2.4G</span></label><input id="ssid24" style="direction:ltr;text-align:center" placeholder="M saeed"></div>
+      <div class="chips" id="ch24Chips"><span class="lb">قناة 2.4GHz:</span>
+        <button class="chip" data-v="auto">Auto</button><button class="chip act" data-v="1">1</button><button class="chip" data-v="6">6</button><button class="chip" data-v="11">11</button>
+      </div>
+      <div class="note">شبكة 2.4GHz بتاخد نفس التشفير وكلمة السر بتوع الـ 5GHz، وعرضها 20MHz عشان تبقى مستقرة.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><circle cx="12" cy="12" r="1"/></svg></div>
+      <div><h2>إعدادات الشبكة وحماية الآي بي (LAN)</h2><p>تحديد الآي بي الثابت وقفل DHCP و IPv6</p></div>
+    </div>
+    <div class="row">
+      <div class="f" style="flex:1.7"><label>الآي بي الجديد للأكسس</label><input class="ip" id="newip" inputmode="decimal" value="192.168.10.250"></div>
+      <div class="f"><label>Netmask</label><input class="ip" id="mask" inputmode="decimal" value="255.255.255.0" style="font-size:14px"></div>
+    </div>
+    <div class="chips" id="endChips"><span class="lb">نهايات شائعة:</span>
+      <button class="chip" data-v="20">.20</button><button class="chip" data-v="50">.50</button><button class="chip" data-v="100">.100</button><button class="chip" data-v="200">.200</button><button class="chip act" data-v="250">.250</button><button class="chip" data-v="254">.254</button>
+    </div>
+    <div class="tg"><div class="t"><b>تعطيل سيرفر الـ DHCP <span style="color:var(--gr)">(موصى به)</span></b><small>يمنع قفلات وتعارض الآيبيهات بجعل الراوتر الرئيسي هو الموزع الوحيد</small></div><div class="sw on" data-k="dhcpOff"></div></div>
+    <div class="tg"><div class="t"><b>إيقاف بروتوكول IPv6 بالكامل <span style="color:var(--gr)">(موصى به)</span></b><small>إيقاف odhcpd وحجب IPv6 في النواة لمنع قفلات وتكرار التوجيه</small></div><div class="sw on" data-k="v6off"></div></div>
+    <div class="tg"><div class="t"><b>🔁 ريستارت الراوتر بعد البرمجة <span style="color:var(--gr)">(موصى به)</span></b><small>بيطبق كل الإعدادات مرة واحدة وبيمسح أي بقايا قديمة. الراوتر بيرجع بعد حوالي دقيقة</small></div><div class="sw on" data-k="reboot"></div></div>
+    <button class="adv" id="advBtn"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>إعدادات متقدمة (بوابة العبور Gateway و DNS)</button>
+    <div id="advBox" class="hid">
+      <div class="row">
+        <div class="f"><label>Gateway</label><input class="ip" id="gw" inputmode="decimal" placeholder="تلقائي حسب الرينج" style="font-size:14px"></div>
+        <div class="f"><label>DNS</label><input class="ip" id="dns" placeholder="فاضي (بدون DNS)" style="font-size:14px"></div>
+      </div>
+      <div class="row">
+        <div class="f"><label>اسم المضيف (Hostname)</label><input id="hostname" placeholder="بدون تغيير" style="direction:ltr;text-align:center"></div>
+        <div class="f"><label>باسورد root جديد</label><input id="rootpw" type="password" placeholder="بدون تغيير" style="direction:ltr;text-align:center"></div>
+      </div>
+      <div class="row">
+        <div class="f"><label>Ageing time (ثانية)</label><input class="ip" id="ageing" inputmode="numeric" value="10" style="font-size:15px"></div>
+        <div class="f" style="flex:1.3"><div class="note" style="margin-top:6px">مدة حفظ عناوين الـ MAC في الـ br-lan. سيبها فاضية عشان متتغيرش.</div></div>
+      </div>
+      <div class="tg"><div class="t"><b>ضم منفذ WAN للـ LAN</b><small>كل المنافذ تبقى LAN (راوترات DSA بس)</small></div><div class="sw" data-k="bridgeWan"></div></div>
+      <div class="tg"><div class="t"><b>زيادة الآي بي تلقائياً للجهاز الجاي</b><small>بعد كل برمجة ناجحة الآي بي يزيد 1 (برمجة كميات)</small></div><div class="sw" data-k="autoInc"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ic o"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></div>
+      <div><h2>قوالب الإعدادات المحفوظة</h2><p>احفظ إعداداتك المتكررة وارجعلها بضغطة</p></div>
+    </div>
+    <div class="row" style="align-items:flex-end">
+      <div class="f" style="flex:2"><label>اسم القالب الجديد</label><input id="tplName" placeholder="مثال: أكسس كافيه / برج 1"></div>
+      <button class="btn ghost sm" id="tplSave" style="flex:1;margin:0;height:50px">حفظ الحالي</button>
+    </div>
+    <div id="tplList"></div>
+  </div>
+
+  <a class="footer" id="waLink" style="text-decoration:none;color:inherit">
+    <div class="wa"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></div>
+    <div><div><small>المبرمج:</small> <b>محمد سعيد</b></div><div><span class="num">01123840671</span> <small>(اضغط للمراسلة واتساب)</small></div></div>
+  </a>
+</section>
+
+
+<!-- ============ UBIQUITI ============ -->
+<section class="page" id="p-ubnt">
+  <div class="ptitle"><div><h2>برمجة Ubiquiti airOS</h2><p>إرسال AP WDS أو استقبال Station WDS عبر SSH</p></div></div>
+  <div class="enghead"><span class="ei sm" style="background:linear-gradient(135deg,#0EA5E9,#1D4ED8)"></span><b>Ubiquiti airOS</b><button class="ib" data-back>تغيير نوع الجهاز</button></div>
+  <div class="card">
+    <div class="ch"><div class="ic p"><svg viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M11 16.5h.01M8 9a6 6 0 018 0"/></svg></div>
+      <div><h2>الاتصال بالجهاز (SSH)</h2><p>الافتراضي: 192.168.1.20 • ubnt / ubnt</p></div>
+      <div class="pill" id="uPill"><span class="dot" id="uDot"></span><span id="uTxt">غير متصل</span></div></div>
+    <div class="row">
+      <div class="f" style="flex:2.3"><label>آي بي الجهاز</label><input class="ip" id="u_host" inputmode="decimal" value="192.168.1.20"></div>
+      <div class="f"><label>المنفذ</label><input class="ip" id="u_port" inputmode="numeric" value="22"></div>
+    </div>
+    <div class="chips" id="uHostChips"><span class="lb">شائعة:</span><button class="chip" data-v="192.168.1.20">192.168.1.20</button><button class="chip" data-v="192.168.1.21">192.168.1.21</button><button class="chip" data-v="192.168.1.1">192.168.1.1</button></div>
+    <div class="row">
+      <div class="f"><label>المستخدم</label><input id="u_user" value="ubnt" autocapitalize="off" style="direction:ltr;text-align:center"></div>
+      <div class="f"><label>كلمة المرور</label><input id="u_pass" type="password" value="ubnt" style="direction:ltr;text-align:center"><button class="eye" data-eye="u_pass"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    </div>
+    <button class="btn" id="uCheck"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>فحص الاتصال وقراءة بيانات الجهاز</span></button>
+    <div id="uDev"></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg></div>
+      <div><h2>الوضع والوايرلس</h2><p>WDS شغال تلقائياً في الوضعين</p></div></div>
+    <div class="seg" id="uMode">
+      <button data-v="ap" class="act"><b>📡 إرسال AP</b><small>WDS • بث للمحطات</small></button>
+      <button data-v="sta"><b>📥 استقبال Station</b><small>WDS • التقاط برج</small></button>
+    </div>
+    <div class="f b5" style="margin-top:16px"><label id="uSsidLbl">اسم الشبكة (SSID)</label><input id="u_ssid" style="direction:ltr;text-align:center" placeholder="M saeed Nano"></div>
+    <div class="f"><label>كلمة سر الواي فاي (WPA2) — فاضية = مفتوحة</label><input id="u_key" type="password" style="direction:ltr;text-align:center"><button class="eye" data-eye="u_key"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="f hid" id="uBssidW"><label>قفل على ماك البرج (BSSID) — اختياري</label><input id="u_bssid" style="direction:ltr;text-align:center" placeholder="AA:BB:CC:DD:EE:FF"></div>
+    <div class="row" id="uFreqRow">
+      <div class="f"><label>التردد (MHz)</label><select id="u_freq"><option value="0">تلقائي (Auto)</option><option>5180</option><option>5200</option><option>5220</option><option>5240</option><option>5745</option><option>5765</option><option>5785</option><option>5805</option><option>5825</option><option>5500</option><option>5600</option><option>5700</option><option>5860</option><option>5880</option></select></div>
+      <div class="f"><label>عرض القناة</label><select id="u_bw"><option value="20">20MHz</option><option value="40" selected>40MHz</option><option value="80">80MHz</option></select></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>قوة الإرسال (dBm)</label><select id="u_txp"><option value="">بدون تغيير</option><option>26</option><option>24</option><option>22</option><option>20</option><option>17</option><option>14</option></select></div>
+      <div class="f"><label>اسم الجهاز</label><input id="u_name" placeholder="بدون تغيير" style="direction:ltr;text-align:center"></div>
+    </div>
+    <div class="tg"><div class="t"><b>Compliance Test (فتح كل الترددات)</b><small>كود الدولة 511 — بيفتح ترددات زيادة</small></div><div class="sw" data-u="compl"></div></div>
+    <div class="tg"><div class="t"><b>قفل AirMax</b><small>عشان الموبايلات واللابتوب يقدروا يتصلوا بالـ AP</small></div><div class="sw on" data-u="noAirmax"></div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic g"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><div><h2>الشبكة (Bridge)</h2><p>آي بي ثابت للجهاز</p></div></div>
+    <div class="row">
+      <div class="f" style="flex:1.7"><label>الآي بي الجديد</label><input class="ip" id="u_ip" inputmode="decimal" placeholder="بدون تغيير"></div>
+      <div class="f"><label>Netmask</label><input class="ip" id="u_mask" value="255.255.255.0" style="font-size:14px"></div>
+    </div>
+    <div class="row">
+      <div class="f"><label>Gateway</label><input class="ip" id="u_gw" placeholder="تلقائي حسب الرينج" style="font-size:14px"></div>
+      <div class="f"><label>DNS</label><input class="ip" id="u_dns" placeholder="فاضي" style="font-size:14px"></div>
+    </div>
+    <div class="note">بعد البرمجة الجهاز بيحفظ الإعدادات في الذاكرة (cfgmtd) وبيعمل ريستارت. نسخة من الإعدادات القديمة بتتحفظ في <span class="ltr">/tmp/system.cfg.msbak</span> لحد الريستارت.</div>
+  </div>
+</section>
+
+<!-- ============ BROADBAND ============ -->
+<section class="page" id="p-bb">
+  <div class="ptitle"><div><h2>راوترات البرودباند</h2><p>PPPoE + واي فاي + قفل IPv6 عبر SSH أو Telnet (NVRAM)</p></div></div>
+  <div class="enghead"><span class="ei sm" style="background:linear-gradient(135deg,#F97316,#BE123C)"></span><b>راوترات البرودباند</b><button class="ib" data-back>تغيير نوع الجهاز</button></div>
+  <div class="card">
+    <div class="ch"><div class="ic o"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M15 12V5M19 12V8"/></svg></div><div><h2>نوع الراوتر والاتصال</h2><p>بيدخل SSH، ولو مقفول بيجرب Telnet</p></div>
+      <div class="pill" id="bPill"><span class="dot" id="bDot"></span><span id="bTxt">غير متصل</span></div></div>
+    <div class="seg s3" id="bModel">
+      <button data-v="padavan" class="act"><b>Padavan</b><small>Hello G800 / Xiaomi</small></button>
+      <button data-v="tomato"><b>Tomato</b><small>FreshTomato</small></button>
+      <button data-v="tplink" class="soonb"><b>TP-Link</b><small>قريباً</small></button>
+    </div>
+    <div class="row">
+      <div class="f" style="flex:2.3"><label>آي بي الراوتر</label><input class="ip" id="b_host" inputmode="decimal" value="192.168.1.1"></div>
+      <div class="f"><label>الاتصال</label><select id="b_proto"><option value="auto">تلقائي</option><option value="ssh">SSH</option><option value="telnet">Telnet</option></select></div>
+    </div>
+    <div class="chips" id="bHostChips"><span class="lb">شائعة:</span><button class="chip" data-v="192.168.1.1">192.168.1.1</button><button class="chip" data-v="192.168.123.1">192.168.123.1</button><button class="chip" data-v="192.168.0.1">192.168.0.1</button><button class="chip" data-v="192.168.10.1">192.168.10.1</button></div>
+    <div class="row">
+      <div class="f"><label>مستخدم الراوتر</label><input id="b_user" value="admin" autocapitalize="off" style="direction:ltr;text-align:center"></div>
+      <div class="f"><label>باسورد الراوتر</label><input id="b_pass" type="password" value="admin" style="direction:ltr;text-align:center"><button class="eye" data-eye="b_pass"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    </div>
+    <button class="btn" id="bCheck"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>فحص الاتصال وقراءة بيانات الراوتر</span></button>
+    <div id="bDev"></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></div><div><h2>بيانات البرودباند (PPPoE)</h2><p>يوزر وباسورد الاشتراك من شركة النت</p></div></div>
+    <div class="f"><label>اسم المستخدم (PPPoE Username)</label><input id="b_puser" style="direction:ltr;text-align:center" placeholder="user123@isp" autocapitalize="off"></div>
+    <div class="f"><label>كلمة المرور (PPPoE Password)</label><input id="b_ppass" type="password" style="direction:ltr;text-align:center"><button class="eye" data-eye="b_ppass"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic p"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg></div><div><h2>الواي فاي</h2><p>لو الراوتر فيه 5G هيتضبط هو كمان</p></div></div>
+    <div class="f b24"><label>اسم شبكة 2.4GHz<span class="bt bt24">2.4G</span></label><input id="b_ssid24" style="direction:ltr;text-align:center" placeholder="Home_WiFi"></div>
+    <div class="f b5"><label>اسم شبكة 5GHz<span class="bt bt5">5G</span></label><input id="b_ssid5" style="direction:ltr;text-align:center" placeholder="Home_WiFi_5G (لو موجودة)"></div>
+    <div class="f"><label>كلمة سر الواي فاي (8 خانات على الأقل — فاضية = مفتوحة)</label><input id="b_wkey" type="password" style="direction:ltr;text-align:center"><button class="eye" data-eye="b_wkey"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ic g"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><div><h2>الحماية والشبكة</h2><p>اختياري</p></div></div>
+    <div class="row">
+      <div class="f"><label>آي بي LAN جديد</label><input class="ip" id="b_lan" placeholder="بدون تغيير" style="font-size:14px"></div>
+      <div class="f"><label>باسورد صفحة الراوتر الجديد</label><input id="b_npass" type="password" placeholder="بدون تغيير" style="direction:ltr;text-align:center"></div>
+    </div>
+    <div class="tg"><div class="t"><b>قفل IPv6 بالكامل</b><small>موصى به</small></div><div class="sw on" data-b="v6off"></div></div>
+    <div class="tg"><div class="t"><b>ريستارت بعد البرمجة</b><small>عشان البرودباند والواي فاي يتطبقوا</small></div><div class="sw on" data-b="reboot"></div></div>
+  </div>
+</section>
+
+<!-- ============ DEVICES ============ -->
+<section class="page" id="p-dev">
+  <div class="ptitle"><div><h2>الأجهزة والرينجات</h2><p>افحص الرينجات وبرمج أي أكسس على الشبكة عن بعد</p></div></div>
+  <div class="card" id="radarCard">
+    <div class="ch">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></div>
+      <div><h2>رادار اكتشاف الأجهزة</h2><p>يلاقي أجهزة Ubiquiti و MikroTik حتى لو على رينج مختلف، ويفحص الآيبيهات الافتراضية</p></div>
+      <div class="pill on" id="radCount">0</div>
+    </div>
+    <button class="btn cy sm" id="radScan" style="margin-top:4px"><span class="radar-ico"></span><span>📡 ابدأ المسح</span></button>
+    <div id="radList"><div class="empty">اضغط "ابدأ المسح". الرادار بيبعت نداء على الشبكة كلها، وأجهزة Ubiquiti و MikroTik بترد بآيبيهاتها حتى لو مختلفة عن رينجك.</div></div>
+    <div id="pcBridge" class="hid"></div>
+  </div>
+  <div class="card">
+    <div class="ch">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+      <div><h2>الرينجات</h2><p>رينجات الأكسسات على الميكروتك، كل رينج 254 جهاز</p></div>
+      <div class="pill cy" id="rgCount">0</div>
+    </div>
+    <div class="row">
+      <button class="btn cy sm" id="scanAll" style="margin:0">🔍 فحص كل الرينجات</button>
+      <button class="btn ghost sm hid" id="scanStop" style="margin:0;flex:.5">⏹ إيقاف</button>
+    </div>
+    <div id="scanBox" class="hid"><div class="prog"><i id="scanBar"></i></div><div class="note" id="scanTxt"></div></div>
+    <div id="rgList" class="rgGrid"></div>
+    <button class="btn ghost sm" id="rgAdd">+ رينج جديد</button>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ic g"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+      <div><h2>نتايج الفحص</h2><p>الأجهزة اللي ردت على SSH (منفذ 22)</p></div>
+      <div class="pill on" id="resCount">0</div>
+    </div>
+    <div id="resList"><div class="empty">اضغط 🔍 جنب أي رينج أو "فحص كل الرينجات".</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ic o"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div>
+      <div><h2>أجهزتي</h2><p>الأكسسات المحفوظة: برمجة أو فتح بضغطة</p></div>
+      <button class="ib cy" id="devRefresh">⟳ الحالة</button>
+    </div>
+    <button class="adv" id="devAddBtn"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>+ إضافة أكسس بالآي بي</button>
+    <div id="devAddBox" class="hid">
+      <div class="row">
+        <div class="f" style="flex:1.4"><label>الآي بي</label><input class="ip" id="daIp" inputmode="decimal" placeholder="192.168.30.25" style="font-size:15px"></div>
+        <div class="f"><label>الاسم (اختياري)</label><input id="daName" placeholder="برج 1"></div>
+      </div>
+      <div class="row" style="align-items:flex-end">
+        <div class="f" style="flex:1.4"><label>باسورد root (اختياري)</label><input id="daPass" type="password" style="direction:ltr;text-align:center" placeholder="نفس باسورد الإعدادات"></div>
+        <button class="btn g sm" id="daSave" style="margin:0;height:50px">حفظ</button>
+      </div>
+    </div>
+    <input class="srch" id="devSearch" placeholder="🔎 بحث بالاسم أو الآي بي">
+    <div id="devList"></div>
+  </div>
+</section>
+
+<!-- ============ TERMINAL ============ -->
+<section class="page" id="p-term">
+  <div class="ptitle"><div><h2>الطرفية</h2><p>كل أمر بيتنفذ على الراوتر لحظة بلحظة</p></div></div>
+  <div class="tbar">
+    <button class="btn ghost sm" id="logCopy">📋 نسخ السجل</button>
+    <button class="btn ghost sm" id="logClear">🗑 مسح السجل</button>
+  </div>
+  <div class="term" id="term"><span class="l-dim">// في انتظار بدء الاتصال أو البرمجة...</span>
+</div>
+  <div class="cmdrow">
+    <input id="cmd" placeholder="أمر يدوي، مثال: uci show wireless" autocapitalize="off" autocorrect="off">
+    <button class="btn cy sm" id="cmdRun">تنفيذ</button>
+  </div>
+  <div class="note">الأوامر اليدوية بتتنفذ على الراوتر مباشرة بنفس بيانات الاتصال اللي في الإعدادات.</div>
+</section>
+
+<!-- ============ HARDWARE ============ -->
+<section class="page" id="p-hw">
+  <div class="ptitle"><div><h2>العتاد والترددات</h2><p>بيانات حقيقية مقروءة من الراوتر</p></div></div>
+  <div class="card">
+    <div class="ch">
+      <div class="ic p"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+      <div><h2>معلومات المعالج والعتاد</h2><p>بيانات حقيقية مقروءة من الراوتر</p></div>
+    </div>
+    <div id="hwInfo"><div class="empty">اضغط على "فحص الاتصال" في تبويب الإعدادات لقراءة بيانات العتاد وترددات 5GHz الحقيقية المدعومة مباشرة من الراوتر.</div></div>
+    <button class="btn ghost sm" id="hwRefresh">🔄 تحديث بيانات العتاد</button>
+  </div>
+  <div class="card">
+    <div class="ch">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/></svg></div>
+      <div><h2>تحليل الترددات وأفضل قناة</h2><p>الراوتر بيمسح الشبكات اللي حواليه ويرشح أقل قناة زحمة</p></div>
+    </div>
+    <div id="bestBox"><div class="empty">اضغط "فحص" والراوتر هيمسح شبكات 2.4GHz و 5GHz اللي حواليه.</div></div>
+    <button class="btn cy sm" id="btnBest2">📡 فحص واختيار أفضل تردد</button>
+  </div>
+  <div class="card">
+    <div class="ch">
+      <div class="ic g"><svg viewBox="0 0 24 24"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg></div>
+      <div><h2>طيف ترددات 5GHz المدعومة</h2><p>اضغط على أي تردد لتعيينه كقناة البث</p></div>
+    </div>
+    <div class="freq" id="freqGrid"></div>
+  </div>
+  <div class="card">
+    <div class="ch">
+      <div class="ic o"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div><h2>سجل الأجهزة المبرمجة</h2><p id="histCount">0 جهاز</p></div>
+      <button class="pill" id="histClear" style="background:none">مسح</button>
+    </div>
+    <div id="histList"></div>
+  </div>
+</section>
+</main>
+
+<div class="bar">
+  <div class="sum"><span id="sFreq"><span class="c5">5G Ch 36</span></span><span id="sIp" class="ltr">IP: 192.168.10.250</span><span class="g" id="sV6">IPv6: مغلق 🔒</span></div>
+  <button class="btn cy" id="btnProg"><svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 00-2.9-.1zM12 15l-3-3a22 22 0 012-4A12.9 12.9 0 0122 2c0 2.7-.8 7.5-6 11a22 22 0 01-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg>بدء البرمجة التلقائية وحفظ الإعدادات</button>
+</div>
+
+<!-- confirm modal -->
+<div class="ov" id="ovConfirm"><div class="modal">
+  <h3><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span id="cfTitle">تأكيد تطبيق الإعدادات</span></h3>
+  <p class="d">سيتم برمجة وحفظ إعدادات الراوتر تلقائياً عبر SSH &amp; UCI:</p>
+  <div id="cfList"></div>
+  <div class="warn">⚠️ تنبيه: بعد حفظ الآي بي الجديد، الاتصال هينتقل للآي بي الجديد والراوتر هيعيد التشغيل.</div>
+  <div class="mbtns">
+    <button class="btn cy" id="cfGo" style="flex:2">🚀 تأكيد وبدء البرمجة الآن</button>
+    <button class="btn ghost" id="cfCancel" style="flex:1">إلغاء</button>
+  </div>
+</div></div>
+
+<!-- progress / result modal -->
+<div class="ov" id="ovRes"><div class="modal" id="resBox"></div></div>
+
+<div class="ov" id="ovBest"><div class="modal" style="max-width:560px">
+  <h3><svg viewBox="0 0 24 24"><path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 4v16"/></svg>أفضل تردد</h3>
+  <div id="bestModal"></div>
+  <div class="mbtns">
+    <button class="btn cy" id="bestApply" style="flex:2">✔ تطبيق الأفضل</button>
+    <button class="btn ghost" id="bestClose" style="flex:1">إغلاق</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ovRange"><div class="modal">
+  <h3 id="rgTitle">رينج جديد</h3>
+  <div class="row">
+    <div class="f" style="flex:1.6"><label>الشبكة (أول 3 أرقام)</label><input class="ip" id="rgNet" inputmode="decimal" placeholder="192.168.50"></div>
+    <div class="f"><label>Gateway</label><input class="ip" id="rgGw" inputmode="numeric" placeholder=".1"></div>
+  </div>
+  <div class="row">
+    <div class="f"><label>من</label><input class="ip" id="rgFrom" inputmode="numeric" value="1"></div>
+    <div class="f"><label>إلى</label><input class="ip" id="rgTo" inputmode="numeric" value="254"></div>
+  </div>
+  <div class="note">الـ Gateway هو آي بي الميكروتك في الرينج ده (آخر رقم بس). الأكسسات اللي هتتبرمج على الرينج ده هتاخده كـ Gateway و DNS.</div>
+  <div class="mbtns">
+    <button class="btn cy" id="rgSave" style="flex:2">حفظ</button>
+    <button class="btn ghost" id="rgDel" style="flex:1;color:var(--rd)">حذف</button>
+    <button class="btn ghost" id="rgCancel" style="flex:1">إلغاء</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const isNative=typeof window.Native!=='undefined';
+const isPC=isNative&&typeof Native.platform==='function'&&Native.platform()==='pc';
+const DEVW=isPC?'الكمبيوتر':'الموبايل';
+if(isPC)document.body.classList.add('pc');
+
+/* ---------- theme (auto / dark / light) ---------- */
+const ICON_SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const ICON_MOON='<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>';
+const ICON_AUTO='<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+let themeMode='auto';try{themeMode=JSON.parse(localStorage.getItem('ms_theme')||'"auto"')}catch(e){}
+const mqLight=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
+function isLight(){return themeMode==='light'||(themeMode==='auto'&&mqLight&&mqLight.matches)}
+function applyTheme(){const l=isLight();if(l)document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');
+ const b=document.getElementById('thmBtn');if(b){b.innerHTML=themeMode==='auto'?ICON_AUTO:(l?ICON_SUN:ICON_MOON);b.title='المظهر: '+({auto:'تلقائي',dark:'داكن',light:'فاتح'}[themeMode])}
+ document.querySelectorAll('.tsw button').forEach(x=>x.classList.toggle('act',x.dataset.m===themeMode));
+ try{if(isNative&&typeof Native.setTheme==='function')Native.setTheme(l)}catch(e){}}
+function setTheme(m){themeMode=m;try{localStorage.setItem('ms_theme',JSON.stringify(m))}catch(e){}applyTheme();
+ if(typeof toast==='function')toast('المظهر: '+({auto:'تلقائي حسب الجهاز',dark:'داكن 🌙',light:'فاتح ☀️'}[m]))}
+if(mqLight&&mqLight.addEventListener)mqLight.addEventListener('change',()=>{if(themeMode==='auto')applyTheme()});
+document.getElementById('thmBtn').onclick=()=>setTheme({auto:'dark',dark:'light',light:'auto'}[themeMode]);
+
+/* ---------- desktop layout ---------- */
+function buildDesktop(){
+ const side=document.getElementById('side');
+ const brand=document.querySelector('header .brand');const conn=document.getElementById('hdrConn');const tabs=document.querySelector('header .tabs');
+ document.getElementById('thmBtn').remove();
+ side.appendChild(brand);
+ conn.remove();side.appendChild(conn);
+ const l1=document.createElement('div');l1.className='slabel';l1.textContent='القائمة';side.appendChild(l1);
+ side.appendChild(tabs);
+ const l2=document.createElement('div');l2.className='slabel';l2.textContent='المظهر';side.appendChild(l2);
+ const tsw=document.createElement('div');tsw.className='tsw';
+ tsw.innerHTML='<button data-m="auto">'+ICON_AUTO+'تلقائي</button><button data-m="dark">'+ICON_MOON+'داكن</button><button data-m="light">'+ICON_SUN+'فاتح</button>';
+ tsw.querySelectorAll('button').forEach(b=>b.onclick=()=>setTheme(b.dataset.m));side.appendChild(tsw);
+ side.appendChild(document.querySelector('.bar'));
+ side.appendChild(document.getElementById('waLink'));
+ const cols=(sec,a,b)=>{const w=document.createElement('div');w.className='cols';const c1=document.createElement('div'),c2=document.createElement('div');c1.className=c2.className='col';
+  a.forEach(x=>x&&c1.appendChild(x));b.forEach(x=>x&&c2.appendChild(x));w.appendChild(c1);w.appendChild(c2);sec.appendChild(w)};
+ const set=document.getElementById('p-set');const sc=[...set.querySelectorAll(':scope>.card')];
+ cols(set,[sc[0],sc[2]],[sc[1],sc[3]]);
+ const dev=document.getElementById('p-dev');const dc=[...dev.querySelectorAll(':scope>.card')];
+ cols(dev,[dc[1]],[dc[2]]);
+ const hw=document.getElementById('p-hw');const hc=[...hw.querySelectorAll(':scope>.card')];
+ cols(hw,[hc[0],hc[1]],[hc[2],hc[3]]);
+}
+if(!isPC){document.body.appendChild(document.querySelector('header .tabs'))}
+if(isPC){buildDesktop();const pb=document.getElementById('btnProg');pb.lastChild.textContent='بدء البرمجة وحفظ الإعدادات'}
+applyTheme();
+const PHONE='01123840671';
+const CH5=[[36,5180],[40,5200],[44,5220],[48,5240],[52,5260,1],[56,5280,1],[60,5300,1],[64,5320,1],[100,5500,1],[104,5520,1],[108,5540,1],[112,5560,1],[116,5580,1],[120,5600,1],[124,5620,1],[128,5640,1],[132,5660,1],[136,5680,1],[140,5700,1],[149,5745],[153,5765],[157,5785],[161,5805],[165,5825]];
+const st={smart:'custom',wds:false,mode:'ap',enc:'none',ch:'36',bw:'80',hidden:false,off24:false,ch24:'1',isolate:true,lowAck:false,reboot:true,dhcpOff:true,v6off:true,bridgeWan:false,autoInc:false,connected:false,dev:null,freqs:null,busy:false};
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function q(s){return "'"+String(s).replace(/'/g,"'\\''")+"'"}
+const ipRe=/^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/;
+function store(k,v){try{localStorage.setItem('ms_'+k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{const v=localStorage.getItem('ms_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+
+/* ---------- tabs & engines ---------- */
+st.engine=load('engine','owrt');
+const ENG_PAGE={owrt:'p-set',ubnt:'p-ubnt',bb:'p-bb'};
+const ENG_SUB={owrt:'OpenWrt',ubnt:'Ubiquiti airOS',bb:'راوترات البرودباند'};
+let curTab='home';
+function goTab(t){curTab=t;$$('.tab').forEach(x=>x.classList.toggle('act',x.dataset.p===t));
+ const pid=t==='set'?ENG_PAGE[st.engine]:'p-'+t;$$('.page').forEach(p=>p.classList.toggle('act',p.id===pid));
+ if(!isPC)$('.bar').style.display=t==='set'?'':'none';window.scrollTo(0,0);
+ if(t==='term'){const tm=$('#term');tm.scrollTop=tm.scrollHeight}}
+$$('.tab').forEach(b=>b.onclick=()=>goTab(b.dataset.p));
+function engSum(){if(!$('#sFreq'))return;if(st.engine==='owrt'){upd();return}
+ if(st.engine==='ubnt'){$('#sFreq').innerHTML='<span class="c5">UBNT • '+(stU.mode==='ap'?'AP WDS':'Station WDS')+'</span>';$('#sIp').textContent='IP: '+($('#u_ip').value.trim()||$('#u_host').value.trim());$('#sV6').textContent=($('#u_ssid').value.trim()||'—');$('#sV6').className='ltr'}
+ else{$('#sFreq').innerHTML='<span class="c24">'+(stB.model==='tomato'?'Tomato':'Padavan')+' • PPPoE</span>';$('#sIp').textContent='IP: '+($('#b_lan').value.trim()||$('#b_host').value.trim());$('#sV6').textContent='IPv6: '+(stB.v6off?'مغلق 🔒':'مفتوح');$('#sV6').className=stB.v6off?'g':'a'}}
+function markEngine(){engSum();$$('.ec').forEach(x=>x.classList.toggle('act',x.dataset.e===st.engine));
+ const sb=document.querySelector('.brand .sub');if(sb)sb.textContent='مبرمج الأكسسات - '+ENG_SUB[st.engine];
+ const pb=$('#btnProg');if(pb)pb.lastChild.textContent=isPC?'بدء البرمجة وحفظ الإعدادات':'بدء البرمجة التلقائية وحفظ الإعدادات'}
+function selectEngine(e,silent){if(!ENG_PAGE[e]){toast('🛠 قيد التطوير — هيوصلك في تحديث تلقائي قريب');return}
+ st.engine=e;store('engine',e);markEngine();if(!silent)goTab('set')}
+$$('.ec').forEach(b=>b.onclick=()=>selectEngine(b.dataset.e));
+$$('[data-back]').forEach(b=>b.onclick=()=>goTab('home'));
+$$('.qa button').forEach(b=>b.onclick=()=>{const g=b.dataset.go;
+ if(g==='radar'){goTab('dev');setTimeout(()=>radarScan(),200)}else if(g==='best'){selectEngine('owrt',true);goTab('set');setTimeout(()=>bestScan(),200)}else goTab(g)});
+window.onBack=()=>{for(const id of ['ovConfirm','ovBest','ovRange']){if($('#'+id).classList.contains('show')){$('#'+id).classList.remove('show');return true}}
+ if($('#ovRes').classList.contains('show')&&!st.busy){stopWait();$('#ovRes').classList.remove('show');return true}
+ if(curTab!=='home'){goTab('home');return true}return false};
+
+/* ---------- toggles / chips ---------- */
+$$('.sw[data-k]').forEach(s=>s.onclick=()=>{const k=s.dataset.k;if(['off24','wds','dhcpOff','v6off'].includes(k)&&st.smart!=='custom'){st.smart='custom';$$('#smartModes button').forEach(b=>b.classList.toggle('act',b.dataset.m==='custom'))}st[k]=!st[k];s.classList.toggle('on',st[k]);upd()});
+$$('[data-eye]').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.eye);i.type=i.type==='password'?'text':'password'});
+$$('#hostChips .chip[data-v]').forEach(c=>c.onclick=()=>{$('#host').value=c.dataset.v;markHost()});
+function markHost(){$$('#hostChips .chip[data-v]').forEach(c=>c.classList.toggle('act',c.dataset.v===$('#host').value.trim()))}
+$('#host').oninput=markHost;
+$('#autoGw').onclick=()=>{if(!isNative){toast('متاح في البرنامج بس');return}
+ try{const w=JSON.parse(Native.wifiInfo());if(w.gateway){$('#host').value=w.gateway;markHost();toast('الراوتر: '+w.gateway+(w.ssid?' • '+w.ssid:''))}else toast(DEVW+' مش متوصل بشبكة')}catch(e){toast('تعذر قراءة الواي فاي')}};
+$$('#modeSeg button').forEach(b=>b.onclick=()=>{st.mode=b.dataset.v;$$('#modeSeg button').forEach(x=>x.classList.toggle('act',x===b));
+ $('#ssidLbl').textContent=st.mode==='ap'?'اسم الشبكة (5G SSID)':'اسم الشبكة الرئيسية اللي هيلتقطها';$('#apOnly').classList.toggle('hid',st.mode!=='ap');$('#bssidW').classList.toggle('hid',st.mode!=='sta');upd()});
+$$('#encSeg button').forEach(b=>b.onclick=()=>{st.enc=b.dataset.v;$$('#encSeg button').forEach(x=>x.classList.toggle('act',x===b));$('#keyWrap').classList.toggle('hid',st.enc==='none');upd()});
+function buildCh(){const box=$('#chChips');box.querySelectorAll('.chip').forEach(c=>c.remove());
+ const list=st.freqs?st.freqs.map(f=>f.ch):[36,40,44,48,149,153,157,161,165];
+ const all=['auto',...list.map(String)];if(!all.includes(st.ch))st.ch='36';
+ all.forEach(v=>{const info=CH5.find(c=>String(c[0])===v);const b=document.createElement('button');b.className='chip'+(v===st.ch?' act':'')+(info&&info[2]?' dfs':'');b.textContent=v==='auto'?'Auto':v;b.onclick=()=>{st.ch=v;buildCh();buildFreq();upd()};box.appendChild(b)})}
+$$('#bwChips .chip').forEach(c=>c.onclick=()=>{st.bw=c.dataset.v;$$('#bwChips .chip').forEach(x=>x.classList.toggle('act',x===c));upd()});
+$$('#endChips .chip').forEach(c=>c.onclick=()=>{const p=$('#newip').value.trim().split('.');if(p.length===4){p[3]=c.dataset.v;$('#newip').value=p.join('.')}upd()});
+$('#newip').oninput=upd;
+$$('#ch24Chips .chip').forEach(c=>c.onclick=()=>{st.ch24=c.dataset.v;$$('#ch24Chips .chip').forEach(x=>x.classList.toggle('act',x===c));upd()});
+$('#advBtn').onclick=()=>{$('#advBtn').classList.toggle('open');$('#advBox').classList.toggle('hid')};
+$('#rndSsid').onclick=()=>{const w=['Fast','Net','Speed','Max','Pro','Sky','Star','Zone'];$('#ssid').value=w[Math.random()*w.length|0]+'_5G_'+(1000+(Math.random()*9000|0))};
+$('#waLink').onclick=e=>{e.preventDefault();const u='https://wa.me/2'+PHONE;if(isNative)Native.openUrl(u);else window.open(u)};
+
+function upd(){
+ const ip=$('#newip').value.trim();const last=ip.split('.')[3];
+ $$('#endChips .chip').forEach(c=>c.classList.toggle('act',c.dataset.v===last));
+ $('#sFreq').innerHTML='<span class="c5">'+(st.mode==='ap'?'5G Ch '+(st.ch==='auto'?'Auto':st.ch):'5G Client')+'</span>'+(st.off24?'':' + <span class="c24">2.4G Ch '+(st.ch24==='auto'?'Auto':st.ch24)+'</span>');
+ $('#box24').classList.toggle('hid',st.off24);$('#wPill').textContent=st.off24?'5GHz فقط':'Dual-Band';$('#wSub').textContent=st.off24?'التردد المستهدف: 5GHz مع إيقاف 2.4GHz تماماً':'شبكة 5GHz وشبكة 2.4GHz بأسماء منفصلة';
+ $('#sIp').textContent='IP: '+ip;
+ try{const ag=autoGw(ip);$('#gw').placeholder=ag?'تلقائي: '+ag:'تلقائي';$('#dns').placeholder='فاضي (بدون DNS)'}catch(e){}
+ $('#sV6').textContent='IPv6: '+(st.v6off?'مغلق 🔒':'مفتوح');$('#sV6').className=st.v6off?'g':'a';
+ saveForm();
+ if(st.engine&&st.engine!=='owrt')engSum();
+}
+
+/* ---------- smart modes ---------- */
+const SMART={apb:{mode:'ap',off24:true,wds:false,dhcpOff:true,v6off:true},street:{mode:'ap',off24:false,wds:true,dhcpOff:true,v6off:true},cwds:{mode:'sta',off24:true,wds:true,dhcpOff:true,v6off:true},custom:null};
+function setSw(k,v){st[k]=v;const x=$('.sw[data-k='+k+']');if(x)x.classList.toggle('on',v)}
+function applySmart(m,quiet){st.smart=m;$$('#smartModes button').forEach(b=>b.classList.toggle('act',b.dataset.m===m));const p=SMART[m];
+ if(p){['off24','wds','dhcpOff','v6off'].forEach(k=>setSw(k,p[k]));const mb=$('#modeSeg button[data-v='+p.mode+']');if(mb)mb.click();
+  if(!quiet)toast({apb:'🧠 AP Bridge 5G: بث 5G + قفل 2.4 و DHCP و IPv6',street:'🧠 راوتر الشوارع: 2.4 + 5G بوضع AP WDS',cwds:'🧠 استقبال Client WDS: ربط شفاف 5GHz'}[m])}
+ upd()}
+$$('#smartModes button').forEach(b=>b.onclick=()=>applySmart(b.dataset.m));
+
+/* ---------- form persistence ---------- */
+const FIELDS=['host','port','user','ssid','ssid24','ageing','bssid','newip','mask','gw','dns','hostname','txp','country'];
+function getForm(){const o={};FIELDS.forEach(f=>o[f]=$('#'+f).value);['smart','wds','mode','enc','ch','bw','ch24','hidden','isolate','lowAck','reboot','off24','dhcpOff','v6off','bridgeWan','autoInc'].forEach(k=>o[k]=st[k]);o.wkey=$('#wkey').value;return o}
+function setForm(o){if(!o)return;if(o.smart){st.smart=o.smart;$$('#smartModes button').forEach(b=>b.classList.toggle('act',b.dataset.m===o.smart))}FIELDS.forEach(f=>{if(o[f]!=null)$('#'+f).value=o[f]});if(o.wkey!=null)$('#wkey').value=o.wkey;
+ ['wds','hidden','isolate','lowAck','reboot','off24','dhcpOff','v6off','bridgeWan','autoInc'].forEach(k=>{if(o[k]!=null){st[k]=!!o[k];const s=$('.sw[data-k='+k+']');if(s)s.classList.toggle('on',st[k])}});
+ if(o.mode)$('#modeSeg button[data-v='+o.mode+']').click();if(o.enc)$('#encSeg button[data-v="'+o.enc+'"]').click();
+ if(o.ch)st.ch=String(o.ch);if(o.ch24){st.ch24=String(o.ch24);$$('#ch24Chips .chip').forEach(x=>x.classList.toggle('act',x.dataset.v===st.ch24))}if(o.bw){st.bw=String(o.bw);$$('#bwChips .chip').forEach(x=>x.classList.toggle('act',x.dataset.v===st.bw))}
+ buildCh();markHost();upd()}
+let _sv;function saveForm(){clearTimeout(_sv);_sv=setTimeout(()=>store('form2',getForm()),300)}
+['ssid','ssid24','wkey','mask','gw','dns','hostname','txp','country','host','port','user'].forEach(f=>$('#'+f).addEventListener('input',saveForm));
+['txp','country'].forEach(f=>$('#'+f).addEventListener('change',saveForm));
+
+/* ---------- templates ---------- */
+function renderTpl(){const l=load('tpls',[]);const b=$('#tplList');
+ if(!l.length){b.innerHTML='<div class="empty">لا توجد قوالب محفوظة بعد.<br>يمكنك حفظ إعداداتك المتكررة للرجوع لها بضغطة زر.</div>';return}
+ b.innerHTML='';l.forEach((t,i)=>{const d=document.createElement('div');d.className='tpl';
+  d.innerHTML='<div class="n"><b>'+esc(t.name)+'</b><small class="ltr">'+esc(t.f.ssid||'-')+' • Ch '+esc(t.f.ch)+' • '+esc(t.f.newip)+'</small></div><button class="ap">تطبيق</button><button class="del">حذف</button>';
+  d.querySelector('.ap').onclick=()=>{setForm(t.f);toast('تم تطبيق القالب "'+t.name+'"')};
+  d.querySelector('.del').onclick=()=>{l.splice(i,1);store('tpls',l);renderTpl()};b.appendChild(d)})}
+$('#tplSave').onclick=()=>{const n=$('#tplName').value.trim()||('قالب '+(load('tpls',[]).length+1));const l=load('tpls',[]);const f=getForm();delete f.host;delete f.port;delete f.user;
+ const i=l.findIndex(t=>t.name===n);if(i>=0)l[i].f=f;else l.push({name:n,f});store('tpls',l);$('#tplName').value='';renderTpl();toast('تم حفظ القالب "'+n+'"')};
+
+/* ---------- terminal ---------- */
+let logN=0;const term=$('#term');let logTxt=[];
+function log(line,cls){if(logN===0&&!logTxt.length)term.innerHTML='';
+ const s=document.createElement('span');s.className=cls||'l-out';
+ if(/[\u0600-\u06FF]/.test(line))s.classList.add('ar');
+ s.textContent=line+'\n';term.appendChild(s);logTxt.push(line);
+ if(term.childNodes.length>3000)term.removeChild(term.firstChild);
+ term.scrollTop=term.scrollHeight}
+function classify(l){if(l.startsWith('$ '))return'l-cmd';if(l.startsWith('==')||l.startsWith('>>'))return'l-sec';if(l.startsWith('!!')||/error|failed|not found|invalid/i.test(l))return'l-err';if(l.startsWith('OK')||l.startsWith('✔'))return'l-ok';return'l-out'}
+$('#logClear').onclick=()=>{term.innerHTML='';logTxt=[];logN=0;$('#logBadge').textContent='0'};
+$('#logCopy').onclick=()=>{const t=logTxt.join('\n');if(isNative)Native.copy(t);else navigator.clipboard&&navigator.clipboard.writeText(t);toast('تم نسخ السجل')};
+
+/* ---------- SSH bridge ---------- */
+const jobs={};let jobSeq=0;
+window.MS_onLine=(id,line)=>{const j=jobs[id];if(!j)return;
+ if(line.startsWith('@@sys ')){const m=line.slice(6);log(m.startsWith('connecting')?'# الاتصال بـ '+m.slice(11)+' ...':'# تم الاتصال عبر SSH ✔','l-sys');return}
+ if(line.startsWith('@@err '))line=line.slice(6);
+ j.out.push(line);if(!j.quiet)log(line,classify(line));if(j.onLine)j.onLine(line)};
+window.MS_onDone=(id,code,err)=>{const j=jobs[id];if(!j)return;delete jobs[id];j.resolve({code,err,out:j.out})};
+function conn(){return{host:$('#host').value.trim(),port:parseInt($('#port').value)||22,user:$('#user').value.trim()||'root',pass:$('#pass').value}}
+function ssh(script,opt){opt=opt||{};const c=opt.conn||conn();const id='j'+(++jobSeq);
+ return new Promise(res=>{jobs[id]={out:[],resolve:res,quiet:opt.quiet,onLine:opt.onLine};logN++;$('#logBadge').textContent=logN;
+  log('','l-dim');log('───── '+(opt.title||'تنفيذ')+' @ '+c.host+' ─────','l-dim');
+  const proto=opt.proto||'ssh';
+  if(isNative){if(proto!=='ssh'&&typeof Native.runT==='function')Native.runT(id,c.host,c.port,c.user,c.pass,script,proto);else Native.run(id,c.host,c.port,c.user,c.pass,script)}else mockRun(id,c,script)})}
+function errText(e){const [k,...r]=String(e).split('|');const m=r.join('|');
+ return({AUTH:'فشل تسجيل الدخول: تأكد من كلمة المرور',TIMEOUT:'انتهت مهلة الاتصال: تأكد إنك متوصل بشبكة الراوتر والآي بي صح',REFUSED:'الراوتر رفض الاتصال على المنفذ: SSH مقفول أو المنفذ غلط',UNREACH:'الآي بي مش متاح من '+DEVW,ALGO:'نوع تشفير SSH غير مدعوم'}[k]||'فشل الاتصال')+(m?' ('+m+')':'')}
+
+/* ---------- device info ---------- */
+const INFO=`exec 2>&1
+echo "MODEL=$(cat /tmp/sysinfo/model 2>/dev/null || grep -m1 -i machine /proc/cpuinfo | cut -d: -f2)"
+echo "BOARD=$(cat /tmp/sysinfo/board_name 2>/dev/null)"
+[ -f /etc/openwrt_release ] && . /etc/openwrt_release
+echo "FW=$DISTRIB_DESCRIPTION"
+echo "TARGET=$DISTRIB_TARGET"
+echo "HOST=$(uci -q get system.@system[0].hostname || hostname)"
+echo "LANIP=$(uci -q get network.lan.ipaddr)"
+echo "DHCP=$(uci -q get dhcp.lan.ignore)"
+echo "KERNEL=$(uname -r)"
+echo "CPU=$(grep -m1 -iE 'system type|cpu model|model name' /proc/cpuinfo | cut -d: -f2)"
+echo "UPTIME=$(cut -d. -f1 /proc/uptime)"
+echo "MEM=$(awk '/MemTotal/{t=$2}/MemAvailable/{a=$2}END{print int(t/1024)" "int(a/1024)}' /proc/meminfo)"
+echo "MAC=$(cat /sys/class/net/br-lan/address 2>/dev/null)"
+for r in $(uci -q show wireless | sed -n "s/^wireless\\.\\([^.=]*\\)=wifi-device$/\\1/p"); do
+ echo "RADIO=$r|$(uci -q get wireless.$r.band)|$(uci -q get wireless.$r.hwmode)|$(uci -q get wireless.$r.channel)|$(uci -q get wireless.$r.htmode)|$(uci -q get wireless.$r.disabled)|$(uci -q get wireless.$r.txpower)"
+done
+uci -q show wireless | sed -n "s/^wireless\\.\\([^.=]*\\)=wifi-iface$/\\1/p" | while read i; do
+ echo "IFACE=$i|$(uci -q get wireless.$i.device)|$(uci -q get wireless.$i.mode)|$(uci -q get wireless.$i.ssid)|$(uci -q get wireless.$i.encryption)|$(uci -q get wireless.$i.disabled)"
+done
+for d in $(ls /sys/class/ieee80211 2>/dev/null) $(iwinfo 2>/dev/null | sed -n 's/^\\([^ ]*\\) *ESSID.*/\\1/p'); do
+ FL=$(iwinfo $d freqlist 2>/dev/null)
+ echo "$FL" | grep -q ' 5\\.[0-9]* GHz' || continue
+ echo "$FL" | sed -n 's/^[* ]*\\(5\\.[0-9]*\\) GHz (.*Channel \\([0-9]*\\)).*/FREQ=\\2|\\1/p'
+ echo "$FL" | grep -iE 'restricted|no_ir|dfs|radar' | sed -n 's/.*Channel \\([0-9]*\\)).*/RESTR=\\1/p'
+ break
+done
+echo "END=1"`;
+function parseInfo(out){const d={radios:[],ifaces:[],freqs:[],restr:[]};out.forEach(l=>{const i=l.indexOf('=');if(i<1)return;const k=l.slice(0,i),v=l.slice(i+1).trim();
+ if(k==='RADIO'){const p=v.split('|');d.radios.push({name:p[0],band:p[1],hw:p[2],ch:p[3],ht:p[4],dis:p[5],txp:p[6]})}
+ else if(k==='IFACE'){const p=v.split('|');d.ifaces.push({name:p[0],dev:p[1],mode:p[2],ssid:p[3],enc:p[4],dis:p[5]})}
+ else if(k==='FREQ'){const p=v.split('|');if(!d.freqs.find(f=>f.ch==p[0]))d.freqs.push({ch:+p[0],f:p[1]})}
+ else if(k==='RESTR')d.restr.push(+v);else d[k]=v});
+ d.radios.forEach(r=>{r.is5=/5g/i.test(r.band)||r.hw==='11a'||(+r.ch>14);r.is24=!r.is5&&!/6g|60g/i.test(r.band)});
+ return d}
+async function checkConn(silent){const c=conn();if(!ipRe.test(c.host)){toast('آي بي الراوتر غلط');return null}
+ const b=$('#btnCheck');b.disabled=true;b.querySelector('span').textContent='جارٍ الاتصال...';setConn(false,'جارٍ الاتصال...');
+ const r=await ssh(INFO,{title:'فحص الاتصال وقراءة العتاد',quiet:true});
+ b.disabled=false;b.querySelector('span').textContent='فحص الاتصال وقراءة مواصفات الجهاز';
+ if(r.err||!r.out.some(l=>l==='END=1')){setConn(false);const m=r.err?errText(r.err):'الراوتر رد بس مش OpenWrt أو الأوامر فشلت';log('!! '+m,'l-err');if(!silent)toast(m);return null}
+ const d=parseInfo(r.out);st.dev=d;st.connected=true;
+ const has5=d.radios.some(x=>x.is5);
+ log('✔ تم الاتصال بنجاح! الموديل: '+(d.MODEL||'?')+' | النظام: '+(d.FW||'?'),'l-ok');
+ d.radios.forEach(x=>log('   • '+x.name+': '+(x.is5?'5GHz':x.is24?'2.4GHz':x.band)+' ch='+x.ch+' '+x.ht+(x.dis==='1'?' (معطل)':''),'l-out'));
+ if(!has5)log('!! تنبيه: مفيش كارت 5GHz في الراوتر ده','l-err');
+ st.freqs=d.freqs.length?d.freqs.map(f=>({ch:f.ch,f:f.f,dfs:d.restr.includes(f.ch)||!!(CH5.find(c=>c[0]===f.ch)||[])[2]})):null;
+ setConn(true,d.MODEL);devSetModel(conn().host,d.MODEL);renderDev();buildCh();buildFreq();renderHw();
+ if(!silent)toast('تم الاتصال بنجاح بالجهاز!');return d}
+$('#btnCheck').onclick=()=>checkConn(false);
+$('#btnOpenPage').onclick=()=>{const h=$('#host').value.trim();if(!ipRe.test(h)){toast('آي بي الراوتر غلط');return}
+ const u='http://'+h+'/cgi-bin/luci/';toast('جارٍ فتح صفحة الأكسس: '+h);if(isNative)Native.openUrl(u);else window.open(u)};
+$('#hwRefresh').onclick=()=>checkConn(false);
+function setConn(on,txt){st.connected=on;$('#sshDot').classList.toggle('on',on);$('#hdrDot').classList.toggle('on',on);$('#sshPill').classList.toggle('on',on);
+ $('#sshTxt').textContent=on?'متصل':(txt||'غير متصل');$('#hdrTxt').textContent=on?'متصل: '+(txt||''):(txt||'غير متصل');
+ $('#sshCard').classList.toggle('ok',on);$('#sshIc').classList.toggle('g',on);$('#btnCheck').classList.toggle('g',on);if(!on)$('#devBox').innerHTML=''}
+function renderDev(){const d=st.dev;const r5=d.radios.find(x=>x.is5);
+ $('#devBox').innerHTML='<div class="dev"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div style="min-width:0"><b>الموديل: <span class="ltr">'+esc(d.MODEL||'-')+'</span></b><small class="ltr" style="text-align:right">'+esc(d.FW||'-')+(r5?' • 5G: '+esc(r5.name):'')+'</small></div></div>'}
+function renderHw(){const d=st.dev;if(!d)return;const up=+d.UPTIME||0;const mem=(d.MEM||'').split(' ');
+ let h=[['طراز الجهاز (Model)',d.MODEL],['اللوحة (Board)',d.BOARD],['إصدار النظام (Firmware)',d.FW],['المعالج',d.CPU||d.TARGET],['النواة',d.KERNEL],['الذاكرة',mem[0]?mem[0]+' MB (متاح '+mem[1]+' MB)':'-'],['اسم المضيف',d.HOST],['آي بي LAN',d.LANIP],['MAC',d.MAC],['سيرفر DHCP',d.DHCP==='1'?'معطل (مغلق)':'مفعل'],['مدة التشغيل',Math.floor(up/3600)+' ساعة '+Math.floor(up%3600/60)+' دقيقة']]
+ .map(([k,v])=>'<div class="kv"><span>'+k+'</span><b>'+esc(v||'-')+'</b></div>').join('');
+ h+='<div style="margin-top:10px;font-weight:800">كروت الواي فاي (Radios)</div>';
+ d.radios.forEach(r=>{const ifs=d.ifaces.filter(i=>i.dev===r.name);
+  h+='<div class="radio"><div class="h"><span class="ltr">'+esc(r.name)+'</span><span class="'+(r.is5?'c5':'c24')+'">'+(r.is5?'5GHz':r.is24?'2.4GHz':esc(r.band))+(r.dis==='1'?' • معطل 🚫':' • مفعل')+'</span></div><small class="ltr" style="display:block;text-align:right">ch '+esc(r.ch||'-')+' • '+esc(r.ht||'-')+(r.txp?' • '+esc(r.txp)+'dBm':'')+'</small>'+
+  ifs.map(i=>'<small style="display:block">↳ '+esc(i.mode)+' • <span class="ltr '+(r.is5?'c5':'c24')+'">'+esc(i.ssid||'-')+'</span> • '+esc(i.enc||'none')+(i.dis==='1'?' (معطل)':'')+'</small>').join('')+'</div>'});
+ $('#hwInfo').innerHTML=h}
+function buildFreq(){const g=$('#freqGrid');const l=st.freqs||CH5.filter(c=>!c[2]).map(c=>({ch:c[0],f:(c[1]/1000).toFixed(3),dfs:false}));
+ g.innerHTML='';if(!st.freqs){const n=document.createElement('div');n.className='note';n.style.gridColumn='1/-1';n.textContent='دي القنوات القياسية. بعد فحص الاتصال هتظهر الترددات الحقيقية المدعومة من كارت الراوتر.';g.appendChild(n)}
+ l.forEach(c=>{const b=document.createElement('button');b.className=(c.dfs?'dfs ':'')+(String(c.ch)===st.ch?'act':'');
+  b.innerHTML='<b>القناة '+c.ch+'</b><small>'+c.f+' GHz'+(c.dfs?' (DFS)':'')+'</small>';
+  b.onclick=()=>{st.ch=String(c.ch);buildCh();buildFreq();upd();toast('تم اختيار التردد: القناة '+c.ch)};g.appendChild(b)})}
+
+/* ---------- best channel ---------- */
+const SCAN=`exec 2>&1
+LIST="$(iwinfo 2>/dev/null | sed -n 's/^\\([^ ]*\\) *ESSID.*/\\1/p') $(ls /sys/class/ieee80211 2>/dev/null)"
+for d in $LIST; do
+ C=$(iwinfo $d info 2>/dev/null | sed -n 's/.*Channel: \\([0-9]*\\).*/\\1/p' | head -n1)
+ [ -n "$C" ] && echo "OWN=$d|$C"
+ iwinfo $d scan 2>/dev/null | awk -v d="$d" '
+  /Address:/{a=$NF;e="";c="";sg=""}
+  /ESSID:/{e=$0;sub(/.*ESSID: /,"",e);gsub(/"/,"",e)}
+  /Channel:/{if(match($0,/Channel: [0-9]+/))c=substr($0,RSTART+9,RLENGTH-9)}
+  /Signal:/{if(match($0,/Signal: -?[0-9]+/)){sg=substr($0,RSTART+8,RLENGTH-8);print "NET="a"|"c"|"sg"|"e}}'
+done
+echo END=1`;
+let bestRes=null;
+function sigW(s){return Math.max(0,(+s)+95)}            // -45dBm => 50, -90 => 5
+function analyze(nets){
+ const n24=nets.filter(n=>n.ch>=1&&n.ch<=14),n5=nets.filter(n=>n.ch>=32&&n.ch<=177);
+ // 2.4: channels overlap if |a-b|<5
+ const c24=[1,6,11].map(c=>{let sc=0,cnt=0;n24.forEach(n=>{const d=Math.abs(n.ch-c);if(d<5){sc+=sigW(n.sig)*(1-d/5);if(d===0)cnt++}});return{ch:c,score:sc,cnt}});
+ // 5G: blocks by width
+ const bw=+st.bw||80;const blk=(c)=>bw>=80?(c<=48?'a':c<=64?'b':c<=144?'c'+Math.floor((c-100)/16):c<=161?'d':'e'):bw===40?Math.floor((c-36)/8)+'':String(c);
+ const allowed=(st.freqs?st.freqs.filter(f=>!f.dfs).map(f=>f.ch):[36,40,44,48,149,153,157,161,165]).filter(c=>bw<80||c!==165);
+ const c5=allowed.map(c=>{let sc=0,cnt=0;n5.forEach(n=>{if(blk(n.ch)===blk(c)){sc+=sigW(n.sig)*(n.ch===c?1:.7);if(n.ch===c)cnt++}});return{ch:c,score:sc,cnt}});
+ const pick=a=>a.length?a.slice().sort((x,y)=>x.score-y.score||x.ch-y.ch)[0].ch:null;
+ return{c24,c5,b24:pick(c24),b5:pick(c5),n24,n5}}
+function renderBest(el){if(!bestRes){el.innerHTML='<div class="empty">لسه مفيش فحص.</div>';return}
+ const r=bestRes;const bars=(arr,best,cur,color)=>{const mx=Math.max(1,...arr.map(x=>x.score));
+  return arr.map(x=>'<div class="chb'+(x.ch===best?' best':'')+(String(x.ch)===String(cur)?' cur':'')+'"><span class="k">'+x.ch+'</span><span class="bar2"><i style="width:'+Math.max(3,Math.round(x.score*100/mx))+'%;background:'+(x.ch===best?'var(--gr)':color)+'"></i></span><span class="v">'+(x.cnt?x.cnt+' شبكة':'فاضية')+(x.ch===best?' ✔':'')+'</span></div>').join('')};
+ let h='<div class="note" style="margin-top:0">الراوتر لقى <b>'+r.n24.length+'</b> شبكة على 2.4GHz و <b>'+r.n5.length+'</b> شبكة على 5GHz. الشريط الأقصر = زحمة أقل.</div>';
+ h+='<div class="bhead"><span><span class="bt bt5">5G</span> عرض '+st.bw+'MHz</span>'+(r.b5?'<span class="bpick">الأفضل: القناة '+r.b5+'</span>':'')+'</div>'+bars(r.c5,r.b5,st.ch,'var(--b5)');
+ h+='<div class="bhead"><span><span class="bt bt24">2.4G</span> القنوات 1 / 6 / 11</span>'+(r.b24?'<span class="bpick">الأفضل: القناة '+r.b24+'</span>':'')+'</div>'+bars(r.c24,r.b24,st.ch24,'var(--b24)');
+ const top=r.n24.concat(r.n5).sort((a,b)=>b.sig-a.sig).slice(0,30);
+ if(top.length)h+='<div class="bhead" style="font-size:13px">أقوى الشبكات حوالين الراوتر</div><div class="nets">'+top.map(n=>'<div><span class="'+(n.ch>14?'c5':'c24')+'">'+esc(n.ssid||'(مخفية)')+'</span><span>Ch '+n.ch+' • '+n.sig+' dBm</span></div>').join('')+'</div>';
+ el.innerHTML=h}
+async function bestScan(){const c=conn();if(!ipRe.test(c.host)){toast('آي بي الراوتر غلط');return}
+ const bs=[$('#btnBest'),$('#btnBest2')];bs.forEach(b=>{b.disabled=true});const old=$('#btnBest span').textContent;$('#btnBest span').textContent='⏳ الراوتر بيمسح الشبكات... (حوالي 10 ثواني)';$('#btnBest2').textContent='⏳ جارٍ الفحص...';
+ const r=await ssh(SCAN,{title:'فحص الشبكات المحيطة',quiet:true});
+ bs.forEach(b=>{b.disabled=false});$('#btnBest span').textContent=old;$('#btnBest2').textContent='📡 فحص واختيار أفضل تردد';
+ if(r.err||!r.out.includes('END=1')){toast(r.err?errText(r.err):'الفحص مكملش');log('!! فحص الشبكات: '+(r.err?errText(r.err):'no END'),'l-err');return}
+ const seen={};const nets=[];r.out.forEach(l=>{if(!l.startsWith('NET='))return;const [a,ch,sig,...e]=l.slice(4).split('|');if(!+ch||seen[a])return;seen[a]=1;nets.push({bssid:a,ch:+ch,sig:+sig,ssid:e.join('|')})});
+ if(!nets.length){toast('الراوتر مرجعش شبكات - اتأكد إن الواي فاي شغال عليه');log('!! الفحص رجع فاضي: ممكن الكارت مقفول أو الدرايفر مش بيدعم الفحص','l-err');return}
+ bestRes=analyze(nets);log('✔ فحص الشبكات: '+nets.length+' شبكة • أفضل 5G = '+bestRes.b5+' • أفضل 2.4G = '+bestRes.b24,'l-ok');
+ renderBest($('#bestBox'));renderBest($('#bestModal'));$('#ovBest').classList.add('show')}
+$('#btnBest').onclick=bestScan;$('#btnBest2').onclick=bestScan;
+$('#bestClose').onclick=()=>$('#ovBest').classList.remove('show');
+$('#bestApply').onclick=()=>{if(!bestRes)return;if(bestRes.b5){st.ch=String(bestRes.b5)}if(bestRes.b24){st.ch24=String(bestRes.b24);$$('#ch24Chips .chip').forEach(x=>x.classList.toggle('act',x.dataset.v===st.ch24))}
+ buildCh();buildFreq();upd();$('#ovBest').classList.remove('show');renderBest($('#bestBox'));toast('✔ اتطبق: 5G قناة '+bestRes.b5+' • 2.4G قناة '+bestRes.b24)};
+
+/* ---------- history ---------- */
+function renderHist(){const l=load('hist',[]);$('#histCount').textContent=l.length+' جهاز';
+ $('#histList').innerHTML=l.length?l.slice().reverse().slice(0,100).map(h=>'<div class="hist"><span>'+esc(h.t)+' • '+esc(h.model||'')+'</span><b>'+esc(h.ip)+' • '+esc(h.ssid)+'</b></div>').join(''):'<div class="empty">لسه مفيش أجهزة متبرمجة.</div>'}
+$('#histClear').onclick=()=>{store('hist',[]);renderHist()};
+
+/* ---------- programming script ---------- */
+function autoGw(ip){const p=String(ip).split('.');if(p.length!==4)return'';const r=rangeOf(ip);return p.slice(0,3).join('.')+'.'+(r?r.gw:1)}
+function cfg(){const ip=$('#newip').value.trim();const ag=autoGw(ip);
+ return{ip,mask:$('#mask').value.trim()||'255.255.255.0',gw:$('#gw').value.trim()||ag,
+  dns:$('#dns').value.trim().split(/[\s,]+/).filter(Boolean),
+  ssid:$('#ssid').value.trim(),ssid24:$('#ssid24').value.trim(),ch24:st.ch24,key:$('#wkey').value,txp:$('#txp').value,country:$('#country').value,
+  hostname:$('#hostname').value.trim(),ageing:$('#ageing').value.trim(),rootpw:$('#rootpw').value,mode:st.mode,reboot:st.reboot,isolate:st.isolate,lowAck:st.lowAck,enc:st.enc,ch:st.ch,bw:st.bw,hidden:st.hidden,
+  off24:st.off24,dhcpOff:st.dhcpOff,v6off:st.v6off,bridgeWan:st.bridgeWan,wds:st.wds,bssid:$('#bssid').value.trim()}}
+function validate(c){
+ if(!ipRe.test($('#host').value.trim()))return'آي بي الراوتر غلط';
+ if(!ipRe.test(c.ip))return'الآي بي الجديد غلط';
+ if(!ipRe.test(c.mask))return'الـ Netmask غلط';
+ if(c.gw&&!ipRe.test(c.gw))return'الـ Gateway غلط';
+ if(c.dns.some(d=>!ipRe.test(d)))return'الـ DNS غلط';
+ {const rg=rangeOf(c.ip);if(rg&&+c.ip.split('.')[3]===rg.gw)return'الآي بي '+c.ip+' ده آي بي الميكروتك (Gateway) في الرينج ده - اختار آي بي تاني';}
+ if(c.gw===c.ip)return'الـ Gateway مينفعش يبقى نفس آي بي الأكسس';
+ if(!c.ssid)return'اكتب اسم الشبكة (SSID)';
+ if(c.bssid&&!/^([0-9a-f]{2}:){5}[0-9a-f]{2}$/i.test(c.bssid))return'الـ BSSID لازم يبقى زي AA:BB:CC:DD:EE:FF';
+ if(c.ssid.length>32)return'اسم الشبكة أقصاه 32 حرف';
+ if(c.ageing&&!/^\d{1,5}$/.test(c.ageing))return'الـ Ageing time لازم يبقى رقم';
+ if(!c.off24&&!c.ssid24)return'اكتب اسم شبكة 2.4GHz';
+ if(c.ssid24.length>32)return'اسم شبكة 2.4 أقصاه 32 حرف';
+ if(c.enc!=='none'&&(c.key.length<8||c.key.length>63))return'كلمة سر الواي فاي من 8 لـ 63 خانة';
+ return''}
+function script(c){const L=[];const A=s=>L.push(s);
+ A('exec 2>&1');
+ A('run(){ echo "$ $*"; "$@" || echo "!! فشل: $*"; }');
+ A('sec(){ echo ""; echo "== $*"; }');
+ A('SSID='+q(c.ssid)+'; KEY='+q(c.key)+'; ENC='+q(c.enc)+'; CH='+q(c.ch)+'; BW='+q(c.bw)+'; MODE='+q(c.mode));
+ A('NEWIP='+q(c.ip)+'; MASK='+q(c.mask)+'; GW='+q(c.gw));
+ A('sec "🔍 فحص واجهات الوايرلس وتحديد كارت 5GHz..."');
+ A('R5=""; R2=""; RLIST=""');
+ A(`for r in $(uci -q show wireless | sed -n "s/^wireless\\.\\([^.=]*\\)=wifi-device$/\\1/p"); do
+  b=$(uci -q get wireless.$r.band); h=$(uci -q get wireless.$r.hwmode); c=$(uci -q get wireless.$r.channel)
+  t=2
+  case "$b" in 5g) t=5;; 2g) t=2;; 6g|60g) t=6;; *) case "$h" in 11a) t=5;; *) case "$c" in ''|auto) t=2;; *) [ "$c" -gt 14 ] 2>/dev/null && t=5;; esac;; esac;; esac
+  [ "$t" = 5 ] && [ -z "$R5" ] && R5=$r
+  [ "$t" = 2 ] && RLIST="$RLIST $r"
+done`);
+ A('if [ -z "$R5" ]; then echo "!! مفيش كارت 5GHz في الراوتر ده - تم الإلغاء بدون أي تغيير"; exit 3; fi');
+ A('echo "OK كارت 5GHz: $R5 | كروت 2.4GHz:${RLIST:- لا يوجد}"');
+ A(`I5=$(uci -q show wireless | sed -n "s/^wireless\\.\\([^.=]*\\)\\.device='$R5'$/\\1/p" | head -n1)`);
+ A('if [ -z "$I5" ]; then echo ">> إنشاء واجهة واي فاي جديدة لتردد 5GHz..."; I5=$(uci add wireless wifi-iface); run uci set wireless.$I5.device=$R5; fi');
+ A('echo "OK واجهة الواي فاي: $I5"');
+
+ A('sec "📶 ضبط كارت 5GHz: القناة=$CH | عرض القناة=${BW}MHz"');
+ A('run uci set wireless.$R5.disabled=0');
+ if(c.mode==='ap'){
+  A('run uci set wireless.$R5.channel="$CH"');
+  A('CUR=$(uci -q get wireless.$R5.htmode); case "$CUR" in HE*) HT=HE$BW;; HT*) [ "$BW" = 80 ] && HT=HT40 || HT=HT$BW; iw list 2>/dev/null | grep -q VHT && HT=VHT$BW;; *) HT=VHT$BW;; esac');
+  A('run uci set wireless.$R5.htmode=$HT');
+  if(c.txp)A('run uci set wireless.$R5.txpower='+q(c.txp));else A('uci -q delete wireless.$R5.txpower');
+  if(c.country)A('run uci set wireless.$R5.country='+q(c.country));
+ }
+ A('sec "🔧 تطبيق إعدادات شبكة 5GHz: الوضع=$MODE | الاسم=\\"$SSID\\""');
+ if(c.mode==='ap'){
+  A('run uci set wireless.$I5.mode=ap');
+  A('run uci set wireless.$I5.network=lan');
+  A('uci -q delete wireless.$I5.bssid; true');
+  if(c.wds)A('run uci set wireless.$I5.wds=1');else A('uci -q delete wireless.$I5.wds; true');
+ }else{
+  if(c.wds){
+   A('echo ">> استقبال Client WDS: ربط شفاف لكارت 5GHz داخل الـ LAN"');
+   A('run uci set wireless.$I5.mode=sta');
+   A('run uci set wireless.$I5.network=lan');
+   A('run uci set wireless.$I5.wds=1');
+   A('uci -q delete network.wwan; true');
+  }else{
+  A('echo ">> تجهيز واجهة wwan لاستقبال الشبكة الرئيسية"');
+  A('run uci set network.wwan=interface');
+  A('run uci set network.wwan.proto=dhcp');
+  A('run uci set wireless.$I5.mode=sta');
+  A('run uci set wireless.$I5.network=wwan');
+  A('uci -q delete wireless.$I5.wds; true');
+  A(`Z=$(uci -q show firewall | sed -n "s/^firewall\\.\\([^.]*\\)\\.name='wan'$/\\1/p" | head -n1)`);
+  A('[ -n "$Z" ] && { uci -q del_list firewall.$Z.network=wwan; run uci add_list firewall.$Z.network=wwan; }');
+  }
+  if(c.bssid){A('echo "🎯 قفل الربط على ماك البرج: '+c.bssid.toUpperCase()+'"');A('run uci set wireless.$I5.bssid='+q(c.bssid.toUpperCase()))}else A('uci -q delete wireless.$I5.bssid; true');
+ }
+ A('run uci set wireless.$I5.ssid="$SSID"');
+ A('run uci set wireless.$I5.disabled=0');
+ if(c.enc==='none'){A('echo "🔓 ضبط شبكة 5GHz بدون كلمة سر (Open Network)"');A('run uci set wireless.$I5.encryption=none');A('uci -q delete wireless.$I5.key')}
+ else{A('echo "🔒 ضبط تشفير 5GHz: $ENC"');A('run uci set wireless.$I5.encryption="$ENC"');A('uci set wireless.$I5.key="$KEY"; echo "$ uci set wireless.$I5.key=********"')}
+ if(c.mode==='ap'){if(c.hidden)A('run uci set wireless.$I5.hidden=1');else A('uci -q delete wireless.$I5.hidden');
+  A('run uci set wireless.$I5.isolate='+(c.isolate?1:0));A('run uci set wireless.$I5.disassoc_low_ack='+(c.lowAck?1:0))}
+ if(c.off24){
+  A('sec "🚫 إيقاف كارت 2.4GHz تماماً"');
+  A(`for r in $RLIST; do run uci set wireless.$r.disabled=1; for i in $(uci -q show wireless | sed -n "s/^wireless\\.\\([^.]*\\)\\.device='$r'$/\\1/p"); do run uci set wireless.$i.disabled=1; done; done`);
+ }else{
+  A('SSID24='+q(c.ssid24)+'; CH24='+q(c.ch24));
+  A('sec "📶 تشغيل شبكة 2.4GHz: الاسم=\\"$SSID24\\" | القناة=$CH24"');
+  A('R2=$(echo $RLIST | cut -d" " -f1)');
+  A('if [ -z "$R2" ]; then echo "!! مفيش كارت 2.4GHz في الراوتر ده - تم التخطي"; else');
+  A(' run uci set wireless.$R2.disabled=0');
+  A(' run uci set wireless.$R2.channel="$CH24"');
+  A(' CUR2=$(uci -q get wireless.$R2.htmode); case "$CUR2" in HE*) run uci set wireless.$R2.htmode=HE20;; *) run uci set wireless.$R2.htmode=HT20;; esac');
+  if(c.country)A(' run uci set wireless.$R2.country='+q(c.country));
+  A(` I2=$(uci -q show wireless | sed -n "s/^wireless\\.\\([^.]*\\)\\.device='$R2'$/\\1/p" | head -n1)`);
+  A(' if [ -z "$I2" ]; then echo ">> إنشاء واجهة واي فاي جديدة لتردد 2.4GHz..."; I2=$(uci add wireless wifi-iface); run uci set wireless.$I2.device=$R2; fi');
+  A(' run uci set wireless.$I2.mode=ap');
+  if(c.wds)A(' run uci set wireless.$I2.wds=1');else A(' uci -q delete wireless.$I2.wds; true');
+  A(' run uci set wireless.$I2.network=lan');
+  A(' run uci set wireless.$I2.ssid="$SSID24"');
+  A(' run uci set wireless.$I2.disabled=0');
+  if(c.enc==='none'){A(' run uci set wireless.$I2.encryption=none');A(' uci -q delete wireless.$I2.key')}
+  else{A(' run uci set wireless.$I2.encryption="$ENC"');A(' uci set wireless.$I2.key="$KEY"; echo "$ uci set wireless.$I2.key=********"')}
+  if(c.hidden&&c.mode==='ap')A(' run uci set wireless.$I2.hidden=1');else A(' uci -q delete wireless.$I2.hidden');
+  A(' run uci set wireless.$I2.isolate='+(c.isolate?1:0));A(' run uci set wireless.$I2.disassoc_low_ack='+(c.lowAck?1:0));
+  A('fi');
+ }
+ A('run uci commit wireless');
+
+ A('sec "🌐 ضبط عنوان الـ IP الجديد للـ LAN: $NEWIP"');
+ A('run uci set network.lan.proto=static');
+ A('uci -q delete network.lan.ipaddr');
+ A('run uci set network.lan.ipaddr="$NEWIP"');
+ A('run uci set network.lan.netmask="$MASK"');
+ if(c.gw)A('run uci set network.lan.gateway="$GW"');else A('uci -q delete network.lan.gateway');
+ A('uci -q delete network.lan.dns');
+ c.dns.forEach(d=>A('run uci add_list network.lan.dns='+q(d)));
+ if(c.ageing){
+  A('sec "⏱ Ageing time للـ br-lan = '+c.ageing+' ثانية"');
+  A(`BRD=$(uci -q show network | sed -n "s/^network\\.\\([^.]*\\)\\.name='br-lan'$/\\1/p" | head -n1)`);
+  A('if [ -n "$BRD" ]; then run uci set network.$BRD.ageing_time='+q(c.ageing)+'; else uci -q get network.lan.type >/dev/null && run uci set network.lan.ageing_time='+q(c.ageing)+' || echo "!! مفيش br-lan - تم التخطي"; fi');
+ }
+ if(c.dhcpOff){A('sec "🚫 تعطيل سيرفر الـ DHCP"');A('run uci set dhcp.lan.ignore=1');}
+ else{A('sec "✅ تشغيل سيرفر الـ DHCP"');A('run uci set dhcp.lan.ignore=0');}
+ if(c.v6off){
+  A('sec "🛡 إيقاف بروتوكول IPv6 بالكامل (ip6assign / odhcpd / RA)..."');
+  A('run uci set dhcp.lan.dhcpv6=disabled');
+  A('run uci set dhcp.lan.ra=disabled');
+  A('run uci set dhcp.lan.ndp=disabled');
+  A('uci -q delete dhcp.lan.ra_flags; uci -q delete dhcp.lan.ra_management; uci -q delete dhcp.lan.ra_slaac');
+  A('uci -q get dhcp.odhcpd >/dev/null && uci set dhcp.odhcpd.maindhcp=0');
+  A('run uci set network.lan.delegate=0');
+  A('uci -q delete network.lan.ip6assign; uci -q delete network.lan.ip6hint; uci -q delete network.wan6; uci -q delete network.globals.ula_prefix');
+  A(`for BRD in $(uci -q show network | sed -n "s/^network\\.\\([^.]*\\)\\.name='br-lan'$/\\1/p"); do run uci set network.$BRD.ipv6=0; done`);
+  A(`[ "$(uci -q get network.lan.type)" = bridge ] && run uci set network.lan.ipv6=0`);
+  A(`for DV in $(uci -q show network | sed -n "s/^network\\.\\([^.]*\\)=device$/\\1/p"); do N=$(uci -q get network.$DV.name); case "$N" in br-*|lan*|eth*) [ "$(uci -q get network.$DV.ipv6)" = 0 ] || run uci set network.$DV.ipv6=0;; esac; done`);
+  A('[ -x /etc/init.d/odhcpd ] && { /etc/init.d/odhcpd disable 2>/dev/null; /etc/init.d/odhcpd stop 2>/dev/null; echo "OK odhcpd: معطل"; }');
+  A('LF=$(uci -q get dhcp.odhcpd.leasefile); rm -f "${LF:-/tmp/hosts/odhcpd}" /tmp/hosts/odhcpd* 2>/dev/null; echo "OK مسح جدول IPv6 leases القديم"');
+  A("sed -i '/disable_ipv6/d' /etc/sysctl.conf 2>/dev/null");
+  A("printf 'net.ipv6.conf.all.disable_ipv6=1\\nnet.ipv6.conf.default.disable_ipv6=1\\n' > /etc/sysctl.d/99-ms-noipv6.conf && echo 'OK IPv6 محجوب في النواة'");
+ }
+ if(c.bridgeWan){
+  A('sec "🔗 ضم منفذ WAN للـ LAN"');
+  A(`BRD=$(uci -q show network | sed -n "s/^network\\.\\([^.]*\\)\\.name='br-lan'$/\\1/p" | head -n1); WD=$(uci -q get network.wan.device)`);
+  A('case "$WD" in ""|*.*) echo "!! تم التخطي: الراوتر ده مش DSA أو منفذ الـ WAN مش معروف ($WD)";; *) [ -n "$BRD" ] && { uci -q del_list network.$BRD.ports="$WD"; run uci add_list network.$BRD.ports="$WD"; uci -q delete network.wan; uci -q delete network.wan6; echo "OK $WD بقى LAN"; };; esac');
+ }
+ if(c.hostname)A('sec "🏷 اسم المضيف"; run uci set system.@system[0].hostname='+q(c.hostname)+'; run uci commit system');
+ if(c.rootpw)A('sec "🔑 تغيير باسورد root"; printf "%s\\n%s\\n" '+q(c.rootpw)+' '+q(c.rootpw)+' | passwd root >/dev/null 2>&1 && echo "OK تم تغيير الباسورد" || echo "!! فشل تغيير الباسورد"');
+ A('sec "💾 حفظ وتثبيت الإعدادات في الذاكرة الدائمة (UCI Commit)..."');
+ A('run uci commit network');A('run uci commit dhcp');A('run uci commit firewall');A('run uci commit');
+ A('sync');
+ if(c.reboot){
+  A('sec "🔁 ريستارت الراوتر لتطبيق كل الإعدادات..."');
+  A('echo "@@MS_DONE@@ $NEWIP"');
+  A('( trap "" HUP; sleep 3; sync; reboot || /sbin/reboot -f ) </dev/null >/dev/null 2>&1 &');
+ }else{
+  A('sec "🔄 تشغيل الواي فاي والشبكة بالإعدادات الجديدة..."');
+  A('echo "@@MS_DONE@@ $NEWIP"');
+  A('( trap "" HUP; sleep 2; sysctl -p /etc/sysctl.d/99-ms-noipv6.conf >/dev/null 2>&1; /etc/init.d/dnsmasq restart >/dev/null 2>&1; /etc/init.d/firewall restart >/dev/null 2>&1; /etc/init.d/network restart >/dev/null 2>&1; sleep 5; [ -f /etc/sysctl.d/99-ms-noipv6.conf ] && rm -f /tmp/hosts/odhcpd* 2>/dev/null; wifi reload >/dev/null 2>&1 || wifi up >/dev/null 2>&1 ) </dev/null >/dev/null 2>&1 &');
+ }
+ A('sleep 1; exit 0');
+ return L.join('\n')}
+
+/* ---------- confirm & run (shared by all engines) ---------- */
+let cfAction=null;
+function askConfirm(title,items,onGo){$('#cfTitle').textContent=title||'تأكيد تطبيق الإعدادات';
+ $('#cfList').innerHTML=items.map(i=>'<div class="li">'+i[0]+' <span>'+i[1]+':</span> <b>'+i[2]+'</b></div>').join('');
+ cfAction=onGo;$('#ovConfirm').classList.add('show')}
+$('#cfCancel').onclick=()=>$('#ovConfirm').classList.remove('show');
+$('#cfGo').onclick=()=>{$('#ovConfirm').classList.remove('show');const f=cfAction;cfAction=null;if(f)f()};
+$('#btnProg').onclick=()=>{if(st.busy)return;
+ if(st.engine==='ubnt')return ubntProgram();
+ if(st.engine==='bb')return bbProgram();
+ const c=cfg();const e=validate(c);if(e){toast(e);return}
+ const encT={none:'بدون تشفير (Open)',psk2:'WPA2-PSK','sae-mixed':'WPA2/WPA3'}[c.enc];
+ const items=[['📡','التردد المستهدف','Wi-Fi 5 (5GHz / 802.11ac)'],
+  ...(c.mode==='ap'?[['🎚','قناة البث',(c.ch==='auto'?'تلقائي':'القناة '+c.ch)+' • '+c.bw+'MHz']]:[]),
+  ['📶','الوضع اللاسلكي',(c.mode==='ap'?'إرسال (Access Point)':'استقبال (Client)')+(c.wds?' • <span class="g">WDS</span>':'')],
+  ...(c.mode==='sta'&&c.bssid?[['🎯','قفل BSSID','<span class="ltr">'+esc(c.bssid)+'</span>']]:[]),
+  ['🏷','اسم الشبكة <span class="bt bt5">5G</span>','<span class="ltr c5">'+esc(c.ssid)+'</span>'+(c.hidden&&c.mode==='ap'?' (مخفية)':'')],
+  ['🔒','كلمة السر',encT],
+  ...(c.mode==='ap'?[['🧱','Isolate Clients',c.isolate?'<span class="g">شغال</span>':'مقفول'],['📉','Disassoc. Low Ack',c.lowAck?'شغال':'<span class="g">مقفول</span>']]:[]),
+  ['📴','تردد <span class="bt bt24">2.4G</span>',c.off24?'<span class="r">معطل ومغلق تماماً 🔒</span>':'<span class="g">شغال</span> • <span class="ltr c24">'+esc(c.ssid24)+'</span> • '+(c.ch24==='auto'?'تلقائي':'القناة '+c.ch24)],
+  ['🌐','عنوان IP الجديد','<span class="ltr">'+esc(c.ip)+'</span>'],
+  ['🚪','Gateway / DNS',(c.gw||c.dns.length)?'<span class="ltr">'+esc(c.gw||'-')+' / '+esc(c.dns.join(', ')||'-')+'</span>':'فاضيين (بدون Gateway ولا DNS)'],
+  ...(c.ageing?[['⏱','Ageing time (br-lan)',esc(c.ageing)+' ثانية']]:[]),
+  ['🔁','بعد البرمجة',c.reboot?'<span class="g">ريستارت للراوتر</span>':'إعادة تشغيل الشبكة بس'],
+  ['🗄','سيرفر DHCP',c.dhcpOff?'معطل (مغلق)':'مفعل'],
+  ['🛡','بروتوكول IPv6',c.v6off?'<span class="g">معطل ومغلق بالكامل 🔒</span>':'بدون تغيير']];
+ if(c.bridgeWan)items.push(['🔗','منفذ WAN','يتضم للـ LAN']);
+ if(c.hostname)items.push(['💻','Hostname','<span class="ltr">'+esc(c.hostname)+'</span>']);
+ if(c.rootpw)items.push(['🔑','باسورد root','هيتغير']);
+ askConfirm('تأكيد تطبيق الإعدادات (OpenWrt)',items,()=>runJob({
+   title:'البرمجة التلقائية (OpenWrt)',script:script(c),ip:c.ip,ssid:c.ssid,reboot:c.reboot,page:'/cgi-bin/luci/',
+   checkCmd:'echo OK-$(uci -q get network.lan.ipaddr)',
+   fail:code=>code===3?'مفيش كارت 5GHz في الراوتر ده (متغيرش أي حاجة)':'',
+   after:()=>{devAfterProgram($('#host').value.trim(),c.ip,(st.dev&&st.dev.MODEL)||'');setConn(false);st.dev=null},
+   next:()=>{if(st.autoInc){const p=c.ip.split('.');let n=+p[3]+1;if(n>254)n=2;const rg=rangeOf(c.ip);if(rg&&n===rg.gw)n++;if(n>254)n=2;p[3]=n;$('#newip').value=p.join('.');upd();toast('الآي بي الجاي: '+p.join('.'))}},
+   model:(st.dev&&st.dev.MODEL)||''}))};
+
+async function runJob(j){st.busy=true;const cn=j.conn||conn();
+ const box=$('#resBox');
+ box.innerHTML='<h3><div class="spin"></div>جارٍ كتابة وحفظ الإعدادات في الجهاز...</h3><p class="d" id="pgLine">جارٍ الاتصال بالجهاز...</p><div class="term" id="miniTerm" style="height:220px;min-height:0;margin-top:8px"></div>';
+ $('#ovRes').classList.add('show');const mt=$('#miniTerm');
+ let done=false;
+ const r=await ssh(j.script,{conn:cn,proto:j.proto,title:j.title,onLine:l=>{if(l.startsWith('@@MS_DONE@@'))done=true;
+   if(l.startsWith('== '))$('#pgLine').textContent=l.slice(3);
+   const sp=document.createElement('span');sp.className=classify(l);sp.textContent=l+'\n';mt.appendChild(sp);mt.scrollTop=mt.scrollHeight}});
+ st.busy=false;
+ if(done){
+  log('🎉 تم برمجة الجهاز وحفظ الإعدادات بنجاح تام!','l-ok');
+  if(j.after)j.after();
+  const h=load('hist',[]);const d=new Date();h.push({t:d.toLocaleDateString('ar-EG')+' '+d.toTimeString().slice(0,5),ip:j.ip||cn.host,ssid:j.ssid||'',model:j.model||j.kind||''});store('hist',h.slice(-500));renderHist();
+  const ip=j.ip||cn.host;
+  box.innerHTML='<div class="okc"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><h3 style="justify-content:center">🎉 تمت البرمجة وحفظ الإعدادات بنجاح!</h3>'+
+   '<p class="d" style="text-align:center">'+(j.reboot?'الجهاز بيعمل ريستارت دلوقتي، استنى حوالي دقيقة وهيرجع على الآي بي:':'الجهاز شغال دلوقتي بالإعدادات الجديدة على الآي بي:')+'</p><div class="big">'+esc(ip)+'</div>'+
+   (j.ssid?'<div class="li">📶 <span>الشبكة:</span> <b class="ltr">'+esc(j.ssid)+'</b></div>':'')+
+   (j.reboot?'<div class="warn info" id="rWait"><div style="display:flex;align-items:center;gap:8px"><div class="spin"></div><b id="rWaitT">⏳ في انتظار رجوع الجهاز بعد الريستارت... 0 ث</b></div><small id="rPhone" style="display:block;margin-top:6px">'+phoneLine(ip)+'</small><small id="rErr" class="ltr txt-dim" style="display:block;margin-top:2px;text-align:right"></small></div>':'')+
+   '<div class="mbtns"><button class="btn ghost sm" id="rCopy">📋 نسخ الآي بي</button><button class="btn sm" id="rOpen">🌐 فتح صفحة الجهاز</button></div>'+
+   '<div class="mbtns"><button class="btn ghost sm" id="rCheck">🔌 فحص الاتصال بالآي بي الجديد</button></div>'+
+   '<button class="btn cy" id="rNext">'+(j.next&&st.autoInc?'➡️ الجهاز الجاي':'تم')+'</button>';
+  $('#rCopy').onclick=()=>{if(isNative)Native.copy(ip);else toast('تم نسخ الآي بي ('+ip+')')};
+  $('#rOpen').onclick=()=>openPage(ip,j.page);
+  $('#rCheck').onclick=async()=>{const b=$('#rCheck');b.disabled=true;b.textContent='جارٍ الفحص...';
+   const rr=await ssh(j.checkCmd||'echo OK-1',{conn:Object.assign({},cn,{host:ip,pass:j.newPass||cn.pass}),proto:j.proto,title:'فحص الآي بي الجديد',quiet:true});
+   b.disabled=false;if(!rr.err&&rr.out.some(l=>l.startsWith('OK-'))){b.textContent='✔ الجهاز شغال على '+ip;b.classList.add('g')}else{b.textContent='✖ مش متاح - '+(rr.err?errText(rr.err).split('(')[0]:'')+' • '+DEVW+': '+(phoneIps()||'مفيش شبكة');log('!! فحص '+ip+': '+(rr.err?errText(rr.err):'no reply'),'l-err')}};
+  if(j.reboot)waitBack(ip);
+  $('#rNext').onclick=()=>{stopWait();$('#ovRes').classList.remove('show');if(j.next)j.next()};
+ }else{
+  const m=r.err?errText(r.err):((j.fail&&j.fail(r.code))||'البرمجة موقفتش صح (كود '+r.code+')');
+  log('!! خطأ أثناء البرمجة: '+m,'l-err');
+  box.innerHTML='<h3 style="color:var(--rd)">✖ فشلت البرمجة</h3><p class="d">'+esc(m)+'</p><div class="warn">تأكد إن '+DEVW+' متوصل بشبكة الجهاز، والآي بي وكلمة المرور صح. التفاصيل كاملة في تبويب الطرفية.</div><button class="btn ghost" onclick="document.getElementById(\'ovRes\').classList.remove(\'show\')">إغلاق</button>';
+ }}
+
+/* ---------- wait for access point after reboot ---------- */
+const probes={};let probeSeq=0,waitTimer=null,waitStop=false;
+let lastProbeErr='';
+window.MS_onProbe=(id,ok,d)=>{lastProbeErr=d||'';const f=probes[id];if(f){delete probes[id];f(ok)}};
+function probe(host,port){return new Promise(res=>{const id='p'+(++probeSeq);probes[id]=res;
+ if(isNative)Native.probe(id,host,port);else setTimeout(()=>MS_onProbe(id,Math.random()<.25,'connect timed out'),300)})}
+function stopWait(){waitStop=true;clearInterval(waitTimer)}
+function phoneIps(){try{return isNative?(Native.localIps()||''):'192.168.10.37/24'}catch(e){return''}}
+function subnetOk(ips,ip){const t=ip.split('.').slice(0,3).join('.');return ips.split(',').some(x=>{const [a,pl]=x.trim().split('/');if(!a)return false;
+ const m=Math.max(0,Math.min(32,+pl||24));const toN=s=>s.split('.').reduce((n,o)=>(n*256)+(+o),0);const mask=m===0?0:(0xFFFFFFFF<<(32-m))>>>0;return ((toN(a)&mask)>>>0)===((toN(ip)&mask)>>>0)})}
+function phoneLine(ip){const ips=phoneIps();if(!ips)return '<span class="txt-err">📵 '+DEVW+' مش متوصل بأي شبكة دلوقتي</span>';
+ return subnetOk(ips,ip)?'📱 '+DEVW+': <b class="ltr">'+esc(ips)+'</b> ✔ نفس الشبكة':'📱 '+DEVW+': <b class="ltr">'+esc(ips)+'</b> — على شبكة تانية (عادي لو بتوصل عن طريق روت الميكروتك)'}
+async function waitBack(ip){waitStop=false;const t0=Date.now();const op=$('#rOpen');op.disabled=true;
+ clearInterval(waitTimer);waitTimer=setInterval(()=>{const e=$('#rWaitT');if(e)e.textContent='⏳ في انتظار رجوع الأكسس بعد الريستارت... '+Math.round((Date.now()-t0)/1000)+' ث';const pl=$('#rPhone');if(pl)pl.innerHTML=phoneLine(ip)},1000);
+ let tries=0;
+ await new Promise(r=>setTimeout(r,15000));
+ while(!waitStop&&Date.now()-t0<240000){
+  const ok=await probe(ip,80)||await probe(ip,22);
+  if(waitStop)return;tries++;
+  if(!ok&&tries%3===1){log('… الأكسس لسه مردش ('+ip+'): '+(lastProbeErr||'no reply')+' | '+DEVW+': '+(phoneIps()||'مفيش شبكة'),'l-dim');const er=$('#rErr');if(er)er.textContent='آخر محاولة: '+(lastProbeErr||'مفيش رد')}
+  if(ok){clearInterval(waitTimer);const w=$('#rWait');if(w){w.className='warn ok';
+    w.innerHTML='<b>✔ الأكسس رجع وشغال على <span class="ltr">'+esc(ip)+'</span> بعد '+Math.round((Date.now()-t0)/1000)+' ثانية</b>'}
+   op.disabled=false;log('✔ الأكسس رجع بعد الريستارت: '+ip,'l-ok');if(isNative)Native.toast('✔ الأكسس رجع: '+ip);return}
+  await new Promise(r=>setTimeout(r,4000))}
+ if(waitStop)return;clearInterval(waitTimer);const w=$('#rWait');
+ if(w)w.className='warn';w.innerHTML='<b>⚠ الأكسس مرجعش لحد دلوقتي.</b><small style="display:block">اتأكد إن '+DEVW+' على نفس شبكة الآي بي الجديد. تقدر تفتح الصفحة برضه.</small>';
+ op.disabled=false}
+
+/* ---------- ranges & devices ---------- */
+const DEF_RANGES=[15,16,17,18,20,30,35,40,50,60,70,80,90,100].map(o=>({net:'192.168.'+o,from:1,to:254,gw:1}));
+let ranges=load('ranges',null);if(!ranges){ranges=DEF_RANGES;store('ranges',ranges)}
+if(!load('gw1_migrated',false)){ranges.forEach(r=>r.gw=1);store('ranges',ranges);store('gw1_migrated',true)}
+let devices=load('devices',[]);let scanRes=[];let curScanNet='';const openGrp=new Set();let scanning=false,scanAbort=false;
+const net3=ip=>String(ip).split('.').slice(0,3).join('.');
+function rangeOf(ip){return ranges.find(r=>r.net===net3(ip))}
+function ipNum(ip){return ip.split('.').reduce((n,o)=>n*256+(+o),0)}
+function probeT(host,port,ms){return new Promise(res=>{const id='p'+(++probeSeq);probes[id]=res;
+ if(isNative)Native.probeT(id,host,port,ms);else setTimeout(()=>MS_onProbe(id,port===22?Math.random()<.05:Math.random()<.7,'timeout'),20+Math.random()*60)})}
+async function pool(items,n,fn){let i=0;const w=async()=>{while(i<items.length&&!scanAbort){const k=i++;await fn(items[k],k)}};await Promise.all(Array.from({length:n},w))}
+
+function renderRanges(){ranges.sort((a,b)=>ipNum(a.net+'.0')-ipNum(b.net+'.0'));$('#rgCount').textContent=ranges.length+' رينج';
+ $('#rgList').innerHTML='';ranges.forEach((r,i)=>{const n=scanRes.filter(x=>net3(x.ip)===r.net).length;const d=document.createElement('div');d.className='rc'+(curScanNet===r.net?' busy':'');
+  d.innerHTML='<div class="t"><b>.'+esc(r.net.split('.')[2])+'.x</b>'+(n?'<span class="cnt">'+n+' جهاز</span>':'')+'</div><small>'+esc(r.net)+'.x • GW .'+r.gw+'</small><div class="bb"><button class="ib cy">🔍 فحص</button><button class="ib">✏️</button></div>';
+  const [b1,b2]=d.querySelectorAll('button');b1.onclick=()=>scanRanges([r]);b2.onclick=()=>editRange(i);$('#rgList').appendChild(d)})}
+let rgEdit=-1;
+function editRange(i){rgEdit=i;const r=i>=0?ranges[i]:{net:'192.168.',from:1,to:254,gw:1};$('#rgTitle').textContent=i>=0?'تعديل رينج '+r.net+'.x':'رينج جديد';
+ $('#rgNet').value=r.net;$('#rgGw').value=r.gw;$('#rgFrom').value=r.from;$('#rgTo').value=r.to;$('#rgDel').classList.toggle('hid',i<0);$('#ovRange').classList.add('show')}
+$('#rgAdd').onclick=()=>editRange(-1);
+$('#rgCancel').onclick=()=>$('#ovRange').classList.remove('show');
+$('#rgDel').onclick=()=>{if(rgEdit>=0){ranges.splice(rgEdit,1);store('ranges',ranges);renderRanges();upd()}$('#ovRange').classList.remove('show')};
+$('#rgSave').onclick=()=>{const net=$('#rgNet').value.trim().replace(/\.+$/,'').split('.').slice(0,3).join('.');const gw=+$('#rgGw').value.replace('.','');const fr=+$('#rgFrom').value,to=+$('#rgTo').value;
+ if(!ipRe.test(net+'.1')){toast('اكتب الشبكة صح، مثال 192.168.50');return}
+ if(!(gw>=1&&gw<=254)){toast('الـ Gateway رقم من 1 لـ 254');return}
+ if(!(fr>=1&&to<=254&&fr<=to)){toast('من / إلى لازم بين 1 و 254');return}
+ const dup=ranges.findIndex(r=>r.net===net);if(dup>=0&&dup!==rgEdit){toast('الرينج ده موجود');return}
+ const r={net,gw,from:fr,to};if(rgEdit>=0)ranges[rgEdit]=r;else ranges.push(r);store('ranges',ranges);renderRanges();upd();$('#ovRange').classList.remove('show');toast('تم حفظ الرينج '+net+'.x')};
+
+async function scanRanges(list){if(scanning){toast('فيه فحص شغال');return}
+ scanning=true;scanAbort=false;$('#scanBox').classList.remove('hid');$('#scanStop').classList.remove('hid');$('#scanAll').disabled=true;
+ const targets=[];list.forEach(r=>{for(let o=r.from;o<=r.to;o++){if(o!==r.gw)targets.push(r.net+'.'+o)}});
+ const nets=list.map(r=>r.net);scanRes=scanRes.filter(x=>!nets.includes(net3(x.ip)));renderRes();
+ let done=0,found=0;const t0=Date.now();log('# فحص '+list.length+' رينج ('+targets.length+' عنوان)...','l-sys');
+ await pool(targets,48,async ip=>{const ok=await probeT(ip,22,900);done++;
+  if(ok){const web=await probeT(ip,80,900);found++;scanRes.push({ip,web});scanRes.sort((a,b)=>ipNum(a.ip)-ipNum(b.ip));renderRes();renderRanges()}
+  if(curScanNet!==net3(ip)){curScanNet=net3(ip);renderRanges()}
+  if(done%8===0||done===targets.length){$('#scanBar').style.width=(done*100/targets.length)+'%';$('#scanTxt').innerHTML='فحص <span class="ltr">'+net3(ip)+'.x</span> … <span class="ltr">'+done+' / '+targets.length+'</span> • لقيت <b style="color:var(--gr)">'+found+'</b> جهاز'}});
+ const sec=Math.round((Date.now()-t0)/1000);
+ $('#scanTxt').textContent=(scanAbort?'⏹ اتوقف الفحص':'✔ خلص الفحص')+' • لقيت '+found+' جهاز في '+sec+' ثانية';$('#scanBar').style.width='100%';
+ log('✔ الفحص خلص: '+found+' جهاز','l-ok');
+ const known=new Set(devices.map(d=>d.ip));devices.forEach(d=>{if(nets.includes(net3(d.ip)))d.on=scanRes.some(x=>x.ip===d.ip)});store('devices',devices);renderDevs();
+ scanning=false;curScanNet='';$('#scanStop').classList.add('hid');$('#scanAll').disabled=false;renderRanges()}
+$('#scanAll').onclick=()=>scanRanges(ranges.slice());
+$('#scanStop').onclick=()=>{scanAbort=true};
+
+function renderRes(){const b=$('#resList');$('#resCount').textContent=scanRes.length;
+ if(!scanRes.length){b.innerHTML='<div class="empty">'+(scanning?'جارٍ الفحص...':'اضغط 🔍 جنب أي رينج أو "فحص كل الرينجات".')+'</div>';return}
+ const groups=[...new Set(scanRes.map(x=>net3(x.ip)))];if(groups.length===1)openGrp.add(groups[0]);
+ b.innerHTML='';groups.forEach(n=>{const items=scanRes.filter(y=>net3(y.ip)===n);const isOpen=openGrp.has(n);
+  const g=document.createElement('div');g.className='grp'+(isOpen?' open':'');
+  g.innerHTML='<span class="ltr">'+n+'.x</span><span>'+items.length+' جهاز <span class="ar">▾</span></span>';
+  g.onclick=()=>{if(openGrp.has(n))openGrp.delete(n);else openGrp.add(n);renderRes()};b.appendChild(g);
+  if(!isOpen)return;const body=document.createElement('div');body.className='gbody';
+  items.forEach(x=>{const sv=devices.find(d=>d.ip===x.ip);const d=document.createElement('div');d.className='dv';
+   d.innerHTML='<div class="n"><span class="ip">'+esc(x.ip)+'</span><small>'+(sv&&sv.name?esc(sv.name)+' • ':'')+'<span class="tagx on">SSH</span>'+(x.web?'<span class="tagx on">Web</span>':'')+'</small></div><button class="ib cy">برمجة</button><button class="ib">🌐</button>'+(sv?'<button class="ib g" disabled>✔</button>':'<button class="ib">+ حفظ</button>');
+   const bs=d.querySelectorAll('button');bs[0].onclick=()=>programIp(x.ip,sv&&sv.pass);bs[1].onclick=()=>openPage(x.ip);if(!sv)bs[2].onclick=()=>{devices.push({name:'',ip:x.ip,pass:'',model:'',on:true});store('devices',devices);renderDevs();renderRes();toast('اتحفظ '+x.ip)};
+   body.appendChild(d)});b.appendChild(body)})}
+function renderDevs(){const q=($('#devSearch').value||'').trim().toLowerCase();const b=$('#devList');
+ const l=devices.map((d,i)=>({d,i})).filter(({d})=>!q||(d.ip+' '+(d.name||'')+' '+(d.model||'')).toLowerCase().includes(q)).sort((a,b)=>ipNum(a.d.ip)-ipNum(b.d.ip));
+ if(!devices.length){b.innerHTML='<div class="empty">لسه مفيش أجهزة محفوظة. ضيف بالآي بي أو احفظ من نتايج الفحص.</div>';return}
+ if(!l.length){b.innerHTML='<div class="empty">مفيش نتايج للبحث.</div>';return}
+ b.innerHTML='';l.forEach(({d,i})=>{const e=document.createElement('div');e.className='dv';
+  e.innerHTML='<span class="dot'+(d.on?' on':'')+'" style="'+(d.on===false?'background:var(--rd)':'')+'"></span><div class="n"><b>'+esc(d.name||'بدون اسم')+'</b><span class="ip">'+esc(d.ip)+'</span>'+(d.model?'<small class="ltr" style="text-align:right">'+esc(d.model)+'</small>':'')+'</div><button class="ib cy">برمجة</button><button class="ib">🌐</button><button class="ib">✏️</button>';
+  const bs=e.querySelectorAll('button');bs[0].onclick=()=>programIp(d.ip,d.pass);bs[1].onclick=()=>openPage(d.ip);bs[2].onclick=()=>editDev(i);b.appendChild(e)})}
+$('#devSearch').oninput=renderDevs;
+$('#devAddBtn').onclick=()=>{$('#devAddBtn').classList.toggle('open');$('#devAddBox').classList.toggle('hid')};
+let devEdit=-1;
+function editDev(i){devEdit=i;const d=devices[i];$('#daIp').value=d.ip;$('#daName').value=d.name||'';$('#daPass').value=d.pass||'';
+ $('#devAddBox').classList.remove('hid');$('#devAddBtn').classList.add('open');$('#daSave').textContent='تعديل';
+ if(!$('#daDel')){const x=document.createElement('button');x.className='btn ghost sm';x.id='daDel';x.style.color='var(--rd)';x.textContent='🗑 حذف الجهاز';x.onclick=()=>{if(devEdit>=0){devices.splice(devEdit,1);store('devices',devices)}resetDevForm();renderDevs();renderRes()};$('#devAddBox').appendChild(x)}
+ $('#devAddBox').scrollIntoView({behavior:'smooth',block:'center'})}
+function resetDevForm(){devEdit=-1;$('#daIp').value='';$('#daName').value='';$('#daPass').value='';$('#daSave').textContent='حفظ';const x=$('#daDel');if(x)x.remove()}
+$('#daSave').onclick=()=>{const ip=$('#daIp').value.trim();if(!ipRe.test(ip)){toast('الآي بي غلط');return}
+ const o={name:$('#daName').value.trim(),ip,pass:$('#daPass').value,model:'',on:undefined};
+ const ex=devices.findIndex(d=>d.ip===ip);
+ if(devEdit>=0){o.model=devices[devEdit].model;devices[devEdit]=o}else if(ex>=0){o.model=devices[ex].model;devices[ex]=o}else devices.push(o);
+ store('devices',devices);resetDevForm();renderDevs();renderRes();toast('اتحفظ '+ip)};
+$('#devRefresh').onclick=async()=>{if(!devices.length)return;const b=$('#devRefresh');b.disabled=true;b.textContent='...';scanAbort=false;
+ await pool(devices,24,async d=>{d.on=await probeT(d.ip,22,1200)||await probeT(d.ip,80,1200)});store('devices',devices);renderDevs();b.disabled=false;b.textContent='⟳ الحالة';
+ toast(devices.filter(d=>d.on).length+' من '+devices.length+' شغالين')};
+
+function programIp(ip,pass){$('#host').value=ip;$('#port').value='22';if(pass)$('#pass').value=pass;markHost();saveForm();
+ $('.tab[data-p=set]').click();toast('جارٍ الاتصال بـ '+ip);setTimeout(()=>checkConn(false),250)}
+function openPage(ip,path){const u='http://'+ip+(path==null?'/cgi-bin/luci/':path);if(isNative)Native.openUrl(u);else window.open(u)}
+function devSetModel(ip,model){const d=devices.find(x=>x.ip===ip);if(d&&model){d.model=model;d.on=true;store('devices',devices);renderDevs()}}
+function devAfterProgram(oldIp,newIp,model){let d=devices.find(x=>x.ip===oldIp);
+ if(d){d.ip=newIp;if(model)d.model=model;}else if(!devices.find(x=>x.ip===newIp))devices.push({name:'',ip:newIp,pass:'',model,on:undefined});
+ const dup=devices.filter(x=>x.ip===newIp);if(dup.length>1)devices.splice(devices.lastIndexOf(dup[1]),1);
+ store('devices',devices);renderDevs();renderRes()}
+
+/* ---------- Ubiquiti airOS engine ---------- */
+const stU={mode:'ap',compl:false,noAirmax:true};
+function uConn(){return{host:$('#u_host').value.trim(),port:parseInt($('#u_port').value)||22,user:$('#u_user').value.trim()||'ubnt',pass:$('#u_pass').value}}
+$$('.sw[data-u]').forEach(x=>x.onclick=()=>{const k=x.dataset.u;stU[k]=!stU[k];x.classList.toggle('on',stU[k]);saveU()});
+$$('#uMode button').forEach(b=>b.onclick=()=>{stU.mode=b.dataset.v;$$('#uMode button').forEach(x=>x.classList.toggle('act',x===b));
+ $('#uSsidLbl').textContent=stU.mode==='ap'?'اسم الشبكة (SSID)':'اسم البرج المطلوب استقباله (SSID)';$('#uBssidW').classList.toggle('hid',stU.mode!=='sta');$('#uFreqRow').classList.toggle('hid',stU.mode!=='ap');saveU()});
+$$('#uHostChips .chip').forEach(c=>c.onclick=()=>{$('#u_host').value=c.dataset.v;saveU()});
+const U_FIELDS=['u_host','u_port','u_user','u_ssid','u_bssid','u_freq','u_bw','u_txp','u_name','u_ip','u_mask','u_gw','u_dns'];
+function saveU(){engSum();const o={st:stU};U_FIELDS.forEach(f=>o[f]=$('#'+f).value);store('ubnt',o)}
+function loadU(){const o=load('ubnt',null);if(!o)return;U_FIELDS.forEach(f=>{if(o[f]!=null)$('#'+f).value=o[f]});Object.assign(stU,o.st||{});
+ $$('.sw[data-u]').forEach(x=>x.classList.toggle('on',!!stU[x.dataset.u]));const mb=$('#uMode button[data-v="'+stU.mode+'"]');if(mb)mb.click()}
+U_FIELDS.forEach(f=>{$('#'+f).addEventListener('input',saveU);$('#'+f).addEventListener('change',saveU)});
+$('#u_ip').addEventListener('input',()=>{const ag=autoGw($('#u_ip').value.trim());$('#u_gw').placeholder=ag?'تلقائي: '+ag:'تلقائي حسب الرينج'});
+const UINFO=`exec 2>&1
+[ -f /tmp/system.cfg ] || { echo "NOTUBNT=1"; echo END=1; exit 0; }
+sed -n 's/^board\\.name=\\(.*\\)/MODEL=\\1/p;s/^board\\.shortname=\\(.*\\)/SHORT=\\1/p' /etc/board.info 2>/dev/null
+echo "FW=$(cat /etc/version 2>/dev/null)"
+echo "HOST=$(sed -n 's/^resolv\\.host\\.1\\.name=//p' /tmp/system.cfg)"
+for k in radio.1.mode wireless.1.ssid radio.1.freq radio.1.chanbw radio.1.countrycode wireless.1.wds.status radio.1.polling; do echo "K=$k|$(sed -n "s/^$k=//p" /tmp/system.cfg | head -n1)"; done
+N=$(sed -n 's/^netconf\\.\\([0-9]*\\)\\.devname=br0$/\\1/p' /tmp/system.cfg | head -n1); echo "BRIP=$(sed -n "s/^netconf\\.$N\\.ip=//p" /tmp/system.cfg)"
+echo END=1`;
+function setUConn(on,txt){$('#uDot').classList.toggle('on',on);$('#uPill').classList.toggle('on',on);$('#uTxt').textContent=on?'متصل':(txt||'غير متصل')}
+$('#uCheck').onclick=async()=>{const c=uConn();if(!ipRe.test(c.host)){toast('الآي بي غلط');return}
+ const b=$('#uCheck');b.disabled=true;b.querySelector('span').textContent='جارٍ الاتصال...';setUConn(false,'جارٍ الاتصال...');
+ const r=await ssh(UINFO,{conn:c,title:'فحص Ubiquiti',quiet:true});b.disabled=false;b.querySelector('span').textContent='فحص الاتصال وقراءة بيانات الجهاز';
+ if(r.err||!r.out.includes('END=1')){setUConn(false);const m=r.err?errText(r.err):'الجهاز رد بس الأوامر مكملتش';toast(m);log('!! '+m,'l-err');return}
+ if(r.out.includes('NOTUBNT=1')){setUConn(false);toast('الجهاز ده مش Ubiquiti airOS');log('!! مفيش /tmp/system.cfg — الجهاز مش airOS','l-err');$('#uDev').innerHTML='';return}
+ const d={};const ks={};r.out.forEach(l=>{const i=l.indexOf('=');if(i<1)return;const k=l.slice(0,i),v=l.slice(i+1);if(k==='K'){const [kk,...vv]=v.split('|');ks[kk]=vv.join('|')}else d[k]=v});
+ setUConn(true);log('✔ Ubiquiti: '+(d.MODEL||'?')+' | '+(d.FW||''),'l-ok');
+ $('#uDev').innerHTML='<div class="dev"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div style="min-width:0"><b>'+esc(d.MODEL||'Ubiquiti')+'</b><small class="ltr" style="text-align:right">'+esc(d.FW||'')+'</small><small>الوضع الحالي: '+(ks['radio.1.mode']==='master'?'إرسال AP':ks['radio.1.mode']==='managed'?'استقبال Station':esc(ks['radio.1.mode']||'-'))+' • SSID: <span class="ltr">'+esc(ks['wireless.1.ssid']||'-')+'</span> • IP: <span class="ltr">'+esc(d.BRIP||'-')+'</span></small></div></div>'};
+function ubntScript(c){const L=[];const A=x=>L.push(x);
+ A('exec 2>&1');A('CFG=/tmp/system.cfg');
+ A('[ -f $CFG ] || { echo "!! الجهاز ده مش Ubiquiti airOS (مفيش /tmp/system.cfg) — متغيرش حاجة"; exit 3; }');
+ A('cp $CFG /tmp/system.cfg.msbak');
+ A(`setk(){ awk -v k="$1" -v v="$2" 'BEGIN{f=0} index($0,k"=")==1{if(!f)print k"="v;f=1;next}{print} END{if(!f)print k"="v}' $CFG > $CFG.ms && cat $CFG.ms > $CFG && rm -f $CFG.ms; echo "$ $1=$2"; }`);
+ A(`delk(){ grep -v "^$1=" $CFG > $CFG.ms; cat $CFG.ms > $CFG; rm -f $CFG.ms; }`);
+ A('sec(){ echo ""; echo "== $*"; }');
+ A('SSID='+q(c.ssid)+'; KEY='+q(c.key));
+ A('sec "📡 ضبط الوضع: '+(c.mode==='ap'?'إرسال (AP WDS)':'استقبال (Station WDS)')+'"');
+ A('setk radio.1.mode '+(c.mode==='ap'?'master':'managed'));
+ A('setk wireless.1.ssid "$SSID"');A('setk aaa.1.ssid "$SSID"');
+ A('setk wireless.1.wds.status enabled');A('setk wireless.1.hide_ssid disabled');
+ if(c.mode==='sta'&&c.bssid){A('sec "🎯 قفل الربط على ماك البرج (BSSID)"');A('setk wireless.1.ap '+q(c.bssid.toUpperCase()))}else A('delk wireless.1.ap');
+ if(c.mode==='ap'){A('setk radio.1.freq '+q(c.freq||'0'));}
+ A('setk radio.1.chanbw '+q(c.bw));
+ if(c.txp)A('setk radio.1.txpower '+q(c.txp));
+ if(c.compl){A('sec "🔓 Compliance Test (كود الدولة 511)"');A('setk radio.1.countrycode 511');A('setk radio.countrycode 511');}
+ if(c.mode==='ap'){A('sec "📶 AirMax: '+(c.noAirmax?'مقفول (للموبايلات واللابتوب)':'شغال')+'"');A('setk radio.1.polling '+(c.noAirmax?'disabled':'enabled'));A('setk wireless.1.polling '+(c.noAirmax?'disabled':'enabled'));}
+ if(c.key){
+  A('sec "🔒 تشفير WPA2-AES"');
+  if(c.mode==='ap'){A('setk wpasupplicant.status disabled');A('setk aaa.status enabled');A('setk aaa.1.status enabled');A('setk aaa.1.devname ath0');A('setk aaa.1.br.devname br0');A('setk aaa.1.driver madwifi');
+   A('setk aaa.1.wpa 2');A('setk aaa.1.wpa.1.pairwise CCMP');A('setk aaa.1.wpa.key.1.mgmt WPA-PSK');A('setk aaa.1.wpa.psk "$KEY"');A('setk wireless.1.security.type wpa2aes')}
+  else{A('setk aaa.status disabled');A('setk wpasupplicant.status enabled');A('setk wpasupplicant.device.1.status enabled');A('setk wpasupplicant.device.1.devname ath0');A('setk wpasupplicant.device.1.driver madwifi');A('setk wpasupplicant.device.1.profile AUTO');
+   A('setk wpasupplicant.profile.1.name AUTO');A('setk wpasupplicant.profile.1.network.1.ssid "$SSID"');A('setk wpasupplicant.profile.1.network.1.psk "$KEY"');
+   A('setk wpasupplicant.profile.1.network.1.key_mgmt.1.name WPA-PSK');A('setk wpasupplicant.profile.1.network.1.pairwise.1.name CCMP');A('setk wpasupplicant.profile.1.network.1.proto.1.name RSN');A('setk wireless.1.security.type wpa2aes')}
+ }else{A('sec "🔓 شبكة مفتوحة (بدون تشفير)"');A('setk aaa.status disabled');A('setk aaa.1.status disabled');A('setk wpasupplicant.status disabled');A('setk wireless.1.security.type none')}
+ if(c.ip){
+  A('sec "🌐 آي بي الجهاز: '+c.ip+'"');
+  A(`N=$(sed -n 's/^netconf\\.\\([0-9]*\\)\\.devname=br0$/\\1/p' $CFG | head -n1); [ -z "$N" ] && N=$(sed -n 's/^netconf\\.\\([0-9]*\\)\\.devname=ath0$/\\1/p' $CFG | head -n1)`);
+  A('if [ -n "$N" ]; then setk netconf.$N.ip '+q(c.ip)+'; setk netconf.$N.netmask '+q(c.mask)+'; setk netconf.$N.status enabled; setk netconf.$N.up enabled; else echo "!! مش لاقي واجهة br0 — الآي بي متغيرش"; fi');
+  A('setk dhcpc.status disabled');A('setk dhcpc.1.status disabled');
+ }
+ if(c.gw){A('setk route.status enabled');A('setk route.1.status enabled');A('setk route.1.ip 0.0.0.0');A('setk route.1.netmask 0');A('setk route.1.gateway '+q(c.gw));A('setk route.1.devname br0')}
+ if(c.dns){A('setk resolv.status enabled');A('setk resolv.nameserver.status enabled');A('setk resolv.nameserver.1.status enabled');A('setk resolv.nameserver.1.ip '+q(c.dns))}
+ if(c.name){A('setk resolv.host.1.status enabled');A('setk resolv.host.1.name '+q(c.name))}
+ A('sec "💾 حفظ الإعدادات في الذاكرة الدائمة (cfgmtd -w -p /etc/)..."');
+ A('if cfgmtd -w -p /etc/ >/dev/null 2>&1 || save >/dev/null 2>&1; then echo "OK اتحفظت في الذاكرة"; else echo "!! فشل الحفظ — رجّعت الإعدادات القديمة"; cat /tmp/system.cfg.msbak > $CFG; exit 4; fi');
+ A('sec "🔄 ريستارت الجهاز لتفعيل الإعدادات..."');
+ A('echo "@@MS_DONE@@"');
+ A('( trap "" HUP; sleep 3; reboot ) </dev/null >/dev/null 2>&1 &');A('sleep 1; exit 0');
+ return L.join('\n')}
+function ubntProgram(){const host=$('#u_host').value.trim();
+ const c={mode:stU.mode,ssid:$('#u_ssid').value.trim(),key:$('#u_key').value,bssid:$('#u_bssid').value.trim(),freq:$('#u_freq').value,bw:$('#u_bw').value,txp:$('#u_txp').value,name:$('#u_name').value.trim(),
+  ip:$('#u_ip').value.trim(),mask:$('#u_mask').value.trim()||'255.255.255.0',gw:$('#u_gw').value.trim(),dns:$('#u_dns').value.trim(),compl:stU.compl,noAirmax:stU.noAirmax};
+ if(c.ip&&!c.gw)c.gw=autoGw(c.ip);
+ if(!ipRe.test(host))return toast('آي بي الجهاز غلط');
+ if(!c.ssid)return toast('اكتب اسم الشبكة (SSID)');
+ if(c.key&&(c.key.length<8||c.key.length>63))return toast('كلمة السر من 8 لـ 63 خانة');
+ if(c.bssid&&!/^([0-9a-f]{2}:){5}[0-9a-f]{2}$/i.test(c.bssid))return toast('الـ BSSID لازم يبقى زي AA:BB:CC:DD:EE:FF');
+ if(c.ip&&!ipRe.test(c.ip))return toast('الآي بي الجديد غلط');
+ if(c.gw&&!ipRe.test(c.gw))return toast('الـ Gateway غلط');
+ if(c.ip){const rg=rangeOf(c.ip);if(rg&&+c.ip.split('.')[3]===rg.gw)return toast('الآي بي ده آي بي الميكروتك في الرينج ده')}
+ const items=[['📡','الوضع',c.mode==='ap'?'إرسال (AP WDS)':'استقبال (Station WDS)'],['🏷','الشبكة','<span class="ltr c5">'+esc(c.ssid)+'</span>'],['🔒','التشفير',c.key?'WPA2-AES':'مفتوحة (بدون كلمة سر)'],
+  ...(c.mode==='sta'&&c.bssid?[['🎯','قفل BSSID','<span class="ltr">'+esc(c.bssid)+'</span>']]:[]),
+  ...(c.mode==='ap'?[['🎚','التردد',(c.freq==='0'?'تلقائي':c.freq+' MHz')+' • '+c.bw+'MHz'],['📶','AirMax',c.noAirmax?'<span class="g">مقفول</span>':'شغال']]:[['🎚','عرض القناة',c.bw+'MHz']]),
+  ['🔓','Compliance Test',c.compl?'<span class="g">شغال (511)</span>':'بدون تغيير'],
+  ['🌐','آي بي الجهاز',c.ip?'<span class="ltr">'+esc(c.ip)+'</span>':'بدون تغيير'],['🚪','Gateway',c.gw?'<span class="ltr">'+esc(c.gw)+'</span>':'بدون تغيير'],['🔁','بعد البرمجة','<span class="g">حفظ + ريستارت</span>']];
+ askConfirm('تأكيد برمجة Ubiquiti airOS',items,()=>runJob({title:'برمجة Ubiquiti airOS',script:ubntScript(c),conn:uConn(),ip:c.ip||host,ssid:c.ssid,reboot:true,page:'/',checkCmd:'echo OK-1',kind:'Ubiquiti',
+  fail:code=>code===3?'الجهاز ده مش Ubiquiti airOS (متغيرش حاجة)':code===4?'الجهاز رفض حفظ الإعدادات، ورجّعنا الإعدادات القديمة':'',
+  after:()=>{setUConn(false);if(c.ip){$('#u_host').value=c.ip;saveU()}}}))}
+
+/* ---------- Broadband (NVRAM) engine ---------- */
+const stB={model:'padavan',v6off:true,reboot:true,proto:''};
+$$('.sw[data-b]').forEach(x=>x.onclick=()=>{const k=x.dataset.b;stB[k]=!stB[k];x.classList.toggle('on',stB[k]);saveB()});
+$$('#bModel button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='tplink'){toast('🛠 TP-Link (تشفير GDPR) قيد التطوير — هيوصلك في تحديث تلقائي');return}
+ stB.model=b.dataset.v;$$('#bModel button').forEach(x=>x.classList.toggle('act',x===b));saveB()});
+$$('#bHostChips .chip').forEach(c=>c.onclick=()=>{$('#b_host').value=c.dataset.v;saveB()});
+const B_FIELDS=['b_host','b_proto','b_user','b_puser','b_ssid24','b_ssid5','b_lan'];
+function saveB(){engSum();const o={st:{model:stB.model,v6off:stB.v6off,reboot:stB.reboot}};B_FIELDS.forEach(f=>o[f]=$('#'+f).value);store('bb',o)}
+function loadB(){const o=load('bb',null);if(!o)return;B_FIELDS.forEach(f=>{if(o[f]!=null)$('#'+f).value=o[f]});Object.assign(stB,o.st||{});
+ $$('.sw[data-b]').forEach(x=>x.classList.toggle('on',!!stB[x.dataset.b]));$$('#bModel button').forEach(x=>x.classList.toggle('act',x.dataset.v===stB.model))}
+B_FIELDS.forEach(f=>{$('#'+f).addEventListener('input',saveB);$('#'+f).addEventListener('change',saveB)});
+function bConn(proto){return{host:$('#b_host').value.trim(),port:proto==='telnet'?23:22,user:$('#b_user').value.trim()||'admin',pass:$('#b_pass').value}}
+async function bPickProto(){const want=$('#b_proto').value;if(want!=='auto')return want;const h=$('#b_host').value.trim();
+ if(await probeT(h,22,1500))return 'ssh';if(await probeT(h,23,1500))return 'telnet';return 'ssh'}
+const BINFO=`exec 2>&1
+command -v nvram >/dev/null 2>&1 || { echo NONVRAM=1; echo END=1; exit 0; }
+echo "MODEL=$(nvram get productid 2>/dev/null)$(nvram get t_model_name 2>/dev/null)"
+echo "FW=$(nvram get firmver_sub 2>/dev/null)$(nvram get os_version 2>/dev/null)"
+echo "WAN=$(nvram get wan_proto)"
+echo "S24=$(nvram get rt_ssid 2>/dev/null)$(nvram get wl0_ssid 2>/dev/null)"
+echo "S5=$(nvram get wl_ssid 2>/dev/null)$(nvram get wl1_ssid 2>/dev/null)"
+echo "LAN=$(nvram get lan_ipaddr)"
+[ -n "$(nvram get firmver_sub 2>/dev/null)" ] && echo KIND=padavan
+[ -n "$(nvram get os_version 2>/dev/null)" ] && echo KIND=tomato
+echo END=1`;
+function setBConn(on,txt){$('#bDot').classList.toggle('on',on);$('#bPill').classList.toggle('on',on);$('#bTxt').textContent=on?'متصل':(txt||'غير متصل')}
+$('#bCheck').onclick=async()=>{const h=$('#b_host').value.trim();if(!ipRe.test(h))return toast('الآي بي غلط');
+ const b=$('#bCheck');b.disabled=true;b.querySelector('span').textContent='جارٍ الاتصال...';setBConn(false,'جارٍ الاتصال...');
+ const proto=await bPickProto();stB.proto=proto;
+ const r=await ssh(BINFO,{conn:bConn(proto),proto,title:'فحص راوتر ('+proto.toUpperCase()+')',quiet:true});
+ b.disabled=false;b.querySelector('span').textContent='فحص الاتصال وقراءة بيانات الراوتر';
+ if(r.err||!r.out.includes('END=1')){setBConn(false);const m=r.err?errText(r.err):'الراوتر رد بس الأوامر مكملتش';toast(m);log('!! '+m,'l-err');return}
+ if(r.out.includes('NONVRAM=1')){setBConn(false);toast('الراوتر ده مفيهوش NVRAM — مش Padavan/Tomato');$('#bDev').innerHTML='';return}
+ const d={};r.out.forEach(l=>{const i=l.indexOf('=');if(i>0)d[l.slice(0,i)]=l.slice(i+1)});
+ if(d.KIND){stB.model=d.KIND;$$('#bModel button').forEach(x=>x.classList.toggle('act',x.dataset.v===stB.model));saveB()}
+ setBConn(true);log('✔ راوتر '+(d.MODEL||'?')+' ('+(d.KIND||'?')+') عبر '+proto.toUpperCase(),'l-ok');
+ if(!$('#b_ssid24').value&&d.S24)$('#b_ssid24').value=d.S24;if(!$('#b_ssid5').value&&d.S5)$('#b_ssid5').value=d.S5;
+ $('#bDev').innerHTML='<div class="dev"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div style="min-width:0"><b>'+esc(d.MODEL||'راوتر')+' <span class="tagx on">'+esc(d.KIND||stB.model)+'</span> <span class="tagx">'+proto.toUpperCase()+'</span></b><small class="ltr" style="text-align:right">'+esc(d.FW||'')+'</small><small>WAN: '+esc(d.WAN||'-')+' • LAN: <span class="ltr">'+esc(d.LAN||'-')+'</span> • <span class="c24">'+esc(d.S24||'-')+'</span>'+(d.S5?' • <span class="c5">'+esc(d.S5)+'</span>':'')+'</small></div></div>'};
+function bbScript(c){const L=[];const A=x=>L.push(x);const P=c.model==='tomato';
+ A('echo @@SBEGIN');A('exec 2>&1');
+ A('command -v nvram >/dev/null 2>&1 || { echo "!! الراوتر ده مفيهوش nvram — متغيرش حاجة"; exit 3; }');
+ A('nv(){ nvram set "$1=$2"; case "$1" in *pass*|*psk*|*passwd*) echo "$ nvram set $1=********";; *) echo "$ nvram set $1=$2";; esac; }');
+ A('sec(){ echo ""; echo "== $*"; }');
+ if(c.puser){A('sec "🔧 1/4 ضبط البرودباند (PPPoE) لليوزر: '+c.puser.replace(/["`$\\]/g,'')+'"');
+  A('nv wan_proto pppoe');
+  if(P){A('nv ppp_username '+q(c.puser));A('nv ppp_passwd '+q(c.ppass));A('nv ppp_demand 0')}
+  else{A('nv wan_pppoe_username '+q(c.puser));A('nv wan_pppoe_passwd '+q(c.ppass));A('nv wan_dnsenable_x 1');A('nv wan_auth_mode 0')}}
+ A('sec "📶 2/4 ضبط شبكة الواي فاي 2.4GHz"');
+ if(P){A('nv wl0_ssid '+q(c.s24));A('nv wl0_radio 1');
+  if(c.key){A('nv wl0_security_mode wpa2_personal');A('nv wl0_akm psk2');A('nv wl0_crypto aes');A('nv wl0_wpa_psk '+q(c.key))}else{A('nv wl0_security_mode disabled');A('nv wl0_akm ""')}
+  if(c.s5){A('if [ -n "$(nvram get wl1_ifname)" ]; then');A(' nv wl1_ssid '+q(c.s5));A(' nv wl1_radio 1');
+   if(c.key){A(' nv wl1_security_mode wpa2_personal');A(' nv wl1_akm psk2');A(' nv wl1_crypto aes');A(' nv wl1_wpa_psk '+q(c.key))}else{A(' nv wl1_security_mode disabled');A(' nv wl1_akm ""')}
+   A('else echo "ℹ الراوتر ده مفيهوش 5GHz"; fi')}}
+ else{A('nv rt_ssid '+q(c.s24));A('nv rt_radio_x 1');
+  if(c.key){A('nv rt_auth_mode psk');A('nv rt_wpa_mode 2');A('nv rt_crypto aes');A('nv rt_wpa_psk '+q(c.key))}else{A('nv rt_auth_mode open');A('nv rt_wep_x 0')}
+  if(c.s5){A('if [ -n "$(nvram get wl_ssid)" ]; then');A(' nv wl_ssid '+q(c.s5));A(' nv wl_radio_x 1');
+   if(c.key){A(' nv wl_auth_mode psk');A(' nv wl_wpa_mode 2');A(' nv wl_crypto aes');A(' nv wl_wpa_psk '+q(c.key))}else{A(' nv wl_auth_mode open');A(' nv wl_wep_x 0')}
+   A('else echo "ℹ الراوتر ده مفيهوش 5GHz"; fi')}}
+ if(c.lan){A('sec "🌐 3/4 آي بي LAN: '+c.lan+'"');A('nv lan_ipaddr '+q(c.lan));A('nv lan_netmask 255.255.255.0');
+  const p3=c.lan.split('.').slice(0,3).join('.');
+  if(P){A('nv dhcpd_startip '+q(p3+'.100'));A('nv dhcpd_endip '+q(p3+'.200'))}else{A('nv dhcp_start '+q(p3+'.100'));A('nv dhcp_end '+q(p3+'.200'))}}
+ if(c.v6off){A('sec "🛡 4/4 إغلاق بروتوكول IPv6 بالكامل..."');if(P){A('nv ipv6_service ""');A('nv ipv6_radvd 0')}else{A('nv ip6_service ""');A('nv ip6_lan_radv 0');A('nv ip6_dhcp_lan 0')}}
+ if(c.npass){A('sec "🔑 تحديث باسورد صفحة الراوتر"');A('nv http_passwd '+q(c.npass))}
+ A('sec "💾 حفظ وتثبيت الإعدادات (NVRAM Commit)..."');
+ A('nvram commit && echo "OK اتحفظت في الذاكرة" || { echo "!! فشل nvram commit"; exit 4; }');
+ A('echo "@@MS_DONE@@"');
+ if(c.reboot)A('( trap "" HUP; sleep 3; reboot ) </dev/null >/dev/null 2>&1 &');
+ else A(P?'( service restart_wan; service restart_wireless ) >/dev/null 2>&1 &':'( restart_wan; radio2_restart; radio5_restart ) >/dev/null 2>&1 &');
+ A('sleep 1; exit 0');return L.join('\n')}
+async function bbProgram(){const host=$('#b_host').value.trim();
+ const c={model:stB.model,puser:$('#b_puser').value.trim(),ppass:$('#b_ppass').value,s24:$('#b_ssid24').value.trim(),s5:$('#b_ssid5').value.trim(),key:$('#b_wkey').value,lan:$('#b_lan').value.trim(),npass:$('#b_npass').value,v6off:stB.v6off,reboot:stB.reboot};
+ if(!ipRe.test(host))return toast('آي بي الراوتر غلط');
+ if(c.puser&&!c.ppass)return toast('اكتب باسورد البرودباند (PPPoE)');
+ if(!c.s24)return toast('اكتب اسم شبكة 2.4GHz');
+ if(c.key&&(c.key.length<8||c.key.length>63))return toast('كلمة سر الواي فاي من 8 لـ 63 خانة');
+ if(c.lan&&!ipRe.test(c.lan))return toast('آي بي LAN غلط');
+ if(c.npass&&c.npass.length<6)return toast('باسورد صفحة الراوتر 6 خانات على الأقل');
+ const proto=stB.proto||await bPickProto();
+ const items=[['🧩','نوع الراوتر',c.model==='tomato'?'Tomato':'Padavan / Hello G800'],['🔌','الاتصال',proto.toUpperCase()],
+  ['🌍','البرودباند (PPPoE)',c.puser?'<span class="ltr">'+esc(c.puser)+'</span>':'بدون تغيير'],
+  ['📶','شبكة <span class="bt bt24">2.4G</span>','<span class="ltr c24">'+esc(c.s24)+'</span>'],...(c.s5?[['📶','شبكة <span class="bt bt5">5G</span>','<span class="ltr c5">'+esc(c.s5)+'</span>']]:[]),
+  ['🔒','التشفير',c.key?'WPA2-AES':'مفتوحة'],['🌐','آي بي LAN',c.lan?'<span class="ltr">'+esc(c.lan)+'</span>':'بدون تغيير'],
+  ['🛡','IPv6',c.v6off?'<span class="g">مقفول 🔒</span>':'بدون تغيير'],['🔑','باسورد الصفحة',c.npass?'هيتغير':'بدون تغيير'],['🔁','بعد البرمجة',c.reboot?'<span class="g">حفظ + ريستارت</span>':'حفظ + إعادة تشغيل الخدمات']];
+ askConfirm('تأكيد برمجة راوتر البرودباند',items,()=>runJob({title:'برمجة راوتر البرودباند ('+proto.toUpperCase()+')',script:bbScript(c),conn:bConn(proto),proto,ip:c.lan||host,ssid:c.s24,reboot:c.reboot,page:'/',checkCmd:'echo OK-1',kind:'Broadband',newPass:c.npass||'',
+  fail:code=>code===3?'الراوتر ده مفيهوش NVRAM (مش Padavan/Tomato) — متغيرش حاجة':code===4?'الراوتر رفض حفظ الإعدادات (nvram commit)':'',
+  after:()=>{setBConn(false);if(c.lan){$('#b_host').value=c.lan;saveB()}}}))}
+
+/* ---------- Radar (device discovery) ---------- */
+const DEFAULT_IPS=['192.168.1.1','192.168.0.1','192.168.1.20','192.168.1.254','192.168.10.1','192.168.100.1','192.168.123.1','192.168.2.1','192.168.8.1','192.168.88.1','10.0.0.1','10.10.10.1','6.6.6.1'];
+let radRes=[];const discJobs={};let discSeq=0;
+window.MS_onDiscover=(id,json)=>{const f=discJobs[id];if(f){delete discJobs[id];let a=[];try{a=JSON.parse(json)}catch(e){}f(a)}};
+function hexBytes(h){const b=[];for(let i=0;i+1<h.length;i+=2)b.push(parseInt(h.substr(i,2),16));return b}
+const asc=a=>{try{return decodeURIComponent(escape(String.fromCharCode.apply(null,a)))}catch(e){return String.fromCharCode.apply(null,a)}};
+const macStr=a=>a.map(x=>('0'+x.toString(16)).slice(-2)).join(':').toUpperCase();
+function parseUbnt(b){if(b.length<4||b[0]!==1)return null;const o={type:'ubnt',ips:[]};let i=4;
+ while(i+3<=b.length){const t=b[i],l=(b[i+1]<<8)|b[i+2];const v=b.slice(i+3,i+3+l);i+=3+l;
+  if(t===2&&l>=10){o.mac=macStr(v.slice(0,6));o.ips.push(v.slice(6,10).join('.'))}else if(t===1&&l===6)o.mac=o.mac||macStr(v);
+  else if(t===0x0b)o.name=asc(v);else if(t===0x0c)o.model=asc(v);else if(t===0x03)o.fw=asc(v);else if(t===0x0d)o.ssid=asc(v);else if(t===0x14)o.model=asc(v)}
+ return o.ips.length||o.mac?o:null}
+function parseMndp(b){if(b.length<4)return null;const o={type:'mikrotik',ips:[]};let i=4;
+ while(i+4<=b.length){const t=(b[i]<<8)|b[i+1],l=(b[i+2]<<8)|b[i+3];const v=b.slice(i+4,i+4+l);i+=4+l;
+  if(t===1&&l===6)o.mac=macStr(v);else if(t===5)o.name=asc(v);else if(t===7)o.fw=asc(v);else if(t===8)o.model=asc(v);else if(t===12)o.model=(o.model?o.model+' ':'')+asc(v);else if(t===17&&l===4)o.ips.push(v.join('.'))}
+ return o.name||o.mac?o:null}
+function discover(ms){return new Promise(res=>{if(!isNative||typeof Native.discover!=='function'){
+  setTimeout(()=>res([{ip:'192.168.1.20',port:10001,hex:'01000052020000a0'+'0a'+'1122334455'+'c0a80114'+'0b000d'+[...'NanoStation M5'].map(c=>c.charCodeAt(0).toString(16)).join('')+'0c0003'+'4e3550'},{ip:'10.0.0.2',port:5678,hex:'00000000'+'0005000a'+[...'MikroTik-HS'].slice(0,10).map(c=>c.charCodeAt(0).toString(16)).join('')+'00080005'+[...'CHR 7'].map(c=>c.charCodeAt(0).toString(16)).join('')+'00110004'+'0a000002'}]),900);return}
+ const id='d'+(++discSeq);discJobs[id]=res;Native.discover(id,ms)})}
+function reachable(ip){const ips=phoneIps();return !!ips&&subnetOk(ips,ip)}
+async function radarScan(){const b=$('#radScan');if(b.disabled)return;b.disabled=true;b.lastChild.textContent='⏳ جارٍ المسح...';
+ $('#radList').innerHTML='<div class="empty"><div class="spin" style="margin:0 auto 8px"></div>بيدوّر على الأجهزة في الشبكة...</div>';
+ const found={};const add=o=>{const k=o.mac||o.ip;found[k]=Object.assign(found[k]||{},o)};
+ const pkts=await discover(2500);
+ pkts.forEach(p=>{const by=hexBytes(p.hex||'');const o=p.port===5678?parseMndp(by):parseUbnt(by);if(o){o.ip=o.ips.find(x=>x&&x!=='0.0.0.0')||p.ip;o.from=p.ip;add(o)}});
+ const tgt=DEFAULT_IPS.filter(ip=>!Object.values(found).some(o=>o.ip===ip));
+ await pool(tgt,12,async ip=>{const s22=await probeT(ip,22,700),s80=s22?await probeT(ip,80,700):await probeT(ip,80,700);const s23=!s22&&await probeT(ip,23,500);
+  if(s22||s80||s23)add({ip,type:'ip',ssh:s22,web:s80,telnet:s23})});
+ radRes=Object.values(found).sort((a,b)=>ipNum(a.ip)-ipNum(b.ip));
+ b.disabled=false;b.lastChild.textContent='📡 إعادة المسح';renderRadar();log('📡 الرادار: لقى '+radRes.length+' جهاز','l-ok')}
+$('#radScan').onclick=radarScan;
+function renderRadar(){$('#radCount').textContent=radRes.length;const el=$('#radList');
+ if(!radRes.length){el.innerHTML='<div class="empty">ملقاش أجهزة. تأكد إن '+DEVW+' متوصل بكابل أو بواي فاي الجهاز واضغط إعادة المسح.</div>';return}
+ el.innerHTML='';radRes.forEach(o=>{const d=document.createElement('div');d.className='rd';
+  const ty=o.type==='ubnt'?['UBNT','linear-gradient(135deg,#0EA5E9,#1D4ED8)']:o.type==='mikrotik'?['MT','linear-gradient(135deg,#64748B,#334155)']:[o.ssh?'SSH':o.telnet?'TEL':'WEB','var(--grad)'];
+  const far=!reachable(o.ip);
+  d.innerHTML='<span class="ty" style="background:'+ty[1]+'">'+ty[0]+'</span><div class="n"><b>'+esc(o.name||o.model||(o.type==='ip'?'جهاز على آي بي افتراضي':'جهاز'))+'</b><span class="ip">'+esc(o.ip)+'</span><small>'+esc([o.model&&o.name?o.model:'',o.fw||'',o.mac||'',o.ssid?'SSID: '+o.ssid:''].filter(Boolean).join(' • '))+'</small>'+(far?'<small class="far">⚠ على رينج مختلف عن '+DEVW+'</small>':'')+'</div><button class="ib cy">برمجة</button><button class="ib">🌐</button>';
+  const bs=d.querySelectorAll('button');
+  bs[0].onclick=()=>{if(o.type==='ubnt'){$('#u_host').value=o.ip;saveU();selectEngine('ubnt')}else if(o.type==='mikrotik'){toast('MikroTik قيد التطوير — افتح صفحته من 🌐')}else if(!o.ssh&&o.telnet){$('#b_host').value=o.ip;$('#b_proto').value='telnet';saveB();selectEngine('bb')}else{$('#host').value=o.ip;markHost();saveForm();selectEngine('owrt');setTimeout(()=>checkConn(false),250)}
+   if(far&&isPC)toast('الجهاز على رينج مختلف — استخدم "ربط الكارت" تحت لو الاتصال فشل')};
+  bs[1].onclick=()=>openPage(o.ip,'/');
+  el.appendChild(d)});
+ renderPcBridge()}
+/* PC only: temporarily put the computer's network card on the device's range */
+function renderPcBridge(){const box=$('#pcBridge');if(!isPC||typeof Native.nics!=='function'){box.classList.add('hid');return}
+ const far=radRes.filter(o=>!reachable(o.ip));let nics=[];try{nics=JSON.parse(Native.nics())}catch(e){}
+ if(!nics.length){box.classList.add('hid');return}
+ const sug=far.length?far[0].ip.split('.').slice(0,3).join('.')+'.250':'192.168.1.250';
+ box.classList.remove('hid');
+ box.innerHTML='<div class="warn info" style="margin-top:12px"><b>🔗 ربط كارت الكمبيوتر برينج الجهاز</b><small style="display:block;margin-top:4px">لو الجهاز على رينج مختلف ومش راضي يتصل، البرنامج يحط آي بي ثابت لكارت الشبكة على نفس رينج الجهاز (هيطلب صلاحية المسؤول). بعد ما تخلص دوس "إرجاع DHCP".</small>'+
+  '<div class="row" style="margin-top:6px"><div class="f"><label>كارت الشبكة</label><select id="nicSel">'+nics.map(n=>'<option value="'+esc(n.name)+'">'+esc(n.name)+' ('+esc(n.cidr||'-')+')</option>').join('')+'</select></div><div class="f"><label>الآي بي المقترح للكمبيوتر</label><input class="ip" id="nicIp" value="'+sug+'" style="font-size:14px"></div></div>'+
+  '<div class="mbtns"><button class="btn sm" id="nicSet">🔗 ربط الكارت</button><button class="btn ghost sm" id="nicDhcp">↩ إرجاع DHCP</button></div></div>';
+ $('#nicSet').onclick=()=>{const ip=$('#nicIp').value.trim();if(!ipRe.test(ip))return toast('الآي بي غلط');Native.nicStatic($('#nicSel').value,ip,'255.255.255.0');toast('⏳ وافق على رسالة صلاحية المسؤول...')};
+ $('#nicDhcp').onclick=()=>{Native.nicDhcp($('#nicSel').value);toast('⏳ بيرجّع الكارت لـ DHCP...')}}
+window.MS_onNic=(ok,msg)=>{toast(ok?'✔ '+msg:'✖ '+msg);log((ok?'✔ ':'!! ')+msg,ok?'l-ok':'l-err')};
+
+/* ---------- auto update ---------- */
+const UI_VER=+(document.querySelector('meta[name=ui-ver]')||{}).content||0;
+const fmtVer=v=>Math.floor(v/100)+'.'+Math.floor(v%100/10)+'.'+(v%10);
+$('#verTag').textContent='v'+fmtVer(UI_VER);
+window.MS_onUpdate=(kind,ver,notes)=>{const box=$('#updBox');const isUi=kind==='ui';
+ box.innerHTML='<div class="updbar"><span style="font-size:24px">'+(isUi?'✨':'📦')+'</span><div><b>'+(isUi?'تحديث جديد v'+esc(ver)+' جاهز':'تحديث كامل v'+esc(ver)+' متاح')+'</b><small>'+esc(notes||(isUi?'اتنزّل خلاص — دوس تطبيق':'محتاج تسطيب مرة واحدة'))+'</small></div><button class="btn g" id="updGo">'+(isUi?'تطبيق دلوقتي':'تحميل وتسطيب')+'</button></div>';
+ $('#updGo').onclick=()=>{if(isUi)Native.applyUpdate();else{$('#updGo').disabled=true;$('#updGo').textContent='⏳ 0%';Native.installApp()}};
+ $('#updInfo').textContent=isUi?'فيه تحديث جاهز للتطبيق':'فيه تحديث كامل متاح';
+ if(curTab!=='home')toast(isUi?'✨ فيه تحديث جديد — افتح الرئيسية':'📦 فيه تحديث كامل متاح')};
+window.MS_onUpdProgress=p=>{const b=$('#updGo');if(b)b.textContent='⏳ '+p+'%'};
+window.MS_onUpdNone=msg=>{$('#updInfo').textContent=msg;const b=$('#btnUpd');b.disabled=false;b.textContent='🔄 فحص التحديثات دلوقتي'};
+$('#btnUpd').onclick=()=>{if(!isNative||typeof Native.checkUpdate!=='function')return toast('التحديث متاح في البرنامج بس');const b=$('#btnUpd');b.disabled=true;b.textContent='⏳ بيدوّر على تحديث...';Native.checkUpdate(true)};
+if(isNative&&typeof Native.checkUpdate==='function')setTimeout(()=>{try{Native.checkUpdate(false)}catch(e){}},2500);
+
+/* ---------- manual command ---------- */
+let cmdBusy=false;
+$('#cmdRun').onclick=async()=>{const v=$('#cmd').value.trim();if(!v||cmdBusy)return;cmdBusy=true;$('#cmdRun').disabled=true;
+ try{const r=await ssh('exec 2>&1\n'+v,{title:'أمر يدوي: '+v.slice(0,40)});if(r.err)log('!! '+errText(r.err),'l-err');else log('[exit '+r.code+']','l-dim')}
+ finally{cmdBusy=false;$('#cmdRun').disabled=false}};
+$('#cmd').onkeydown=e=>{if(e.key==='Enter'&&!e.repeat&&!e.isComposing){e.preventDefault();$('#cmdRun').click()}};
+
+/* ---------- browser mock (for preview only) ---------- */
+function mockRun(id,c,sc){const L=[];const push=(l,t)=>L.push([l,t]);push('@@sys connecting '+c.host+':'+c.port,200);push('@@sys connected',300);
+ if(sc.includes('iwinfo $d scan')){push('OWN=phy1-ap0|36',10);[[1,-48,'WE_Home'],[1,-71,'Orange-2G'],[6,-55,'TEDATA'],[6,-62,'Hamada'],[6,-80,'x'],[11,-77,'Etisalat'],[3,-66,'Cafe'],[36,-58,'WE_5G'],[40,-70,'Ahmed5G'],[44,-75,'TP-Link_5G'],[149,-85,'far5G'],[157,-81,'z']].forEach(([c,g,e],i)=>push('NET=aa:bb:cc:00:00:'+(10+i)+'|'+c+'|'+g+'|'+e,10));push('END=1',10)}
+ else if(sc.includes('END=1'))['MODEL=JMS TI04-708H (AP-DK01.1-C2)','BOARD=jms,ti04-708h','FW=OpenWrt 24.10.4 r28959-29397011cc','TARGET=ramips/mt7621','HOST=OpenWrt','LANIP=192.168.1.1','DHCP=','KERNEL=6.6.110','CPU= MediaTek MT7621 ver:1 eco:3','UPTIME=8123','MEM=246 180','MAC=aa:bb:cc:11:22:33','RADIO=radio0|2g||1|HE20|0|','RADIO=radio1|5g||36|HE80|0|','IFACE=default_radio0|radio0|ap|OpenWrt|none|0','IFACE=default_radio1|radio1|ap|OpenWrt|none|0',
+  ...CH5.map(x=>'FREQ='+x[0]+'|'+(x[1]/1000).toFixed(3)),'RESTR=52','RESTR=56','RESTR=60','RESTR=64','RESTR=100','END=1'].forEach(l=>push(l,20));
+ else if(sc.includes('@@MS_DONE@@'))sc.split('\n').filter(l=>/^(run |sec )/.test(l)).forEach(l=>push(l.startsWith('sec')?'== '+l.slice(5,-1):'$ '+l.slice(4),60)),push('@@MS_DONE@@',100);
+ else push('OK-'+c.host,100);
+ let t=0;L.forEach(([l,d])=>{t+=d;setTimeout(()=>MS_onLine(id,l),t)});setTimeout(()=>MS_onDone(id,0,''),t+200)}
+
+/* ---------- init ---------- */
+setForm(load('form2',null));
+if(!$('#ssid').value)$('#ssid').value='M saeed 5G';
+if(!$('#ssid24').value)$('#ssid24').value='M saeed';
+if(load('form2',null)&&load('form2',{}).ageing==null)$('#ageing').value='10';
+buildCh();buildFreq();renderTpl();renderHist();markHost();renderRanges();renderRes();renderDevs();upd();
+$$('#smartModes button').forEach(b=>b.classList.toggle('act',b.dataset.m===st.smart));
+loadU();loadB();markEngine();goTab('home');
+</script>
+</body>
+</html>
