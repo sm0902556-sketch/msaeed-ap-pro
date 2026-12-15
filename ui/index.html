@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="ui-ver" content="300">
+<meta name="ui-ver" content="310">
 <script>(function(){try{var m=localStorage.getItem('ms_theme');m=m?JSON.parse(m):'auto';var l=m==='light'||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);if(l)document.documentElement.setAttribute('data-theme','light')}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>M saeed AP Pro</title>
@@ -360,6 +360,22 @@ body.pc ::-webkit-scrollbar{width:10px;height:10px}
 body.pc ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:2px solid var(--bg)}
 body.pc ::-webkit-scrollbar-track{background:transparent}
 body:not(.pc) .ptitle{display:none}
+
+.wkRing{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;margin:6px 0 10px;border-radius:18px;background:rgba(127,127,127,.08);text-align:center}
+.wkRing b{font-size:16px}.wkRing small{opacity:.7}
+.wkDot{width:18px;height:18px;border-radius:50%;background:#888;margin-bottom:6px;transition:.3s}
+.wkRing.wait .wkDot{background:var(--cy);animation:wkp 1.6s infinite}
+.wkRing.busy .wkDot{background:#F59E0B;animation:wkp .8s infinite}
+.wkRing.ok .wkDot{background:var(--gr)}.wkRing.err .wkDot{background:#EF4444}
+@keyframes wkp{0%{box-shadow:0 0 0 0 rgba(167,139,250,.6)}100%{box-shadow:0 0 0 16px rgba(167,139,250,0)}}
+.wkStats{display:flex;gap:8px;margin-bottom:8px}.wkStats div{flex:1;text-align:center;padding:8px;border-radius:12px;background:rgba(127,127,127,.08)}
+.wkStats b{display:block;font-size:20px}.wkStats small{opacity:.7;font-size:11px}
+#wkGo.stop{background:linear-gradient(135deg,#DC2626,#F97316)}
+.wkl{display:flex;justify-content:space-between;gap:6px;padding:7px 4px;border-bottom:1px dashed rgba(127,127,127,.25);font-size:12.5px}
+.cpS{display:flex;gap:8px;margin:10px 0}.cpS div{flex:1;text-align:center;padding:10px;border-radius:12px;background:rgba(127,127,127,.08)}.cpS b{display:block;font-size:19px}.cpS small{opacity:.7;font-size:11px}
+.cpr{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px dashed rgba(127,127,127,.25);font-size:13px}
+.cpr .nm{flex:1;min-width:0}.cpr .nm small{display:block;opacity:.65;font-size:11px}.cpr .chg{font-weight:700;direction:ltr}.cpr.same{opacity:.55}
+.cpr input{width:18px;height:18px}.cpS .g,.cpr .g{color:var(--gr)}
 </style>
 </head>
 <body>
@@ -377,6 +393,7 @@ body:not(.pc) .ptitle{display:none}
     <button class="tab act" data-p="home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>الرئيسية</button>
     <button class="tab" data-p="set"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>الإعدادات</button>
     <button class="tab" data-p="dev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>الأجهزة</button>
+    <button class="tab" data-p="smart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>ذكي</button>
     <button class="tab" data-p="term"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>الطرفية<span class="badge" id="logBadge">0</span></button>
     <button class="tab" data-p="hw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19 5a10 10 0 010 14M5 19A10 10 0 015 5"/></svg>العتاد</button>
   </div>
@@ -709,6 +726,52 @@ body:not(.pc) .ptitle{display:none}
   </div>
 </section>
 
+
+<!-- ============ SMART (walk & program / voice / channel planner) ============ -->
+<section class="page" id="p-smart">
+  <div class="ptitle"><div><h2>الأدوات الذكية ⚡</h2><p>امشي وبرمج • الصوت • مخطط القنوات للشبكة كلها</p></div></div>
+
+  <div class="card" id="wkCard">
+    <div class="ch">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M9 21l3-7 3 3v4M6 12l3-4 4 1 3 3 3 1"/></svg></div>
+      <div><h2>امشي وبرمج</h2><p>أول ما تتوصل بأكسس OpenWrt جديد، يتبرمج لوحده بإعداداتك من غير ما تلمس حاجة</p></div>
+      <div class="pill" id="wkPill">متوقف</div>
+    </div>
+    <div class="wkRing" id="wkRing"><div class="wkDot"></div><b id="wkState">اضغط "ابدأ" وامشي على الأكسسات</b><small id="wkSub">البرنامج هيستنى أي جهاز جديد</small></div>
+    <div class="wkStats"><div><b id="wkDone">0</b><small>اتبرمج</small></div><div><b id="wkSkip">0</b><small>اتخطى</small></div><div><b id="wkFail">0</b><small>فشل</small></div></div>
+    <div class="row">
+      <div class="f"><label>آي بي الأكسس الجديد</label><input class="ip" id="wkHost" inputmode="decimal" value="192.168.1.1"></div>
+      <div class="f"><label>أول آي بي هيتدّى</label><input class="ip" id="wkIp" inputmode="decimal" placeholder="192.168.15.2"></div>
+    </div>
+    <div class="note" id="wkCfg"></div>
+    <button class="btn cy" id="wkGo">▶ ابدأ "امشي وبرمج"</button>
+    <div class="note">💡 احفظ شبكة <b class="ltr">OpenWrt</b> على الموبايل مرة واحدة، عشان يتوصل بيها لوحده عند كل أكسس جديد. الأجهزة اللي اتبرمجت قبل كده بيتخطاها تلقائي.</div>
+    <div id="wkLog"></div>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ic o"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg></div>
+      <div><h2>الصوت</h2><p>البرنامج يقولك بالصوت إيه اللي بيحصل، وإيدك فاضية فوق العمود</p></div>
+    </div>
+    <div class="tg"><div class="t"><b>تشغيل الصوت</b><small>بيتكلم عند: جهاز جديد، خلصت البرمجة، فشل، الجهاز رجع</small></div><div class="sw" data-v="on"></div></div>
+    <div class="tg"><div class="t"><b>نغمات بدل الكلام</b><small>لو الجهاز مفيهوش صوت عربي، أو عايز نغمة قصيرة بس</small></div><div class="sw" data-v="beep"></div></div>
+    <button class="btn ghost sm" id="vcTest">🔊 جرّب الصوت</button>
+  </div>
+
+  <div class="card">
+    <div class="ch">
+      <div class="ic g"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg></div>
+      <div><h2>مخطط القنوات</h2><p>يعدي على أكسساتك، يعرف مين سامع مين، ويوزع القنوات بحيث الجيران ميضربوش على بعض</p></div>
+      <div class="pill cy" id="cpCount">0</div>
+    </div>
+    <div class="note" id="cpSrc"></div>
+    <div class="tg"><div class="t"><b>تجنب قنوات الرادار (DFS)</b><small>القنوات 52–144 بتاخد دقيقة فحص قبل ما تشتغل وممكن تقفل فجأة — الأفضل تفضل مقفولة</small></div><div class="sw on" data-cp="nodfs"></div></div>
+    <button class="btn cy sm" id="cpGo">🧠 حلّل الشبكة واقترح القنوات</button>
+    <div id="cpBox" class="hid"><div class="prog"><i id="cpBar"></i></div><div class="note" id="cpTxt"></div></div>
+    <div id="cpRes"></div>
+  </div>
+</section>
 <!-- ============ TERMINAL ============ -->
 <section class="page" id="p-term">
   <div class="ptitle"><div><h2>الطرفية</h2><p>كل أمر بيتنفذ على الراوتر لحظة بلحظة</p></div></div>
@@ -881,7 +944,8 @@ let curTab='home';
 function goTab(t){curTab=t;$$('.tab').forEach(x=>x.classList.toggle('act',x.dataset.p===t));
  const pid=t==='set'?ENG_PAGE[st.engine]:'p-'+t;$$('.page').forEach(p=>p.classList.toggle('act',p.id===pid));
  if(!isPC)$('.bar').style.display=t==='set'?'':'none';window.scrollTo(0,0);
- if(t==='term'){const tm=$('#term');tm.scrollTop=tm.scrollHeight}}
+ if(t==='term'){const tm=$('#term');tm.scrollTop=tm.scrollHeight}
+ if(t==='smart'){try{wkCfgNote();cpSrcNote()}catch(e){}}}
 $$('.tab').forEach(b=>b.onclick=()=>goTab(b.dataset.p));
 function engSum(){if(!$('#sFreq'))return;if(st.engine==='owrt'){upd();return}
  if(st.engine==='ubnt'){$('#sFreq').innerHTML='<span class="c5">UBNT • '+(stU.mode==='ap'?'AP WDS':'Station WDS')+'</span>';$('#sIp').textContent='IP: '+($('#u_ip').value.trim()||$('#u_host').value.trim());$('#sV6').textContent=($('#u_ssid').value.trim()||'—');$('#sV6').className='ltr'}
@@ -1269,6 +1333,7 @@ done`);
  }
  if(c.hostname)A('sec "🏷 اسم المضيف"; run uci set system.@system[0].hostname='+q(c.hostname)+'; run uci commit system');
  if(c.rootpw)A('sec "🔑 تغيير باسورد root"; printf "%s\\n%s\\n" '+q(c.rootpw)+' '+q(c.rootpw)+' | passwd root >/dev/null 2>&1 && echo "OK تم تغيير الباسورد" || echo "!! فشل تغيير الباسورد"');
+ A('uci set system.@system[0].ms_prog="$(date +%Y%m%d%H%M 2>/dev/null)" 2>/dev/null; uci commit system 2>/dev/null');
  A('sec "💾 حفظ وتثبيت الإعدادات في الذاكرة الدائمة (UCI Commit)..."');
  A('run uci commit network');A('run uci commit dhcp');A('run uci commit firewall');A('run uci commit');
  A('sync');
@@ -1331,7 +1396,7 @@ async function runJob(j){st.busy=true;const cn=j.conn||conn();
    const sp=document.createElement('span');sp.className=classify(l);sp.textContent=l+'\n';mt.appendChild(sp);mt.scrollTop=mt.scrollHeight}});
  st.busy=false;
  if(done){
-  log('🎉 تم برمجة الجهاز وحفظ الإعدادات بنجاح تام!','l-ok');
+  log('🎉 تم برمجة الجهاز وحفظ الإعدادات بنجاح تام!','l-ok');try{say('تمام. الجهاز اتبرمج على '+sayIp(j.ip||cn.host),'ok')}catch(e){}
   if(j.after)j.after();
   const h=load('hist',[]);const d=new Date();h.push({t:d.toLocaleDateString('ar-EG')+' '+d.toTimeString().slice(0,5),ip:j.ip||cn.host,ssid:j.ssid||'',model:j.model||j.kind||''});store('hist',h.slice(-500));renderHist();
   const ip=j.ip||cn.host;
@@ -1351,7 +1416,7 @@ async function runJob(j){st.busy=true;const cn=j.conn||conn();
   $('#rNext').onclick=()=>{stopWait();$('#ovRes').classList.remove('show');if(j.next)j.next()};
  }else{
   const m=r.err?errText(r.err):((j.fail&&j.fail(r.code))||'البرمجة موقفتش صح (كود '+r.code+')');
-  log('!! خطأ أثناء البرمجة: '+m,'l-err');
+  log('!! خطأ أثناء البرمجة: '+m,'l-err');try{say('البرمجة فشلت','err')}catch(e){}
   box.innerHTML='<h3 style="color:var(--rd)">✖ فشلت البرمجة</h3><p class="d">'+esc(m)+'</p><div class="warn">تأكد إن '+DEVW+' متوصل بشبكة الجهاز، والآي بي وكلمة المرور صح. التفاصيل كاملة في تبويب الطرفية.</div><button class="btn ghost" onclick="document.getElementById(\'ovRes\').classList.remove(\'show\')">إغلاق</button>';
  }}
 
@@ -1377,7 +1442,7 @@ async function waitBack(ip){waitStop=false;const t0=Date.now();const op=$('#rOpe
   if(!ok&&tries%3===1){log('… الأكسس لسه مردش ('+ip+'): '+(lastProbeErr||'no reply')+' | '+DEVW+': '+(phoneIps()||'مفيش شبكة'),'l-dim');const er=$('#rErr');if(er)er.textContent='آخر محاولة: '+(lastProbeErr||'مفيش رد')}
   if(ok){clearInterval(waitTimer);const w=$('#rWait');if(w){w.className='warn ok';
     w.innerHTML='<b>✔ الأكسس رجع وشغال على <span class="ltr">'+esc(ip)+'</span> بعد '+Math.round((Date.now()-t0)/1000)+' ثانية</b>'}
-   op.disabled=false;log('✔ الأكسس رجع بعد الريستارت: '+ip,'l-ok');if(isNative)Native.toast('✔ الأكسس رجع: '+ip);return}
+   op.disabled=false;log('✔ الأكسس رجع بعد الريستارت: '+ip,'l-ok');try{say('الجهاز رجع وشغال','back')}catch(e){}if(isNative)Native.toast('✔ الأكسس رجع: '+ip);return}
   await new Promise(r=>setTimeout(r,4000))}
  if(waitStop)return;clearInterval(waitTimer);const w=$('#rWait');
  if(w)w.className='warn';w.innerHTML='<b>⚠ الأكسس مرجعش لحد دلوقتي.</b><small style="display:block">اتأكد إن '+DEVW+' على نفس شبكة الآي بي الجديد. تقدر تفتح الصفحة برضه.</small>';
@@ -1709,6 +1774,204 @@ function renderPcBridge(){const box=$('#pcBridge');if(!isPC||typeof Native.nics!
 window.MS_onNic=(ok,msg)=>{toast(ok?'✔ '+msg:'✖ '+msg);log((ok?'✔ ':'!! ')+msg,ok?'l-ok':'l-err')};
 
 /* ---------- auto update ---------- */
+/* =================== SMART: voice =================== */
+const vc=Object.assign({on:true,beep:false},load('voice',{}));
+$$('.sw[data-v]').forEach(x=>{x.classList.toggle('on',!!vc[x.dataset.v]);x.onclick=()=>{vc[x.dataset.v]=!vc[x.dataset.v];x.classList.toggle('on',vc[x.dataset.v]);store('voice',vc)}});
+let actx=null;
+function beep(kind){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[660,880,1100],err:[440,300],info:[760],back:[880,1320]}[kind||'info']||[760];
+ seq.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.16;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.start(t);o.stop(t+.15)})}catch(e){}}
+function arVoice(){try{return (speechSynthesis.getVoices()||[]).find(v=>/^ar/i.test(v.lang))}catch(e){return null}}
+function say(text,kind){if(!vc.on)return;
+ if(vc.beep){beep(kind);return}
+ try{if(isNative&&typeof Native.speak==='function'){if(Native.speak(text))return}}catch(e){}
+ try{const v=arVoice();if(v){const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u);return}}catch(e){}
+ beep(kind)}
+function sayIp(ip){const p=String(ip).split('.');return p.length===4?'رينج '+p[2]+'، رقم '+p[3]:String(ip)}
+$('#vcTest').onclick=()=>{const was=vc.on;vc.on=true;say('أهلاً، أنا جاهز. الجهاز اتبرمج على '+sayIp('192.168.15.23'),'ok');vc.on=was};
+try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}}catch(e){}
+
+/* =================== SMART: walk & program =================== */
+const wk={on:false,busy:false,timer:null,done:0,skip:0,fail:0,seen:{},said:{},log:[]};
+const WK_ID=`exec 2>&1
+echo "MAC=$(cat /sys/class/net/eth0/address 2>/dev/null || cat /sys/class/net/br-lan/address 2>/dev/null)"
+echo "LANIP=$(uci -q get network.lan.ipaddr)"
+echo "MSPROG=$(uci -q get system.@system[0].ms_prog)"
+echo "SSIDS=$(uci -q show wireless | sed -n "s/^[^=]*\\.ssid=//p" | tr -d "'" | tr '\\n' '|')"
+echo "MODEL=$(cat /tmp/sysinfo/model 2>/dev/null)"`;
+function usedIps(){const u=new Set(devices.map(d=>d.ip));load('hist',[]).forEach(h=>u.add(h.ip));load('wkUsed',[]).forEach(x=>u.add(x));return u}
+function wkMarkUsed(ip){if(!ipRe.test(ip||''))return;const l=load('wkUsed',[]);if(!l.includes(ip)){l.push(ip);store('wkUsed',l.slice(-3000))}}
+function nextFreeIp(ip,used){const p=ip.split('.');if(p.length!==4)return ip;const rg=rangeOf(ip);const gw=rg?rg.gw:1;
+ let n=+p[3];for(let k=0;k<260;k++){if(n>254||n<2)n=2;if(n!==gw&&!used.has(p.slice(0,3).join('.')+'.'+n))break;n++}
+ p[3]=n;return p.join('.')}
+function wkSet(cls,state,sub){const r=$('#wkRing');r.className='wkRing '+(cls||'');$('#wkState').textContent=state;if(sub!=null)$('#wkSub').textContent=sub}
+function wkStats(){$('#wkDone').textContent=wk.done;$('#wkSkip').textContent=wk.skip;$('#wkFail').textContent=wk.fail}
+function wkAdd(icon,txt,ip){const d=new Date();wk.log.unshift({t:d.toTimeString().slice(0,5),icon,txt,ip:ip||''});wk.log=wk.log.slice(0,30);
+ $('#wkLog').innerHTML=wk.log.map(x=>'<div class="wkl"><span>'+x.icon+' '+esc(x.txt)+'</span><b class="ltr">'+esc(x.ip)+' '+x.t+'</b></div>').join('')}
+function wkCfgNote(){const c=cfg();$('#wkCfg').innerHTML='⚙️ هيبرمج بإعدادات تاب <b>الإعدادات</b>: <span class="ltr c5">'+esc(c.ssid||'—')+'</span>'+(c.off24?' • 2.4 مقفول':' • <span class="ltr c24">'+esc(c.ssid24||'—')+'</span>')+' • '+(c.mode==='ap'?'إرسال':'استقبال')+(c.reboot?' • ريستارت':'')+' • باسورد الدخول: '+($('#pass').value?'من الإعدادات':'فاضي (OpenWrt جديد)')}
+function wkCfgFor(ip,host){const sv=$('#newip').value,sh=$('#host').value;$('#newip').value=ip;$('#host').value=host;const c=cfg();const e=validate(c);$('#newip').value=sv;$('#host').value=sh;return{c,e}}
+function wkStart(){
+ if(st.engine!=='owrt')selectEngine('owrt',true);
+ const ip=$('#wkIp').value.trim();if(!ipRe.test(ip)){toast('اكتب أول آي بي هيتدّى للأكسسات');return}
+ const host=$('#wkHost').value.trim();if(!ipRe.test(host)){toast('آي بي الجهاز الجديد غلط');return}
+ const {c,e}=wkCfgFor(nextFreeIp(ip,usedIps()),host);if(e){toast('الإعدادات: '+e);goTab('set');return}
+ askConfirm('تشغيل "امشي وبرمج"',[['🚶','الطريقة','أي أكسس OpenWrt جديد على <span class="ltr">'+esc(host)+'</span> هيتبرمج <b>من غير ما يسألك</b>'],
+  ['🌐','الآيبيهات','من <span class="ltr">'+esc(c.ip)+'</span> وطالع (بيتخطى الجتوى والمستخدم قبل كده)'],
+  ['🏷','الشبكة','<span class="ltr c5">'+esc(c.ssid)+'</span>'+(c.off24?'':' • <span class="ltr c24">'+esc(c.ssid24)+'</span>')],
+  ['⏭','المتبرمج قبل كده','بيتخطاه ومش بيلمسه'],['🔊','الصوت',vc.on?'شغال':'مقفول']],()=>{
+  wk.on=true;wk.seen={};wk.said={};store('wkIp',ip);store('wkHost',host);
+  $('#wkGo').textContent='⏹ إيقاف';$('#wkGo').classList.add('stop');$('#wkPill').textContent='شغال';$('#wkPill').classList.add('on');
+  try{if(isNative&&typeof Native.keepScreen==='function')Native.keepScreen(true)}catch(e){}
+  wkSet('wait','مستني أكسس جديد...','اتوصل بشبكة OpenWrt للجهاز الجاي');say('بدأت. مستني أول جهاز','info');
+  clearInterval(wk.timer);wk.timer=setInterval(wkTick,2500);wkTick()})}
+function wkStop(){wk.on=false;clearInterval(wk.timer);$('#wkGo').textContent='▶ ابدأ "امشي وبرمج"';$('#wkGo').classList.remove('stop');$('#wkPill').textContent='متوقف';$('#wkPill').classList.remove('on');
+ try{if(isNative&&typeof Native.keepScreen==='function')Native.keepScreen(false)}catch(e){}
+ wkSet('','متوقف — اتبرمج '+wk.done+' جهاز','اضغط "ابدأ" عشان تكمل')}
+$('#wkGo').onclick=()=>{if(wk.on)wkStop();else wkStart()};
+function wkParse(out){const o={};out.forEach(l=>{const m=l.match(/^([A-Z]+)=(.*)$/);if(m)o[m[1]]=m[2].trim()});return o}
+async function wkTick(){if(!wk.on||wk.busy||st.busy)return;wk.busy=true;
+ try{
+  const host=$('#wkHost').value.trim()||'192.168.1.1';
+  let wifi='';try{if(isNative){const w=JSON.parse(Native.wifiInfo());wifi=w.ssid&&!/unknown/i.test(w.ssid)?w.ssid:''}}catch(e){}
+  const up=await probeT(host,22,1500);
+  if(!wk.on)return;
+  if(!up){wkSet('wait','مستني أكسس جديد...',wifi?'متوصل بـ '+wifi+' — مفيش جهاز جديد على '+host:'اتوصل بشبكة OpenWrt للجهاز الجاي');return}
+  const cn={host,port:22,user:'root',pass:$('#pass').value};
+  const r=await ssh(WK_ID,{conn:cn,title:'امشي وبرمج: التعرف على الجهاز',quiet:true});
+  if(!wk.on)return;
+  if(r.err){const k=String(r.err).split('|')[0];
+   if(k==='AUTH'){const key='auth'+host+wifi;if(!wk.said[key]){wk.said[key]=1;wk.fail++;wkStats();wkAdd('🔑','الباسورد غلط — '+(wifi||host),host);say('الباسورد غلط، الجهاز ده مش جديد','err')}
+    wkSet('err','الباسورد غلط','الجهاز ده عليه باسورد — مش OpenWrt جديد')}
+   return}
+  const id=wkParse(r.out);const mac=(id.MAC||'').toUpperCase()||('?'+wifi);
+  if(wk.seen[mac]){wkSet('ok','✔ الجهاز ده خلص','اتوصل بالجهاز الجاي');return}
+  const target=cfg().ssid;const ss=(id.SSIDS||'').split('|').filter(Boolean);
+  if(id.MSPROG||(target&&ss.includes(target))){wk.seen[mac]=1;if(id.LANIP&&id.LANIP!==host)wkMarkUsed(id.LANIP);wk.skip++;wkStats();wkAdd('⏭','متبرمج قبل كده'+(id.MODEL?' • '+id.MODEL:''),mac);
+   wkSet('ok','⏭ الجهاز ده متبرمج قبل كده','اتخطيته — روح للجهاز الجاي');say('الجهاز ده متبرمج قبل كده، اتخطيته','info');return}
+  const ip=nextFreeIp($('#wkIp').value.trim(),usedIps());
+  const {c,e}=wkCfgFor(ip,host);
+  if(e){wkSet('err','الإعدادات فيها مشكلة',e);say('في مشكلة في الإعدادات','err');wkStop();return}
+  wkSet('busy','⚙️ ببرمج الجهاز...',(id.MODEL||'OpenWrt')+' ← '+ip);say('لقيت جهاز جديد، ببرمجه','info');
+  let done=false;
+  const rr=await ssh(script(c),{conn:cn,title:'امشي وبرمج → '+ip,onLine:l=>{if(l.startsWith('@@MS_DONE@@'))done=true;else if(l.startsWith('== '))$('#wkSub').textContent=l.slice(3)}});
+  wk.seen[mac]=1;
+  if(done){wk.done++;wkStats();
+   const d=new Date();const h=load('hist',[]);h.push({t:d.toLocaleDateString('ar-EG')+' '+d.toTimeString().slice(0,5),ip,ssid:c.ssid,model:id.MODEL||'',mac});store('hist',h.slice(-500));renderHist();
+   if(!devices.find(x=>x.ip===ip))devices.push({name:'',ip,pass:c.rootpw||'',model:id.MODEL||'',on:undefined,mac});store('devices',devices);renderDevs();
+   $('#wkIp').value=nextFreeIp(ip,usedIps());store('wkIp',$('#wkIp').value);
+   wkAdd('✅','اتبرمج'+(id.MODEL?' • '+id.MODEL:''),ip);log('🚶 امشي وبرمج: '+mac+' ← '+ip,'l-ok');
+   wkSet('ok','✔ اتبرمج على '+ip,'الجاي هياخد '+$('#wkIp').value);say('تمام. الجهاز اتبرمج على '+sayIp(ip),'ok')}
+  else{wk.fail++;wkStats();const m=rr.err?errText(rr.err):((rr.code===3)?'مفيش كارت 5GHz':'كود '+rr.code);wkAdd('✖','فشل: '+m,mac);
+   wkSet('err','✖ فشلت البرمجة',m);say('البرمجة فشلت','err')}
+ }finally{wk.busy=false}}
+$('#wkIp').value=load('wkIp','');$('#wkHost').value=load('wkHost','192.168.1.1');
+
+/* =================== SMART: channel planner =================== */
+const cp={nodfs:true,plan:null};
+$$('.sw[data-cp]').forEach(x=>x.onclick=()=>{cp[x.dataset.cp]=!cp[x.dataset.cp];x.classList.toggle('on',cp[x.dataset.cp])});
+const CP_SCRIPT=`exec 2>&1
+echo "@@HOST $(uci -q get system.@system[0].hostname)"
+IFS_=$(ubus call network.wireless status 2>/dev/null | jsonfilter -e '@.*.interfaces[*].ifname' 2>/dev/null)
+[ -z "$IFS_" ] && IFS_=$(iwinfo 2>/dev/null | awk '/ESSID/{print $1}')
+for i in $IFS_; do echo "@@IF $i"; iwinfo $i info; echo "@@FL $i"; iwinfo $i freqlist; echo "@@SC $i"; iwinfo $i scan; done
+echo "@@WS"; ubus call network.wireless status 2>/dev/null
+echo "@@END"`;
+function cpTargets(){const m=new Map();devices.forEach(d=>m.set(d.ip,{ip:d.ip,name:d.name||'',pass:d.pass||''}));scanRes.forEach(x=>{if(!m.has(x.ip))m.set(x.ip,{ip:x.ip,name:'',pass:''})});return [...m.values()]}
+function cpSrcNote(){const t=cpTargets();$('#cpCount').textContent=t.length;$('#cpSrc').innerHTML=t.length?'هيحلل <b>'+t.length+'</b> أكسس من "أجهزتي" ونتايج الفحص في تاب الأجهزة.':'⚠ مفيش أكسسات — افحص الرينجات أو ضيف أجهزتك في تاب <b>الأجهزة</b> الأول.'}
+const normMac=m=>String(m||'').toUpperCase().trim();
+const macKey=m=>{const p=normMac(m).split(':');if(p.length!==6)return normMac(m);p[0]=(parseInt(p[0],16)&0xFD).toString(16).toUpperCase().padStart(2,'0');return p.join(':')};
+function cpParse(ap,out){const sec={};let cur=null;const ws=[];let inWs=false;
+ out.forEach(l=>{let m;
+  if(l.startsWith('@@HOST ')){ap.host=l.slice(7).trim();return}
+  if(l==='@@WS'){inWs=true;cur=null;return}if(l==='@@END'){inWs=false;return}
+  if(inWs){ws.push(l);return}
+  if((m=l.match(/^@@(IF|FL|SC) (\S+)/))){sec[m[2]]=sec[m[2]]||{info:[],fl:[],sc:[]};cur=sec[m[2]][{IF:'info',FL:'fl',SC:'sc'}[m[1]]];return}
+  if(cur)cur.push(l)});
+ let wsj={};try{wsj=JSON.parse(ws.join('\n'))}catch(e){}
+ const radios=[];
+ Object.keys(wsj).forEach(rn=>{const R=wsj[rn]||{};const cf=R.config||{};const ifs=(R.interfaces||[]).map(i=>({ifname:i.ifname,mode:(i.config||{}).mode||'ap'})).filter(i=>i.ifname);
+  if(!ifs.length||R.disabled)return;
+  const rad={ap:ap.ip,name:ap.name||ap.host||'',pass:ap.pass,radio:rn,htmode:String(cf.htmode||''),cfgCh:String(cf.channel||''),macs:[],scan:[],allowed:[],sta:ifs.some(i=>i.mode!=='ap'),ch:0};
+  ifs.forEach(i=>{const s=sec[i.ifname];if(!s)return;
+   s.info.forEach(l=>{let m;if((m=l.match(/Access Point:\s*([0-9A-Fa-f:]{17})/)))rad.macs.push(macKey(m[1]));if(!rad.ch&&(m=l.match(/Channel:\s*(\d+)/)))rad.ch=+m[1];if(!rad.htmode&&(m=l.match(/HT Mode:\s*(\S+)/)))rad.htmode=m[1]});
+   if(!rad.allowed.length)s.fl.forEach(l=>{const m=l.match(/\(Channel (\d+)\)/);if(m&&!/restricted|disabled|no.?IR/i.test(l))rad.allowed.push(+m[1])});
+   let c=null;s.sc.forEach(l=>{let m;if((m=l.match(/Address:\s*([0-9A-Fa-f:]{17})/))){c={mac:macKey(m[1]),ch:0,sig:-100,essid:''};rad.scan.push(c);return}if(!c)return;
+    if((m=l.match(/ESSID:\s*"(.*)"/)))c.essid=m[1];if((m=l.match(/Channel:\s*(\d+)/)))c.ch=+m[1];if((m=l.match(/Signal:\s*(-?\d+)/)))c.sig=+m[1]})});
+  if(!rad.ch&&/^\d+$/.test(rad.cfgCh))rad.ch=+rad.cfgCh;
+  if(!rad.ch)return;
+  rad.band=rad.ch>14?'5g':'2g';
+  const w=(rad.htmode.match(/(\d+)/)||[])[1];rad.width=+w||20;if(rad.band==='2g'&&rad.width>40)rad.width=40;
+  radios.push(rad)});
+ return radios}
+const fOf=ch=>ch>14?5000+5*ch:(ch===14?2484:2407+5*ch);
+function span(ch,width){
+ if(ch<=14){const f=fOf(ch);return [f-width/2,f+width/2]}
+ const n=Math.max(1,width/20);const base=ch>=149?149:36;const idx=(ch-base)/4;const s0=idx-(idx%n);
+ const lo=fOf(base+s0*4)-10;return [lo,lo+20*n]}
+const ovl=(a,b)=>Math.min(a[1],b[1])-Math.max(a[0],b[0])>0;
+const cpSig=s=>Math.max(0,(+s||-100)+95);
+function cpCands(r){let c;
+ if(r.band==='2g')c=[1,6,11];
+ else{c=r.width>=80?[36,149]:r.width>=40?[36,44,149,157]:[36,40,44,48,149,153,157,161,165];
+  if(!cp.nodfs){const d=r.width>=80?[52,100,116,132]:r.width>=40?[52,60,100,108,116,124,132,140]:[52,56,60,64,100,104,108,112,116,120,124,128,132,136,140,144];c=c.concat(d)}}
+ if(r.allowed.length){const ok=c.filter(x=>r.allowed.includes(x));if(ok.length)c=ok}
+ return c}
+function cpBuild(radios){
+ const byMac={};radios.forEach((r,i)=>r.macs.forEach(m=>byMac[m]=i));
+ const E={};const ext=radios.map(()=>[]);
+ radios.forEach((r,i)=>r.scan.forEach(s=>{const j=byMac[s.mac];
+  if(j!=null){if(j===i||radios[j].band!==r.band)return;const k=Math.min(i,j)+'-'+Math.max(i,j);E[k]=Math.max(E[k]||0,cpSig(s.sig))}
+  else if(s.ch&&((s.ch>14)===(r.band==='5g')))ext[i].push({ch:s.ch,w:cpSig(s.sig)*.6})}));
+ const nb=radios.map(()=>[]);Object.keys(E).forEach(k=>{const [a,b]=k.split('-').map(Number);if(E[k]>0){nb[a].push([b,E[k]]);nb[b].push([a,E[k]])}});
+ return{nb,ext,edges:Object.keys(E).filter(k=>E[k]>0).length}}
+function cpCost(radios,G,i,ch,asg){const sp=span(ch,radios[i].width);let c=0;
+ G.nb[i].forEach(([j,w])=>{if(ovl(sp,span(asg[j],radios[j].width)))c+=w});
+ G.ext[i].forEach(x=>{if(ovl(sp,span(x.ch,20)))c+=x.w});return c}
+function cpTotal(radios,G,asg){let t=0;radios.forEach((r,i)=>{G.nb[i].forEach(([j,w])=>{if(j>i&&ovl(span(asg[i],r.width),span(asg[j],radios[j].width)))t+=w});
+ G.ext[i].forEach(x=>{if(ovl(span(asg[i],r.width),span(x.ch,20)))t+=x.w})});return Math.round(t)}
+function cpSolve(radios,G){const asg=radios.map(r=>r.ch);
+ const order=radios.map((r,i)=>i).filter(i=>!radios[i].sta).sort((a,b)=>G.nb[b].reduce((s,x)=>s+x[1],0)-G.nb[a].reduce((s,x)=>s+x[1],0));
+ for(let pass=0;pass<12;pass++){let moved=false;
+  order.forEach(i=>{const cs=cpCands(radios[i]);const okCur=cs.includes(asg[i]);let best=asg[i],bc=okCur?cpCost(radios,G,i,asg[i],asg):Infinity;
+   cs.forEach(ch=>{const c=cpCost(radios,G,i,ch,asg);if(okCur?c<bc-3:c<bc){bc=c;best=ch}});
+   if(best!==asg[i]){asg[i]=best;moved=true}});
+  if(!moved)break}
+ return asg}
+async function cpRun(){const t=cpTargets();if(!t.length){toast('مفيش أكسسات — روح تاب الأجهزة وافحص الرينجات');return}
+ const b=$('#cpGo');b.disabled=true;b.textContent='⏳ بحلل الشبكة...';$('#cpBox').classList.remove('hid');$('#cpRes').innerHTML='';$('#cpBar').style.width='0%';
+ const radios=[];let n=0;const bad=[];scanAbort=false;
+ await pool(t,4,async ap=>{const r=await ssh(CP_SCRIPT,{conn:{host:ap.ip,port:22,user:'root',pass:ap.pass||$('#pass').value},title:'مخطط القنوات: '+ap.ip,quiet:true});
+  if(r.err)bad.push(ap.ip+' ('+errText(r.err).split('(')[0].split(':')[0].trim()+')');else{const rs=cpParse(ap,r.out);if(!rs.length)bad.push(ap.ip+' (مفيش واي فاي)');radios.push(...rs)}
+  n++;$('#cpBar').style.width=Math.round(n*100/t.length)+'%';$('#cpTxt').textContent='اتحلل '+n+' من '+t.length+' • '+radios.length+' راديو'});
+ b.disabled=false;b.textContent='🧠 حلّل الشبكة واقترح القنوات';
+ if(!radios.length){$('#cpRes').innerHTML='<div class="warn">مقدرتش أقرا أي أكسس. '+esc(bad.slice(0,5).join('، '))+'</div>';say('مقدرتش أحلل الشبكة','err');return}
+ radios.sort((a,b)=>ipNum(a.ap)-ipNum(b.ap)||a.band.localeCompare(b.band));
+ const G=cpBuild(radios);const asg=cpSolve(radios,G);
+ const before=cpTotal(radios,G,radios.map(r=>r.ch)),after=cpTotal(radios,G,asg);
+ cp.plan={radios,asg};renderPlan(before,after,bad,G);say('خلصت التحليل. '+radios.filter((r,i)=>asg[i]!==r.ch).length+' تغييرات مقترحة','ok')}
+function renderPlan(before,after,bad,G){const {radios,asg}=cp.plan;const ch=radios.filter((r,i)=>asg[i]!==r.ch).length;
+ const pct=before?Math.round((before-after)*100/before):0;
+ let h='<div class="cpS"><div><b>'+before+'</b><small>التداخل دلوقتي</small></div><div><b class="g">'+after+'</b><small>بعد الخطة</small></div><div><b>'+(pct>0?'↓'+pct+'%':'—')+'</b><small>'+ch+' تغيير</small></div></div>';
+ if(!G.edges)h+='<div class="warn info">الأكسسات مش سامعة بعض (أو الكارت مبيعملش سكان وهو شغال إرسال)، فالخطة اتبنت على الشبكات الغريبة بس.</div>';
+ if(!ch)h+='<div class="warn ok">✔ القنوات الحالية هي الأحسن — مفيش تغيير مطلوب.</div>';
+ h+=radios.map((r,i)=>{const same=asg[i]===r.ch;return '<div class="cpr'+(same?' same':'')+'">'+(same?'<span style="width:18px"></span>':'<input type="checkbox" checked data-i="'+i+'">')+
+  '<div class="nm"><b class="ltr">'+esc(r.ap)+'</b> <span class="bt '+(r.band==='5g'?'bt5':'bt24')+'">'+(r.band==='5g'?'5G':'2.4G')+'</span>'+(r.name?' '+esc(r.name):'')+
+  '<small>'+r.width+'MHz • سامع '+G.nb[i].length+' أكسس من بتوعك'+(r.sta?' • استقبال (بيتبع البرج)':'')+'</small></div>'+
+  '<div class="chg">'+r.ch+(same?'':' → <span class="g">'+asg[i]+'</span>')+'</div></div>'}).join('');
+ if(bad.length)h+='<div class="note">⚠ مقدرتش أقرا: '+esc(bad.join('، '))+'</div>';
+ if(ch)h+='<button class="btn g" id="cpApply">✅ طبّق القنوات المختارة</button><div class="note">التطبيق بيعمل <span class="ltr">wifi reload</span> للأكسس بس (من غير ريستارت) — العملاء بيفصلوا ثواني ويرجعوا.</div>';
+ $('#cpRes').innerHTML=h;const ap=$('#cpApply');if(ap)ap.onclick=cpApply}
+function cpApply(){const {radios,asg}=cp.plan;const sel=[...$$('#cpRes input[data-i]')].filter(x=>x.checked).map(x=>+x.dataset.i);
+ if(!sel.length){toast('مفيش تغييرات مختارة');return}
+ const by={};sel.forEach(i=>{const r=radios[i];(by[r.ap]=by[r.ap]||{ap:r.ap,pass:r.pass,set:[]}).set.push([r.radio,asg[i],r.ch,r.band])});
+ askConfirm('تطبيق خطة القنوات',Object.values(by).map(g=>['📡','<span class="ltr">'+esc(g.ap)+'</span>',g.set.map(x=>(x[3]==='5g'?'5G':'2.4G')+' '+x[2]+' → <span class="g">'+x[1]+'</span>').join(' • ')]),async()=>{
+  const b=$('#cpApply');b.disabled=true;b.textContent='⏳ بطبق...';let ok=0;const fail=[];
+  for(const g of Object.values(by)){const sc='exec 2>&1\n'+g.set.map(x=>"uci set wireless."+x[0]+".channel='"+(+x[1])+"'").join('\n')+'\nuci commit wireless && echo "@@CP_OK"\n( sleep 1; wifi reload >/dev/null 2>&1 || wifi >/dev/null 2>&1 ) </dev/null >/dev/null 2>&1 &\nexit 0';
+   const r=await ssh(sc,{conn:{host:g.ap,port:22,user:'root',pass:g.pass||$('#pass').value},title:'تطبيق القنوات: '+g.ap,quiet:true});
+   if(!r.err&&r.out.some(l=>l.includes('@@CP_OK'))){ok++;g.set.forEach(x=>{const k=radios.findIndex(q=>q.ap===g.ap&&q.radio===x[0]);if(k>=0)radios[k].ch=x[1]})}else fail.push(g.ap)}
+  b.textContent=fail.length?'⚠ اتطبق على '+ok+' — فشل: '+fail.join('، '):'✔ اتطبق على '+ok+' أكسس';log('📡 مخطط القنوات: اتطبق '+ok+(fail.length?' • فشل '+fail.join(', '):''),fail.length?'l-err':'l-ok');
+  say(fail.length?'اتطبق على '+ok+' وفشل '+fail.length:'تمام، القنوات اتطبقت على '+ok+' أكسس',fail.length?'err':'ok')})}
+$('#cpGo').onclick=cpRun;
+
 const UI_VER=+(document.querySelector('meta[name=ui-ver]')||{}).content||0;
 const fmtVer=v=>Math.floor(v/100)+'.'+Math.floor(v%100/10)+'.'+(v%10);
 $('#verTag').textContent='v'+fmtVer(UI_VER);
