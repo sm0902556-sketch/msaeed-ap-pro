@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="ui-ver" content="310">
+<meta name="ui-ver" content="320">
 <script>(function(){try{var m=localStorage.getItem('ms_theme');m=m?JSON.parse(m):'auto';var l=m==='light'||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);if(l)document.documentElement.setAttribute('data-theme','light')}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>M saeed AP Pro</title>
@@ -505,7 +505,7 @@ body:not(.pc) .ptitle{display:none}
     </div>
     <div class="tg"><div class="t"><b>🚫 إيقاف تردد 2.4GHz تماماً</b><small>لو شغلته، الـ 2.4 هتتقفل والبث هيبقى 5GHz بس</small></div><div class="sw" data-k="off24"></div></div>
     <div id="box24">
-      <div class="f b24" style="margin-top:16px"><label>اسم شبكة 2.4GHz (SSID)<span class="bt bt24">2.4G</span></label><input id="ssid24" style="direction:ltr;text-align:center" placeholder="M saeed"></div>
+      <div class="f b24" style="margin-top:16px"><label>اسم شبكة 2.4GHz (SSID)<span class="bt bt24">2.4G</span></label><input id="ssid24" style="direction:ltr;text-align:center" placeholder="M saeed"><button class="eye rnd" data-rnd="ssid24" title="اسم عشوائي"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></div>
       <div class="chips" id="ch24Chips"><span class="lb">قناة 2.4GHz:</span>
         <button class="chip" data-v="auto">Auto</button><button class="chip act" data-v="1">1</button><button class="chip" data-v="6">6</button><button class="chip" data-v="11">11</button>
       </div>
@@ -577,6 +577,7 @@ body:not(.pc) .ptitle{display:none}
     <div class="row">
       <div class="f" style="flex:2.3"><label>آي بي الجهاز</label><input class="ip" id="u_host" inputmode="decimal" value="192.168.1.20"></div>
       <div class="f"><label>المنفذ</label><input class="ip" id="u_port" inputmode="numeric" value="22"></div>
+      <div class="f"><label>الاتصال</label><select id="u_proto"><option value="auto">تلقائي</option><option value="ssh">SSH</option><option value="web">ويب</option></select></div>
     </div>
     <div class="chips" id="uHostChips"><span class="lb">شائعة:</span><button class="chip" data-v="192.168.1.20">192.168.1.20</button><button class="chip" data-v="192.168.1.21">192.168.1.21</button><button class="chip" data-v="192.168.1.1">192.168.1.1</button></div>
     <div class="row">
@@ -593,7 +594,7 @@ body:not(.pc) .ptitle{display:none}
       <button data-v="ap" class="act"><b>📡 إرسال AP</b><small>WDS • بث للمحطات</small></button>
       <button data-v="sta"><b>📥 استقبال Station</b><small>WDS • التقاط برج</small></button>
     </div>
-    <div class="f b5" style="margin-top:16px"><label id="uSsidLbl">اسم الشبكة (SSID)</label><input id="u_ssid" style="direction:ltr;text-align:center" placeholder="M saeed Nano"></div>
+    <div class="f b5" style="margin-top:16px"><label id="uSsidLbl">اسم الشبكة (SSID)</label><input id="u_ssid" style="direction:ltr;text-align:center" placeholder="M saeed Nano"><button class="eye rnd" data-rnd="u_ssid" title="اسم عشوائي"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></div>
     <div class="f"><label>كلمة سر الواي فاي (WPA2) — فاضية = مفتوحة</label><input id="u_key" type="password" style="direction:ltr;text-align:center"><button class="eye" data-eye="u_key"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="f hid" id="uBssidW"><label>قفل على ماك البرج (BSSID) — اختياري</label><input id="u_bssid" style="direction:ltr;text-align:center" placeholder="AA:BB:CC:DD:EE:FF"></div>
     <div class="row" id="uFreqRow">
@@ -619,6 +620,14 @@ body:not(.pc) .ptitle{display:none}
     </div>
     <div class="note">بعد البرمجة الجهاز بيحفظ الإعدادات في الذاكرة (cfgmtd) وبيعمل ريستارت. نسخة من الإعدادات القديمة بتتحفظ في <span class="ltr">/tmp/system.cfg.msbak</span> لحد الريستارت.</div>
   </div>
+  <div class="card">
+    <div class="ch"><div class="ic p"><svg viewBox="0 0 24 24"><path d="M12 2v20M5 9l7-7 7 7M8 22h8"/></svg></div><div><h2>الأبراج المحفوظة (Ubiquiti)</h2><p>احفظ البرج (الاسم، الـ SSID، الـ BSSID، التردد) وطبّقه بضغطة</p></div><div class="pill cy" id="utCount">0</div></div>
+    <div class="row" style="align-items:flex-end">
+      <div class="f" style="flex:2"><label>اسم البرج</label><input id="utName" placeholder="مثال: برج 1 / نانو المحطة"></div>
+      <button class="btn ghost sm" id="utSave" style="flex:1;margin:0;height:50px">حفظ الحالي</button>
+    </div>
+    <div id="utList"></div>
+  </div>
 </section>
 
 <!-- ============ BROADBAND ============ -->
@@ -626,22 +635,23 @@ body:not(.pc) .ptitle{display:none}
   <div class="ptitle"><div><h2>راوترات البرودباند</h2><p>PPPoE + واي فاي + قفل IPv6 عبر SSH أو Telnet (NVRAM)</p></div></div>
   <div class="enghead"><span class="ei sm" style="background:linear-gradient(135deg,#F97316,#BE123C)"></span><b>راوترات البرودباند</b><button class="ib" data-back>تغيير نوع الجهاز</button></div>
   <div class="card">
-    <div class="ch"><div class="ic o"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M15 12V5M19 12V8"/></svg></div><div><h2>نوع الراوتر والاتصال</h2><p>بيدخل SSH، ولو مقفول بيجرب Telnet</p></div>
+    <div class="ch"><div class="ic o"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M15 12V5M19 12V8"/></svg></div><div><h2>نوع الراوتر والاتصال</h2><p>بيدخل SSH، ولو مقفول Telnet، ولو مقفول من صفحة الويب</p></div>
       <div class="pill" id="bPill"><span class="dot" id="bDot"></span><span id="bTxt">غير متصل</span></div></div>
     <div class="seg s3" id="bModel">
       <button data-v="padavan" class="act"><b>Padavan</b><small>Hello G800 / Xiaomi</small></button>
       <button data-v="tomato"><b>Tomato</b><small>FreshTomato</small></button>
-      <button data-v="tplink" class="soonb"><b>TP-Link</b><small>قريباً</small></button>
+      <button data-v="tplink"><b>TP-Link</b><small>WR840N / WR841N</small></button>
     </div>
     <div class="row">
       <div class="f" style="flex:2.3"><label>آي بي الراوتر</label><input class="ip" id="b_host" inputmode="decimal" value="192.168.1.1"></div>
-      <div class="f"><label>الاتصال</label><select id="b_proto"><option value="auto">تلقائي</option><option value="ssh">SSH</option><option value="telnet">Telnet</option></select></div>
+      <div class="f"><label>الاتصال</label><select id="b_proto"><option value="auto">تلقائي</option><option value="ssh">SSH</option><option value="telnet">Telnet</option><option value="web">ويب</option></select></div>
     </div>
     <div class="chips" id="bHostChips"><span class="lb">شائعة:</span><button class="chip" data-v="192.168.1.1">192.168.1.1</button><button class="chip" data-v="192.168.123.1">192.168.123.1</button><button class="chip" data-v="192.168.0.1">192.168.0.1</button><button class="chip" data-v="192.168.10.1">192.168.10.1</button></div>
     <div class="row">
       <div class="f"><label>مستخدم الراوتر</label><input id="b_user" value="admin" autocapitalize="off" style="direction:ltr;text-align:center"></div>
       <div class="f"><label>باسورد الراوتر</label><input id="b_pass" type="password" value="admin" style="direction:ltr;text-align:center"><button class="eye" data-eye="b_pass"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     </div>
+    <div class="tg hid" id="bNewW"><div class="t"><b>راوتر جديد (أول مرة)</b><small>لو الباسورد اللي فوق مش شغال، يدخل بباسورد المصنع admin ويحط الباسورد ده لصفحة الراوتر</small></div><div class="sw" data-b="newr"></div></div>
     <button class="btn" id="bCheck"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>فحص الاتصال وقراءة بيانات الراوتر</span></button>
     <div id="bDev"></div>
   </div>
@@ -652,7 +662,7 @@ body:not(.pc) .ptitle{display:none}
   </div>
   <div class="card">
     <div class="ch"><div class="ic p"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/></svg></div><div><h2>الواي فاي</h2><p>لو الراوتر فيه 5G هيتضبط هو كمان</p></div></div>
-    <div class="f b24"><label>اسم شبكة 2.4GHz<span class="bt bt24">2.4G</span></label><input id="b_ssid24" style="direction:ltr;text-align:center" placeholder="Home_WiFi"></div>
+    <div class="f b24"><label>اسم شبكة 2.4GHz<span class="bt bt24">2.4G</span></label><input id="b_ssid24" style="direction:ltr;text-align:center" placeholder="Home_WiFi"><button class="eye rnd" data-rnd="b_ssid24" title="اسم عشوائي"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button></div>
     <div class="f b5"><label>اسم شبكة 5GHz<span class="bt bt5">5G</span></label><input id="b_ssid5" style="direction:ltr;text-align:center" placeholder="Home_WiFi_5G (لو موجودة)"></div>
     <div class="f"><label>كلمة سر الواي فاي (8 خانات على الأقل — فاضية = مفتوحة)</label><input id="b_wkey" type="password" style="direction:ltr;text-align:center"><button class="eye" data-eye="b_wkey"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   </div>
@@ -1053,9 +1063,10 @@ function ssh(script,opt){opt=opt||{};const c=opt.conn||conn();const id='j'+(++jo
  return new Promise(res=>{jobs[id]={out:[],resolve:res,quiet:opt.quiet,onLine:opt.onLine};logN++;$('#logBadge').textContent=logN;
   log('','l-dim');log('───── '+(opt.title||'تنفيذ')+' @ '+c.host+' ─────','l-dim');
   const proto=opt.proto||'ssh';
+  if(proto.startsWith('web')){webRun(id,proto,c,script);return}
   if(isNative){if(proto!=='ssh'&&typeof Native.runT==='function')Native.runT(id,c.host,c.port,c.user,c.pass,script,proto);else Native.run(id,c.host,c.port,c.user,c.pass,script)}else mockRun(id,c,script)})}
 function errText(e){const [k,...r]=String(e).split('|');const m=r.join('|');
- return({AUTH:'فشل تسجيل الدخول: تأكد من كلمة المرور',TIMEOUT:'انتهت مهلة الاتصال: تأكد إنك متوصل بشبكة الراوتر والآي بي صح',REFUSED:'الراوتر رفض الاتصال على المنفذ: SSH مقفول أو المنفذ غلط',UNREACH:'الآي بي مش متاح من '+DEVW,ALGO:'نوع تشفير SSH غير مدعوم'}[k]||'فشل الاتصال')+(m?' ('+m+')':'')}
+ return({AUTH:'فشل تسجيل الدخول: تأكد من كلمة المرور',TIMEOUT:'انتهت مهلة الاتصال: تأكد إنك متوصل بشبكة الراوتر والآي بي صح',REFUSED:'الراوتر رفض الاتصال على المنفذ: SSH مقفول أو المنفذ غلط',UNREACH:'الآي بي مش متاح من '+DEVW,ALGO:'نوع تشفير SSH غير مدعوم',NOHTTP:'البرنامج محتاج تحديث عشان يدخل صفحات الراوترات'}[k]||'فشل الاتصال')+(m?' ('+m+')':'')}
 
 /* ---------- device info ---------- */
 const INFO=`exec 2>&1
@@ -1126,7 +1137,7 @@ function renderHw(){const d=st.dev;if(!d)return;const up=+d.UPTIME||0;const mem=
 function buildFreq(){const g=$('#freqGrid');const l=st.freqs||CH5.filter(c=>!c[2]).map(c=>({ch:c[0],f:(c[1]/1000).toFixed(3),dfs:false}));
  g.innerHTML='';if(!st.freqs){const n=document.createElement('div');n.className='note';n.style.gridColumn='1/-1';n.textContent='دي القنوات القياسية. بعد فحص الاتصال هتظهر الترددات الحقيقية المدعومة من كارت الراوتر.';g.appendChild(n)}
  l.forEach(c=>{const b=document.createElement('button');b.className=(c.dfs?'dfs ':'')+(String(c.ch)===st.ch?'act':'');
-  b.innerHTML='<b>القناة '+c.ch+'</b><small>'+c.f+' GHz'+(c.dfs?' (DFS)':'')+'</small>';
+  b.innerHTML='<b>القناة '+c.ch+'</b><small>'+c.f+' GHz'+(c.dfs?' (DFS)':[36,48,157].includes(+c.ch)?' (موصى به)':+c.ch>=149?' (عالي الطاقة)':'')+'</small>';
   b.onclick=()=>{st.ch=String(c.ch);buildCh();buildFreq();upd();toast('تم اختيار التردد: القناة '+c.ch)};g.appendChild(b)})}
 
 /* ---------- best channel ---------- */
@@ -1546,7 +1557,7 @@ $$('.sw[data-u]').forEach(x=>x.onclick=()=>{const k=x.dataset.u;stU[k]=!stU[k];x
 $$('#uMode button').forEach(b=>b.onclick=()=>{stU.mode=b.dataset.v;$$('#uMode button').forEach(x=>x.classList.toggle('act',x===b));
  $('#uSsidLbl').textContent=stU.mode==='ap'?'اسم الشبكة (SSID)':'اسم البرج المطلوب استقباله (SSID)';$('#uBssidW').classList.toggle('hid',stU.mode!=='sta');$('#uFreqRow').classList.toggle('hid',stU.mode!=='ap');saveU()});
 $$('#uHostChips .chip').forEach(c=>c.onclick=()=>{$('#u_host').value=c.dataset.v;saveU()});
-const U_FIELDS=['u_host','u_port','u_user','u_ssid','u_bssid','u_freq','u_bw','u_txp','u_name','u_ip','u_mask','u_gw','u_dns'];
+const U_FIELDS=['u_host','u_port','u_proto','u_user','u_ssid','u_bssid','u_freq','u_bw','u_txp','u_name','u_ip','u_mask','u_gw','u_dns'];
 function saveU(){engSum();const o={st:stU};U_FIELDS.forEach(f=>o[f]=$('#'+f).value);store('ubnt',o)}
 function loadU(){const o=load('ubnt',null);if(!o)return;U_FIELDS.forEach(f=>{if(o[f]!=null)$('#'+f).value=o[f]});Object.assign(stU,o.st||{});
  $$('.sw[data-u]').forEach(x=>x.classList.toggle('on',!!stU[x.dataset.u]));const mb=$('#uMode button[data-v="'+stU.mode+'"]');if(mb)mb.click()}
@@ -1561,9 +1572,13 @@ for k in radio.1.mode wireless.1.ssid radio.1.freq radio.1.chanbw radio.1.countr
 N=$(sed -n 's/^netconf\\.\\([0-9]*\\)\\.devname=br0$/\\1/p' /tmp/system.cfg | head -n1); echo "BRIP=$(sed -n "s/^netconf\\.$N\\.ip=//p" /tmp/system.cfg)"
 echo END=1`;
 function setUConn(on,txt){$('#uDot').classList.toggle('on',on);$('#uPill').classList.toggle('on',on);$('#uTxt').textContent=on?'متصل':(txt||'غير متصل')}
+async function uPickProto(){const w=$('#u_proto').value;if(w==='web')return 'web-ubnt';if(w==='ssh')return 'ssh';const h=$('#u_host').value.trim();
+ if(await probeT(h,+$('#u_port').value||22,1500))return 'ssh';if(await probeT(h,443,1500)||await probeT(h,80,1500))return 'web-ubnt';return 'ssh'}
 $('#uCheck').onclick=async()=>{const c=uConn();if(!ipRe.test(c.host)){toast('الآي بي غلط');return}
+ await autoBridge(c.host);
  const b=$('#uCheck');b.disabled=true;b.querySelector('span').textContent='جارٍ الاتصال...';setUConn(false,'جارٍ الاتصال...');
- const r=await ssh(UINFO,{conn:c,title:'فحص Ubiquiti',quiet:true});b.disabled=false;b.querySelector('span').textContent='فحص الاتصال وقراءة بيانات الجهاز';
+ const up=await uPickProto();stU.proto=up;
+ const r=await ssh(up==='web-ubnt'?JSON.stringify({op:'info'}):UINFO,{conn:c,proto:up,title:'فحص Ubiquiti ('+(up==='ssh'?'SSH':'ويب')+')',quiet:true});b.disabled=false;b.querySelector('span').textContent='فحص الاتصال وقراءة بيانات الجهاز';
  if(r.err||!r.out.includes('END=1')){setUConn(false);const m=r.err?errText(r.err):'الجهاز رد بس الأوامر مكملتش';toast(m);log('!! '+m,'l-err');return}
  if(r.out.includes('NOTUBNT=1')){setUConn(false);toast('الجهاز ده مش Ubiquiti airOS');log('!! مفيش /tmp/system.cfg — الجهاز مش airOS','l-err');$('#uDev').innerHTML='';return}
  const d={};const ks={};r.out.forEach(l=>{const i=l.indexOf('=');if(i<1)return;const k=l.slice(0,i),v=l.slice(i+1);if(k==='K'){const [kk,...vv]=v.split('|');ks[kk]=vv.join('|')}else d[k]=v});
@@ -1626,24 +1641,25 @@ function ubntProgram(){const host=$('#u_host').value.trim();
   ...(c.mode==='ap'?[['🎚','التردد',(c.freq==='0'?'تلقائي':c.freq+' MHz')+' • '+c.bw+'MHz'],['📶','AirMax',c.noAirmax?'<span class="g">مقفول</span>':'شغال']]:[['🎚','عرض القناة',c.bw+'MHz']]),
   ['🔓','Compliance Test',c.compl?'<span class="g">شغال (511)</span>':'بدون تغيير'],
   ['🌐','آي بي الجهاز',c.ip?'<span class="ltr">'+esc(c.ip)+'</span>':'بدون تغيير'],['🚪','Gateway',c.gw?'<span class="ltr">'+esc(c.gw)+'</span>':'بدون تغيير'],['🔁','بعد البرمجة','<span class="g">حفظ + ريستارت</span>']];
- askConfirm('تأكيد برمجة Ubiquiti airOS',items,()=>runJob({title:'برمجة Ubiquiti airOS',script:ubntScript(c),conn:uConn(),ip:c.ip||host,ssid:c.ssid,reboot:true,page:'/',checkCmd:'echo OK-1',kind:'Ubiquiti',
+ askConfirm('تأكيد برمجة Ubiquiti airOS',items,async()=>{const up=stU.proto||await uPickProto();runJob({title:'برمجة Ubiquiti airOS ('+(up==='ssh'?'SSH':'ويب')+')',script:up==='web-ubnt'?JSON.stringify({op:'program',c}):ubntScript(c),conn:uConn(),proto:up,ip:c.ip||host,ssid:c.ssid,reboot:true,page:'/',checkCmd:'echo OK-1',kind:'Ubiquiti',
   fail:code=>code===3?'الجهاز ده مش Ubiquiti airOS (متغيرش حاجة)':code===4?'الجهاز رفض حفظ الإعدادات، ورجّعنا الإعدادات القديمة':'',
-  after:()=>{setUConn(false);if(c.ip){$('#u_host').value=c.ip;saveU()}}}))}
+  after:()=>{setUConn(false);if(c.ip){$('#u_host').value=c.ip;saveU()}}})})}
 
 /* ---------- Broadband (NVRAM) engine ---------- */
-const stB={model:'padavan',v6off:true,reboot:true,proto:''};
+const stB={model:'padavan',v6off:true,reboot:true,proto:'',newr:false};
 $$('.sw[data-b]').forEach(x=>x.onclick=()=>{const k=x.dataset.b;stB[k]=!stB[k];x.classList.toggle('on',stB[k]);saveB()});
-$$('#bModel button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='tplink'){toast('🛠 TP-Link (تشفير GDPR) قيد التطوير — هيوصلك في تحديث تلقائي');return}
- stB.model=b.dataset.v;$$('#bModel button').forEach(x=>x.classList.toggle('act',x===b));saveB()});
+function bModelUi(){const t=stB.model==='tplink';$('#bNewW').classList.toggle('hid',!t);$('#b_proto').disabled=t;if(t)$('#b_proto').value='web'}
+$$('#bModel button').forEach(b=>b.onclick=()=>{stB.model=b.dataset.v;stB.proto='';$$('#bModel button').forEach(x=>x.classList.toggle('act',x===b));bModelUi();saveB()});
 $$('#bHostChips .chip').forEach(c=>c.onclick=()=>{$('#b_host').value=c.dataset.v;saveB()});
 const B_FIELDS=['b_host','b_proto','b_user','b_puser','b_ssid24','b_ssid5','b_lan'];
-function saveB(){engSum();const o={st:{model:stB.model,v6off:stB.v6off,reboot:stB.reboot}};B_FIELDS.forEach(f=>o[f]=$('#'+f).value);store('bb',o)}
+function saveB(){engSum();const o={st:{model:stB.model,v6off:stB.v6off,reboot:stB.reboot,newr:stB.newr}};B_FIELDS.forEach(f=>o[f]=$('#'+f).value);store('bb',o)}
 function loadB(){const o=load('bb',null);if(!o)return;B_FIELDS.forEach(f=>{if(o[f]!=null)$('#'+f).value=o[f]});Object.assign(stB,o.st||{});
- $$('.sw[data-b]').forEach(x=>x.classList.toggle('on',!!stB[x.dataset.b]));$$('#bModel button').forEach(x=>x.classList.toggle('act',x.dataset.v===stB.model))}
+ $$('.sw[data-b]').forEach(x=>x.classList.toggle('on',!!stB[x.dataset.b]));$$('#bModel button').forEach(x=>x.classList.toggle('act',x.dataset.v===stB.model));bModelUi()}
 B_FIELDS.forEach(f=>{$('#'+f).addEventListener('input',saveB);$('#'+f).addEventListener('change',saveB)});
-function bConn(proto){return{host:$('#b_host').value.trim(),port:proto==='telnet'?23:22,user:$('#b_user').value.trim()||'admin',pass:$('#b_pass').value}}
-async function bPickProto(){const want=$('#b_proto').value;if(want!=='auto')return want;const h=$('#b_host').value.trim();
- if(await probeT(h,22,1500))return 'ssh';if(await probeT(h,23,1500))return 'telnet';return 'ssh'}
+function bConn(proto){return{host:$('#b_host').value.trim(),port:proto==='telnet'?23:String(proto).startsWith('web')?80:22,user:$('#b_user').value.trim()||'admin',pass:$('#b_pass').value}}
+async function bPickProto(){if(stB.model==='tplink')return 'web-tplink';const want=$('#b_proto').value;if(want==='web')return 'web-'+stB.model;if(want!=='auto')return want;const h=$('#b_host').value.trim();
+ if(await probeT(h,22,1500))return 'ssh';if(await probeT(h,23,1500))return 'telnet';if(await probeT(h,80,1500))return 'web-'+stB.model;return 'ssh'}
+const protoName=p=>p==='web-tplink'?'TP-Link GDPR':String(p).startsWith('web')?'ويب HTTP':String(p).toUpperCase();
 const BINFO=`exec 2>&1
 command -v nvram >/dev/null 2>&1 || { echo NONVRAM=1; echo END=1; exit 0; }
 echo "MODEL=$(nvram get productid 2>/dev/null)$(nvram get t_model_name 2>/dev/null)"
@@ -1657,21 +1673,22 @@ echo "LAN=$(nvram get lan_ipaddr)"
 echo END=1`;
 function setBConn(on,txt){$('#bDot').classList.toggle('on',on);$('#bPill').classList.toggle('on',on);$('#bTxt').textContent=on?'متصل':(txt||'غير متصل')}
 $('#bCheck').onclick=async()=>{const h=$('#b_host').value.trim();if(!ipRe.test(h))return toast('الآي بي غلط');
+ await autoBridge(h);
  const b=$('#bCheck');b.disabled=true;b.querySelector('span').textContent='جارٍ الاتصال...';setBConn(false,'جارٍ الاتصال...');
  const proto=await bPickProto();stB.proto=proto;
- const r=await ssh(BINFO,{conn:bConn(proto),proto,title:'فحص راوتر ('+proto.toUpperCase()+')',quiet:true});
+ const r=await ssh(proto==='web-tplink'?JSON.stringify({op:'info'}):BINFO,{conn:bConn(proto),proto,title:'فحص راوتر ('+protoName(proto)+')',quiet:proto!=='web-tplink'});
  b.disabled=false;b.querySelector('span').textContent='فحص الاتصال وقراءة بيانات الراوتر';
  if(r.err||!r.out.includes('END=1')){setBConn(false);const m=r.err?errText(r.err):'الراوتر رد بس الأوامر مكملتش';toast(m);log('!! '+m,'l-err');return}
  if(r.out.includes('NONVRAM=1')){setBConn(false);toast('الراوتر ده مفيهوش NVRAM — مش Padavan/Tomato');$('#bDev').innerHTML='';return}
  const d={};r.out.forEach(l=>{const i=l.indexOf('=');if(i>0)d[l.slice(0,i)]=l.slice(i+1)});
  if(d.KIND){stB.model=d.KIND;$$('#bModel button').forEach(x=>x.classList.toggle('act',x.dataset.v===stB.model));saveB()}
- setBConn(true);log('✔ راوتر '+(d.MODEL||'?')+' ('+(d.KIND||'?')+') عبر '+proto.toUpperCase(),'l-ok');
+ setBConn(true);log('✔ راوتر '+(d.MODEL||'?')+' ('+(d.KIND||'?')+') عبر '+protoName(proto),'l-ok');
  if(!$('#b_ssid24').value&&d.S24)$('#b_ssid24').value=d.S24;if(!$('#b_ssid5').value&&d.S5)$('#b_ssid5').value=d.S5;
- $('#bDev').innerHTML='<div class="dev"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div style="min-width:0"><b>'+esc(d.MODEL||'راوتر')+' <span class="tagx on">'+esc(d.KIND||stB.model)+'</span> <span class="tagx">'+proto.toUpperCase()+'</span></b><small class="ltr" style="text-align:right">'+esc(d.FW||'')+'</small><small>WAN: '+esc(d.WAN||'-')+' • LAN: <span class="ltr">'+esc(d.LAN||'-')+'</span> • <span class="c24">'+esc(d.S24||'-')+'</span>'+(d.S5?' • <span class="c5">'+esc(d.S5)+'</span>':'')+'</small></div></div>'};
+ $('#bDev').innerHTML='<div class="dev"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div style="min-width:0"><b>'+esc(d.MODEL||'راوتر')+' <span class="tagx on">'+esc(d.KIND||stB.model)+'</span> <span class="tagx">'+protoName(proto)+'</span></b><small class="ltr" style="text-align:right">'+esc(d.FW||'')+'</small><small>WAN: '+esc(d.WAN||'-')+' • LAN: <span class="ltr">'+esc(d.LAN||'-')+'</span> • <span class="c24">'+esc(d.S24||'-')+'</span>'+(d.S5?' • <span class="c5">'+esc(d.S5)+'</span>':'')+'</small></div></div>'};
 function bbScript(c){const L=[];const A=x=>L.push(x);const P=c.model==='tomato';
  A('echo @@SBEGIN');A('exec 2>&1');
  A('command -v nvram >/dev/null 2>&1 || { echo "!! الراوتر ده مفيهوش nvram — متغيرش حاجة"; exit 3; }');
- A('nv(){ nvram set "$1=$2"; case "$1" in *pass*|*psk*|*passwd*) echo "$ nvram set $1=********";; *) echo "$ nvram set $1=$2";; esac; }');
+ A('VK=""; nv(){ nvram set "$1=$2"; VK="$VK $1"; eval "V_$1=\\$2"; case "$1" in *pass*|*psk*|*passwd*) echo "$ nvram set $1=********";; *) echo "$ nvram set $1=$2";; esac; }');
  A('sec(){ echo ""; echo "== $*"; }');
  if(c.puser){A('sec "🔧 1/4 ضبط البرودباند (PPPoE) لليوزر: '+c.puser.replace(/["`$\\]/g,'')+'"');
   A('nv wan_proto pppoe');
@@ -1695,6 +1712,9 @@ function bbScript(c){const L=[];const A=x=>L.push(x);const P=c.model==='tomato';
  if(c.npass){A('sec "🔑 تحديث باسورد صفحة الراوتر"');A('nv http_passwd '+q(c.npass))}
  A('sec "💾 حفظ وتثبيت الإعدادات (NVRAM Commit)..."');
  A('nvram commit && echo "OK اتحفظت في الذاكرة" || { echo "!! فشل nvram commit"; exit 4; }');
+ A('sec "✅ التأكد من الحفظ (قراءة تانية من الراوتر)"');
+ A('OKN=0; BADN=0; for k in $VK; do eval "e=\\$V_$k"; if [ "$(nvram get $k)" = "$e" ]; then OKN=$((OKN+1)); else BADN=$((BADN+1)); echo "!! $k متحفظش صح"; fi; done');
+ A('[ "$BADN" = 0 ] && echo "OK اتأكدت من $OKN إعداد — كله متحفظ" || echo "!! $BADN إعداد متحفظش صح (اتحفظ $OKN)"');
  A('echo "@@MS_DONE@@"');
  if(c.reboot)A('( trap "" HUP; sleep 3; reboot ) </dev/null >/dev/null 2>&1 &');
  else A(P?'( service restart_wan; service restart_wireless ) >/dev/null 2>&1 &':'( restart_wan; radio2_restart; radio5_restart ) >/dev/null 2>&1 &');
@@ -1707,13 +1727,14 @@ async function bbProgram(){const host=$('#b_host').value.trim();
  if(c.key&&(c.key.length<8||c.key.length>63))return toast('كلمة سر الواي فاي من 8 لـ 63 خانة');
  if(c.lan&&!ipRe.test(c.lan))return toast('آي بي LAN غلط');
  if(c.npass&&c.npass.length<6)return toast('باسورد صفحة الراوتر 6 خانات على الأقل');
- const proto=stB.proto||await bPickProto();
- const items=[['🧩','نوع الراوتر',c.model==='tomato'?'Tomato':'Padavan / Hello G800'],['🔌','الاتصال',proto.toUpperCase()],
+ if(c.model==='tplink'&&c.lan&&c.lan===host)c.lan='';
+ const proto=(stB.proto&&(stB.model==='tplink')===(stB.proto==='web-tplink')&&(!String(stB.proto).startsWith('web-')||stB.proto==='web-tplink'||stB.proto==='web-'+stB.model||stB.proto==='web-auto'))?stB.proto:await bPickProto();
+ const items=[['🧩','نوع الراوتر',c.model==='tomato'?'Tomato':c.model==='tplink'?'TP-Link (GDPR)':'Padavan / Hello G800'],['🔌','الاتصال',protoName(proto)],...(c.model==='tplink'&&stB.newr?[['🆕','راوتر جديد','لو الباسورد مش شغال: يدخل بـ admin ويحط باسورد جديد']]:[]),
   ['🌍','البرودباند (PPPoE)',c.puser?'<span class="ltr">'+esc(c.puser)+'</span>':'بدون تغيير'],
   ['📶','شبكة <span class="bt bt24">2.4G</span>','<span class="ltr c24">'+esc(c.s24)+'</span>'],...(c.s5?[['📶','شبكة <span class="bt bt5">5G</span>','<span class="ltr c5">'+esc(c.s5)+'</span>']]:[]),
   ['🔒','التشفير',c.key?'WPA2-AES':'مفتوحة'],['🌐','آي بي LAN',c.lan?'<span class="ltr">'+esc(c.lan)+'</span>':'بدون تغيير'],
   ['🛡','IPv6',c.v6off?'<span class="g">مقفول 🔒</span>':'بدون تغيير'],['🔑','باسورد الصفحة',c.npass?'هيتغير':'بدون تغيير'],['🔁','بعد البرمجة',c.reboot?'<span class="g">حفظ + ريستارت</span>':'حفظ + إعادة تشغيل الخدمات']];
- askConfirm('تأكيد برمجة راوتر البرودباند',items,()=>runJob({title:'برمجة راوتر البرودباند ('+proto.toUpperCase()+')',script:bbScript(c),conn:bConn(proto),proto,ip:c.lan||host,ssid:c.s24,reboot:c.reboot,page:'/',checkCmd:'echo OK-1',kind:'Broadband',newPass:c.npass||'',
+ askConfirm('تأكيد برمجة راوتر البرودباند',items,()=>runJob({title:'برمجة راوتر البرودباند ('+protoName(proto)+')',script:proto==='web-tplink'?JSON.stringify({op:'program',c,newRouter:stB.newr}):bbScript(c),conn:bConn(proto),proto,ip:c.lan||host,ssid:c.s24,reboot:c.reboot,page:'/',checkCmd:'echo OK-1',kind:'Broadband',newPass:c.npass||'',
   fail:code=>code===3?'الراوتر ده مفيهوش NVRAM (مش Padavan/Tomato) — متغيرش حاجة':code===4?'الراوتر رفض حفظ الإعدادات (nvram commit)':'',
   after:()=>{setBConn(false);if(c.lan){$('#b_host').value=c.lan;saveB()}}}))}
 
@@ -1971,6 +1992,301 @@ function cpApply(){const {radios,asg}=cp.plan;const sel=[...$$('#cpRes input[dat
   b.textContent=fail.length?'⚠ اتطبق على '+ok+' — فشل: '+fail.join('، '):'✔ اتطبق على '+ok+' أكسس';log('📡 مخطط القنوات: اتطبق '+ok+(fail.length?' • فشل '+fail.join(', '):''),fail.length?'l-err':'l-ok');
   say(fail.length?'اتطبق على '+ok+' وفشل '+fail.length:'تمام، القنوات اتطبقت على '+ok+' أكسس',fail.length?'err':'ok')})}
 $('#cpGo').onclick=cpRun;
+
+/* =================== WEB: bytes / base64 / md5 / aes-128-cbc / rsa (BigInt) =================== */
+const W8={
+ enc:s=>new TextEncoder().encode(s),
+ dec:b=>new TextDecoder().decode(b),
+ b64:b=>{let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)},
+ unb64:s=>{const r=atob(s||'');const b=new Uint8Array(r.length);for(let i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return b},
+ cat:(...a)=>{let n=0;a.forEach(x=>n+=x.length);const o=new Uint8Array(n);let p=0;a.forEach(x=>{o.set(x,p);p+=x.length});return o},
+ hex:b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('')
+};
+function md5hex(str){const b=W8.enc(str);const K=[],S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+ for(let i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0;
+ const n=((b.length+8)>>6)+1;const w=new Uint32Array(n*16);for(let i=0;i<b.length;i++)w[i>>2]|=b[i]<<((i%4)*8);w[b.length>>2]|=0x80<<((b.length%4)*8);
+ const bl=b.length*8;w[n*16-2]=bl>>>0;w[n*16-1]=Math.floor(bl/4294967296);
+ let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
+ for(let o=0;o<w.length;o+=16){let A=a0,B=b0,C=c0,D=d0;
+  for(let i=0;i<64;i++){let F,g;if(i<16){F=(B&C)|(~B&D);g=i}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16}else if(i<48){F=B^C^D;g=(3*i+5)%16}else{F=C^(B|~D);g=(7*i)%16}
+   F=(F+A+K[i]+w[o+g])>>>0;A=D;D=C;C=B;B=(B+((F<<S[i])|(F>>>(32-S[i]))))>>>0}
+  a0=(a0+A)>>>0;b0=(b0+B)>>>0;c0=(c0+C)>>>0;d0=(d0+D)>>>0}
+ return [a0,b0,c0,d0].map(x=>{let s='';for(let i=0;i<4;i++)s+=((x>>>(i*8))&255).toString(16).padStart(2,'0');return s}).join('')}
+const AESJ=(()=>{const sb=new Uint8Array(256),isb=new Uint8Array(256);
+ (function(){let p=1,q=1;do{p=p^((p<<1)&255)^(p&0x80?0x1b:0);q^=q<<1;q^=q<<2;q^=q<<4;q&=255;if(q&0x80)q^=0x09;const x=q^((q<<1|q>>7)&255)^((q<<2|q>>6)&255)^((q<<3|q>>5)&255)^((q<<4|q>>4)&255)^0x63;sb[p]=x&255;isb[x&255]=p}while(p!==1);sb[0]=0x63;isb[0x63]=0})();
+ const xt=a=>((a<<1)^(a&0x80?0x1b:0))&255;
+ const mul=(a,b)=>{let r=0;while(b){if(b&1)r^=a;a=xt(a);b>>=1}return r};
+ function expand(k){const w=new Uint8Array(176);w.set(k);let rc=1;for(let i=16;i<176;i+=4){let t=w.slice(i-4,i);if(i%16===0){t=new Uint8Array([sb[t[1]]^rc,sb[t[2]],sb[t[3]],sb[t[0]]]);rc=xt(rc)}for(let j=0;j<4;j++)w[i+j]=w[i-16+j]^t[j]}return w}
+ function encBlock(s,w){for(let i=0;i<16;i++)s[i]^=w[i];for(let r=1;r<=10;r++){for(let i=0;i<16;i++)s[i]=sb[s[i]];
+   const t=s.slice();for(let c=0;c<4;c++)for(let rr=0;rr<4;rr++)s[c*4+rr]=t[((c+rr)%4)*4+rr];
+   if(r<10)for(let c=0;c<4;c++){const a=s.slice(c*4,c*4+4);s[c*4]=xt(a[0])^xt(a[1])^a[1]^a[2]^a[3];s[c*4+1]=a[0]^xt(a[1])^xt(a[2])^a[2]^a[3];s[c*4+2]=a[0]^a[1]^xt(a[2])^xt(a[3])^a[3];s[c*4+3]=xt(a[0])^a[0]^a[1]^a[2]^xt(a[3])}
+   for(let i=0;i<16;i++)s[i]^=w[r*16+i]}return s}
+ function decBlock(s,w){for(let i=0;i<16;i++)s[i]^=w[160+i];for(let r=9;r>=0;r--){
+   const t=s.slice();for(let c=0;c<4;c++)for(let rr=0;rr<4;rr++)s[((c+rr)%4)*4+rr]=t[c*4+rr];
+   for(let i=0;i<16;i++)s[i]=isb[s[i]];for(let i=0;i<16;i++)s[i]^=w[r*16+i];
+   if(r>0)for(let c=0;c<4;c++){const a=s.slice(c*4,c*4+4);s[c*4]=mul(a[0],14)^mul(a[1],11)^mul(a[2],13)^mul(a[3],9);s[c*4+1]=mul(a[0],9)^mul(a[1],14)^mul(a[2],11)^mul(a[3],13);s[c*4+2]=mul(a[0],13)^mul(a[1],9)^mul(a[2],14)^mul(a[3],11);s[c*4+3]=mul(a[0],11)^mul(a[1],13)^mul(a[2],9)^mul(a[3],14)}}return s}
+ return{
+  cbcEnc(data,key,iv){const w=expand(key);const p=16-data.length%16;const d=new Uint8Array(data.length+p);d.set(data);d.fill(p,data.length);let prev=iv.slice();const o=new Uint8Array(d.length);
+   for(let i=0;i<d.length;i+=16){const b=d.slice(i,i+16);for(let j=0;j<16;j++)b[j]^=prev[j];prev=encBlock(b,w);o.set(prev,i)}return o},
+  cbcDec(data,key,iv){const w=expand(key);let prev=iv.slice();const o=new Uint8Array(data.length);
+   for(let i=0;i+16<=data.length;i+=16){const c=data.slice(i,i+16);const b=decBlock(c.slice(),w);for(let j=0;j<16;j++)b[j]^=prev[j];o.set(b,i);prev=c}
+   const p=o[o.length-1];if(p<1||p>16)throw new Error('bad padding');return o.slice(0,o.length-p)}}})();
+function modPow(b,e,m){let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;e>>=1n;b=b*b%m}return r}
+function bytesToBig(b){let x=0n;for(const v of b)x=(x<<8n)|BigInt(v);return x}
+/* raw=true: TP-Link flag=0 (left-justified, zero padded); else PKCS#1 v1.5 type 2 */
+function rsaEncHex(str,nHex,eHex,raw){const n=BigInt('0x'+nHex),e=BigInt('0x'+eHex);const k=Math.ceil(nHex.replace(/^0+/,'').length/2);
+ const m=W8.enc(str);let blk=new Uint8Array(k);
+ if(raw){blk.set(m)}else{blk[0]=0;blk[1]=2;const ps=k-3-m.length;for(let i=0;i<ps;i++){let r=0;while(!r)r=(Math.random()*256)|0;blk[2+i]=r}blk[2+ps]=0;blk.set(m,3+ps)}
+ return modPow(bytesToBig(blk),e,n).toString(16).padStart(k*2,'0')}
+
+/* =================== WEB: http session =================== */
+const httpJobs={};let httpSeq=0;
+window.MS_onHttp=(id,status,hj,b64,err)=>{const f=httpJobs[id];if(!f)return;delete httpJobs[id];let h={};try{h=JSON.parse(hj||'{}')}catch(e){}
+ let bytes=new Uint8Array(0);try{bytes=W8.unb64(b64||'')}catch(e){}let text='';try{text=W8.dec(bytes)}catch(e){}
+ f({status:+status||0,headers:h,bytes,text,err:err||''})};
+function hasHttp(){return isNative&&typeof Native.http==='function'}
+function wHttp(method,url,o){o=o||{};return new Promise(res=>{
+ if(!hasHttp()){res({status:0,headers:{},bytes:new Uint8Array(0),text:'',err:'NOHTTP|حدّث البرنامج لآخر إصدار (3.2)'});return}
+ const id='h'+(++httpSeq);httpJobs[id]=res;
+ const body=o.body==null?'':(typeof o.body==='string'?W8.b64(W8.enc(o.body)):W8.b64(o.body));
+ try{Native.http(id,method,url,JSON.stringify(o.headers||{}),body,o.timeout||15000)}catch(e){delete httpJobs[id];res({status:0,headers:{},bytes:new Uint8Array(0),text:'',err:'ERR|'+e})}})}
+class WSess{constructor(base,basic){this.base=base;this.jar={};this.basic=basic||''}
+ async req(method,path,o){o=o||{};const h=Object.assign({'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) MSaeedAPPro'},o.headers||{});
+  const ck=Object.entries(this.jar).map(([k,v])=>k+'='+v).join('; ');if(ck)h['Cookie']=ck;
+  if(this.basic)h['Authorization']='Basic '+btoa(this.basic);
+  const r=await wHttp(method,this.base+path,{headers:h,body:o.body,timeout:o.timeout});
+  (r.headers['set-cookie']||[]).forEach(c=>{const m=String(c).match(/^\s*([^=;\s]+)=([^;]*)/);if(m)this.jar[m[1]]=m[2]});
+  return r}}
+function multipart(fields){const bd='----MSaeed'+Date.now().toString(16)+((Math.random()*1e9)|0);const parts=[];
+ fields.forEach(f=>{let h='--'+bd+'\r\nContent-Disposition: form-data; name="'+f[0]+'"';
+  if(f[2])h+='; filename="'+f[2]+'"\r\nContent-Type: application/octet-stream';
+  parts.push(W8.enc(h+'\r\n\r\n'),typeof f[1]==='string'?W8.enc(f[1]):f[1],W8.enc('\r\n'))});
+ parts.push(W8.enc('--'+bd+'--\r\n'));return{body:W8.cat(...parts),type:'multipart/form-data; boundary='+bd}}
+const htmlUnesc=s=>String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#0*39;/g,"'").replace(/&#x27;/g,"'").replace(/&amp;/g,'&');
+const shq=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
+function httpErr(r){if(r.err)return r.err;if(r.status===401||r.status===403)return 'AUTH|'+r.status;return 'ERR|HTTP '+r.status}
+
+/* run "script" through a web engine, speaking the same MS_onLine/MS_onDone protocol as SSH jobs */
+function webRun(id,proto,c,script){const emit=l=>MS_onLine(id,l);
+ (async()=>{let code=-1,err='';
+  try{emit('@@sys connecting '+c.host+' (HTTP)');
+   if(proto==='web-tplink')code=await tplRun(c,JSON.parse(script),emit);
+   else if(proto==='web-ubnt')code=await ubntWebRun(c,JSON.parse(script),emit);
+   else code=await webShellRun(c,proto.slice(4),script,emit)}
+  catch(e){err=String(e&&e.message?e.message:e);if(!/^[A-Z]+\|/.test(err))err='ERR|'+err}
+  MS_onDone(id,code,err)})()}
+
+/* =================== WEB SHELL: Padavan / Hello G800 / Tomato =================== */
+async function webDetect(host,user,pass){
+ const S=new WSess('http://'+host,user+':'+pass);
+ let r=await S.req('GET','/Advanced_Console_Content.asp');
+ if(r.err)throw r.err;
+ if(r.status===401)throw 'AUTH|401';
+ if(r.status===200&&/SystemCmd/i.test(r.text))return 'padavan';
+ r=await S.req('GET','/tools-shell.asp');if(r.status===401)throw 'AUTH|401';
+ if(r.status===200&&/(shell\.cgi|_http_id|TID[0-9a-f]{8})/i.test(r.text))return 'tomato';
+ return ''}
+async function webShell(host,user,pass,kind){
+ const S=new WSess('http://'+host,user+':'+pass);let tid='';
+ if(kind==='tomato'){const r=await S.req('GET','/tools-shell.asp');if(r.err)throw r.err;if(r.status!==200)throw httpErr(r);
+  const m=r.text.match(/(TID[0-9a-fA-F]+)/);if(!m)throw 'ERR|مش لاقي _http_id في صفحة Tomato';tid=m[1]}
+ else{const r=await S.req('GET','/Advanced_Console_Content.asp');if(r.err)throw r.err;if(r.status!==200)throw httpErr(r)}
+ return async function cmd(command){
+  if(kind==='tomato'){
+   const r=await S.req('POST','/shell.cgi',{headers:{'Content-Type':'application/x-www-form-urlencoded','Referer':S.base+'/tools-shell.asp'},
+    body:'action=execute&nojs=1&working_dir=%2Ftmp&command='+encodeURIComponent(command)+'&_http_id='+tid,timeout:60000});
+   if(r.err)throw r.err;if(r.status!==200)throw httpErr(r);
+   const m=r.text.match(/cmdresult\s*=\s*'([\s\S]*)'\s*;/);
+   if(m)return m[1].replace(/\\x([0-9a-fA-F]{2})/g,(a,h)=>String.fromCharCode(parseInt(h,16))).replace(/\\n/g,'\n').replace(/\\'/g,"'").replace(/\\\\/g,'\\');
+   return htmlUnesc(r.text.replace(/<[^>]+>/g,''))}
+  const body='current_page=Advanced_Console_Content.asp&next_page=Advanced_Console_Content.asp&group_id=&action_mode=+Refresh+&action_script=&SystemCmd='+encodeURIComponent(command);
+  let r=await S.req('POST','/apply.cgi',{headers:{'Content-Type':'application/x-www-form-urlencoded','Referer':S.base+'/Advanced_Console_Content.asp'},body,timeout:60000});
+  if(r.err)throw r.err;if(r.status===401)throw 'AUTH|401';if(r.status>=400)throw httpErr(r);
+  r=await S.req('GET','/console_response.asp',{headers:{'Referer':S.base+'/Advanced_Console_Content.asp'}});
+  if(r.err)throw r.err;return htmlUnesc(r.text.replace(/<\/?(textarea|pre|html|body)[^>]*>/gi,''))}}
+async function webShellRun(c,kind,script,emit){
+ if(!kind||kind==='auto'){kind=await webDetect(c.host,c.user,c.pass);if(!kind)throw 'ERR|الصفحة مش Padavan ولا Tomato (مفيش كونسول أوامر)'}
+ emit('@@sys connected');emit('== 🌐 الدخول على صفحة الراوتر ('+(kind==='tomato'?'Tomato shell.cgi':'Padavan SystemCmd')+')');
+ const cmd=await webShell(c.host,c.user,c.pass,kind);
+ const lines=String(script).replace(/\r\n/g,'\n').split('\n');
+ await cmd('rm -f /tmp/.ms.sh /tmp/.ms.out');
+ let chunk=[],len=0,sent=0;const flush=async()=>{if(!chunk.length)return;await cmd('printf \'%s\\n\' '+chunk.map(shq).join(' ')+' >> /tmp/.ms.sh');sent+=chunk.length;chunk=[];len=0};
+ for(const l of lines){const x=shq(l);if(len+x.length>(kind==='tomato'?1500:220))await flush();chunk.push(l);len+=x.length+1}
+ await flush();emit('OK اترفع السكربت ('+sent+' سطر) — جارٍ التنفيذ...');
+ const out=await cmd('sh /tmp/.ms.sh > /tmp/.ms.out 2>&1; echo "@@TEXIT $?" >> /tmp/.ms.out; cat /tmp/.ms.out');
+ let code=-1,started=false;
+ out.replace(/\r/g,'').split('\n').forEach(l=>{if(l.includes('@@SBEGIN')){started=true;return}const t=l.indexOf('@@TEXIT ');if(t>=0){code=parseInt(l.slice(t+8),10);return}if(started||!lines[0].includes('@@SBEGIN'))emit(l)});
+ if(code<0&&out.includes('@@MS_DONE@@'))code=0;
+ return code}
+
+/* =================== TP-Link (GDPR /cgi_gdpr: RSA + AES-128-CBC) =================== */
+const TPL={GET:1,SET:2,ADD:3,DEL:4,GL:5,GS:6,OP:7,CGI:8};
+async function tplLogin(host,user,pass,emit){
+ const S=new WSess('http://'+host);const H={'Referer':S.base+'/','Content-Type':'text/plain','Accept':'*/*'};
+ let r=await S.req('GET','/');if(r.err)throw r.err;
+ let lastErr='';
+ for(const raw of [true,false]){
+  r=await S.req('POST','/cgi/getParm',{headers:H});if(r.err)throw r.err;
+  const ee=(r.text.match(/var ee="([0-9a-fA-F]+)"/)||[])[1],nn=(r.text.match(/var nn="([0-9a-fA-F]+)"/)||[])[1],seq=+((r.text.match(/var seq="(\d+)"/)||[])[1]);
+  if(!ee||!nn||!seq)throw 'ERR|الراوتر مش TP-Link بنظام التشفير GDPR (مفيش /cgi/getParm)';
+  const ts=String(Date.now());const rnd=()=>String(100000000+(Math.random()*899999999|0));
+  const key=(ts+rnd()).slice(0,16),iv=(ts+rnd()).slice(0,16);const hash=md5hex(user+pass);
+  const T={S,H,nn,ee,seq,key,iv,hash,raw,kb:W8.enc(key),ib:W8.enc(iv)};
+  const plain='8\r\n[/cgi/login#0,0,0,0,0,0#0,0,0,0,0,0]0,2\r\nusername='+user+'\r\npassword='+pass+'\r\n';
+  const enc=W8.b64(AESJ.cbcEnc(W8.enc(plain),T.kb,T.ib));
+  const sign=tplSign(T,'key='+key+'&iv='+iv+'&h='+hash+'&s='+(seq+enc.length));
+  r=await S.req('POST','/cgi_gdpr',{headers:H,body:'sign='+sign+'\r\ndata='+enc+'\r\n'});
+  if(r.err)throw r.err;
+  if(r.status!==200){lastErr='ERR|HTTP '+r.status+(r.status===500?' (اقفل صفحة الراوتر من المتصفح وجرب تاني)':'');continue}
+  let dec='';try{dec=W8.dec(AESJ.cbcDec(W8.unb64(r.text.trim()),T.kb,T.ib))}catch(e){lastErr='ERR|رد تسجيل الدخول مش متشفر صح';continue}
+  if(dec.includes('$.ret=0')){emit&&emit('OK تسجيل الدخول (RSA '+(raw?'raw':'PKCS#1')+')');await S.req('GET','/');return T}
+  const rc=+((dec.match(/\$\.ret=(\d+)/)||[])[1]||-1);
+  if(rc===71233)throw 'AUTH|71233';lastErr='ERR|كود '+rc}
+ throw lastErr||'ERR|فشل تسجيل الدخول'}
+function tplSign(T,s){const n=T.raw?64:53;let o='';for(let i=0;i<s.length;i+=n)o+=rsaEncHex(s.slice(i,i+n),T.nn,T.ee,T.raw);return o}
+async function tplAct(T,acts){
+ const types=acts.map(a=>String(a[0]));
+ const data=types.join('&')+'\r\n'+acts.map((a,i)=>'['+a[1]+'#'+(a[2]||'0,0,0,0,0,0')+'#'+(a[3]||'0,0,0,0,0,0')+']'+i+','+(a[4]||[]).length+'\r\n'+(a[4]||[]).join('\r\n')+'\r\n').join('');
+ const enc=W8.b64(AESJ.cbcEnc(W8.enc(data),T.kb,T.ib));const sign=tplSign(T,'h='+T.hash+'&s='+(T.seq+enc.length));
+ let r;for(let k=0;k<3;k++){r=await T.S.req('POST','/cgi_gdpr',{headers:T.H,body:'sign='+sign+'\r\ndata='+enc+'\r\n'});if(r.err)throw r.err;if(r.status!==500&&r.status!==406)break;await new Promise(z=>setTimeout(z,500))}
+ if(r.status!==200)throw 'ERR|HTTP '+r.status;
+ let dec;try{dec=W8.dec(AESJ.cbcDec(W8.unb64(r.text.trim()),T.kb,T.ib))}catch(e){throw 'ERR|الرد مش متشفر صح'}
+ const res={};let obj=null;
+ dec.split('\n').forEach(l=>{l=l.replace(/\r$/,'');let m;
+  if((m=l.match(/^\[(\d+,\d+,\d+,\d+,\d+,\d+)\](\d+)/))){obj={__stack:m[1]};const k=m[2];if(res[k]){if(!Array.isArray(res[k]))res[k]=[res[k]];res[k].push(obj)}else res[k]=obj;return}
+  if(obj&&l.includes('=')&&!l.startsWith('$.')){const i=l.indexOf('=');obj[l.slice(0,i)]=l.slice(i+1)}});
+ const ok=/\$\.ret=0;?/.test(dec);const rc=+((dec.match(/\$\.ret=(\d+)/)||[])[1]||(ok?0:-1));
+ return{ok,rc,res,dec}}
+const tplList=v=>v==null?[]:Array.isArray(v)?v:[v];
+const tplMask=(k,v)=>/pass|psk|key|pwd/i.test(k)?'********':v;
+async function tplRun(c,plan,emit){
+ const sec=t=>{emit('');emit('== '+t)};
+ sec('🔐 تسجيل الدخول على TP-Link (GDPR)');
+ let T;try{T=await tplLogin(c.host,c.user,c.pass,emit)}
+ catch(e){if(String(e).startsWith('AUTH')&&plan.newRouter&&c.pass!=='admin'){emit('>> الباسورد مش شغال — بجرب باسورد المصنع admin (راوتر جديد)');T=await tplLogin(c.host,c.user,'admin',emit);plan.c.npass=plan.c.npass||c.pass;plan.fromPass='admin'}else throw e}
+ const curPass=plan.fromPass||c.pass;
+ sec('🔎 قراءة إعدادات الراوتر');
+ const rd=await tplAct(T,[[TPL.GET,'IGD_DEV_INFO','0,0,0,0,0,0','0,0,0,0,0,0',['modelName','softwareVersion','hardwareVersion']],[TPL.GL,'WAN_PPP_CONN'],[TPL.GL,'WAN_IP_CONN'],[TPL.GL,'LAN_WLAN'],[TPL.GS,'LAN_IP_INTF']]);
+ const dev=rd.res['0']||{};const ppp=tplList(rd.res['1']),ipc=tplList(rd.res['2']),wl=tplList(rd.res['3']),lan=tplList(rd.res['4']);
+ emit('MODEL='+(dev.modelName||'?')+' '+(dev.hardwareVersion||''));emit('FW='+(dev.softwareVersion||''));
+ const dump=(n,a,keys)=>a.forEach(o=>emit('$ '+n+' ['+o.__stack+'] '+keys.filter(k=>k in o).map(k=>k+'='+tplMask(k,o[k])).join(' ')));
+ dump('WAN_PPP_CONN',ppp,['enable','name','username','connectionStatus','X_TP_IPv6Enabled']);dump('WAN_IP_CONN',ipc,['enable','name','addressingType','X_TP_IPv6Enabled']);
+ dump('LAN_WLAN',wl,['enable','SSID','X_TP_Band','BeaconType','channel']);dump('LAN_IP_INTF',lan,['IPInterfaceIPAddress','IPInterfaceSubnetMask']);
+ emit('S24='+((wl.find(w=>!/5/.test(w.X_TP_Band||''))||wl[0]||{}).SSID||''));const w5=wl.find(w=>/5/.test(w.X_TP_Band||''));if(w5)emit('S5='+(w5.SSID||''));
+ emit('LAN='+((lan[0]||{}).IPInterfaceIPAddress||''));emit('WAN='+(ppp.some(p=>p.enable==='1')?'pppoe':'dhcp'));emit('KIND=tplink');
+ if(plan.op==='info'){emit('END=1');return 0}
+ const p=plan.c;const step=async(title,acts,need)=>{const r=await tplAct(T,acts);if(r.ok){emit('OK '+title);return true}emit('!! '+title+' — الراوتر رفض (كود '+r.rc+')');if(need)throw 'ERR|'+title+' اترفض (كود '+r.rc+')';return false};
+ const setAttrs=(oid,stack,attrs)=>[TPL.SET,oid,stack,'0,0,0,0,0,0',attrs];
+ if(p.s24||p.s5){sec('📶 ضبط الواي فاي');
+  for(const w of wl){const is5=/5/.test(w.X_TP_Band||'');const ss=is5?p.s5:p.s24;if(!ss){emit('ℹ تخطي '+(is5?'5G':'2.4G'));continue}
+   const at=['Enable=1','SSID='+ss];
+   if(p.key)at.push('BeaconType=11i','IEEE11iAuthenticationMode=PSKAuthentication','IEEE11iEncryptionModes=AESEncryption','X_TP_PreSharedKey='+p.key);else at.push('BeaconType=Basic','BasicEncryptionModes=None');
+   emit('$ LAN_WLAN ['+w.__stack+'] SSID='+ss+' • '+(p.key?'WPA2-AES':'مفتوحة'));
+   await step('واي فاي '+(is5?'5G':'2.4G'),[setAttrs('LAN_WLAN',w.__stack,at)],true)}}
+ if(p.v6off){sec('🛡 إغلاق IPv6');const all=[...ppp,...ipc].filter(o=>'X_TP_IPv6Enabled' in o);
+  if(!all.length)emit('ℹ الراوتر مبيعرضش إعداد IPv6 على الاتصالات');
+  for(const o of all){emit('$ '+(ppp.includes(o)?'WAN_PPP_CONN':'WAN_IP_CONN')+' ['+o.__stack+'] X_TP_IPv6Enabled=0');await step('IPv6 مقفول ['+o.__stack+']',[setAttrs(ppp.includes(o)?'WAN_PPP_CONN':'WAN_IP_CONN',o.__stack,['X_TP_IPv6Enabled=0'])],false)}}
+ if(p.puser){sec('🌍 ضبط البرودباند (PPPoE): '+p.puser);
+  if(!ppp.length)throw 'ERR|الراوتر مفيهوش اتصال PPPoE متعرّف — اختار PPPoE مرة واحدة من صفحة الراوتر وارجع جرب';
+  const t=ppp[0];emit('$ WAN_PPP_CONN ['+t.__stack+'] enable=1 username='+p.puser+' password=********');
+  await step('PPPoE',[setAttrs('WAN_PPP_CONN',t.__stack,['enable=1','username='+p.puser,'password='+p.ppass])],true);
+  for(const o of ipc.filter(o=>o.enable==='1')){emit('$ WAN_IP_CONN ['+o.__stack+'] enable=0');await step('قفل Dynamic IP ['+o.__stack+']',[setAttrs('WAN_IP_CONN',o.__stack,['enable=0'])],false)}}
+ sec('✅ التأكد من الحفظ');
+ const vr=await tplAct(T,[[TPL.GL,'LAN_WLAN'],[TPL.GL,'WAN_PPP_CONN']]);let bad=0;
+ tplList(vr.res['0']).forEach(w=>{const is5=/5/.test(w.X_TP_Band||'');const want=is5?p.s5:p.s24;if(want){if(w.SSID===want)emit('OK SSID '+(is5?'5G':'2.4G')+' = '+want);else{emit('!! SSID '+(is5?'5G':'2.4G')+' لسه '+w.SSID);bad++}}});
+ if(p.puser){const t=tplList(vr.res['1'])[0]||{};if(t.username===p.puser&&t.enable==='1')emit('OK PPPoE = '+p.puser);else{emit('!! PPPoE متحفظش ('+(t.username||'-')+')');bad++}}
+ if(bad)throw 'ERR|'+bad+' إعداد متحفظش — شوف الطرفية';
+ if(p.npass&&p.npass!==curPass){sec('🔑 باسورد صفحة الراوتر');
+  if(await step('باسورد الإدارة',[[TPL.CGI,'/cgi/auth','0,0,0,0,0,0','0,0,0,0,0,0',['name='+c.user,'oldPwd='+curPass,'pwd='+p.npass]]],false)){
+   emit('>> دخول تاني بالباسورد الجديد');try{T=await tplLogin(c.host,c.user,p.npass,emit)}catch(e){emit('!! الدخول بالباسورد الجديد مانفعش: '+e)}}}
+ if(p.lan){sec('🌐 آي بي LAN: '+p.lan);const l=lan[0];
+  if(!l)emit('!! مش لاقي LAN_IP_INTF — الآي بي متغيرش');
+  else{const p3=p.lan.split('.').slice(0,3).join('.');
+   await step('آي بي LAN',[setAttrs('LAN_IP_INTF',l.__stack,['IPInterfaceIPAddress='+p.lan,'IPInterfaceSubnetMask=255.255.255.0']),setAttrs('LAN_HOST_CFG','1,0,0,0,0,0',['minAddress='+p3+'.100','maxAddress='+p3+'.199'])],false)}}
+ emit('@@MS_DONE@@');
+ if(p.reboot){sec('🔁 ريستارت الراوتر');try{await tplAct(T,[[TPL.OP,'ACT_REBOOT']]);emit('OK أمر الريستارت اتبعت')}catch(e){emit('ℹ الراوتر قفل الاتصال (طبيعي مع الريستارت)')}}
+ return 0}
+
+/* =================== Ubiquiti airOS over the web (HTTPS/HTTP: login.cgi → cfg.cgi → system.cgi → apply.cgi) =================== */
+function ubntCfgEdit(text,c,emit){let L=String(text).replace(/\r/g,'').split('\n').filter((l,i,a)=>l!==''||i<a.length-1);
+ const setk=(k,v)=>{let f=false;L=L.filter(l=>{if(l.indexOf(k+'=')===0){if(f)return false;f=true;return true}return true});
+  const i=L.findIndex(l=>l.indexOf(k+'=')===0);if(i>=0)L[i]=k+'='+v;else L.push(k+'='+v);emit&&emit('$ '+k+'='+(/psk|key/i.test(k)?'********':v))};
+ const delk=k=>{L=L.filter(l=>l.indexOf(k+'=')!==0)};
+ setk('radio.1.mode',c.mode==='ap'?'master':'managed');setk('wireless.1.ssid',c.ssid);setk('aaa.1.ssid',c.ssid);
+ setk('wireless.1.wds.status','enabled');setk('wireless.1.hide_ssid','disabled');
+ if(c.mode==='sta'&&c.bssid)setk('wireless.1.ap',c.bssid.toUpperCase());else delk('wireless.1.ap');
+ if(c.mode==='ap')setk('radio.1.freq',c.freq||'0');
+ setk('radio.1.chanbw',c.bw);if(c.txp)setk('radio.1.txpower',c.txp);
+ if(c.compl){setk('radio.1.countrycode','511');setk('radio.countrycode','511')}
+ if(c.mode==='ap'){setk('radio.1.polling',c.noAirmax?'disabled':'enabled');setk('wireless.1.polling',c.noAirmax?'disabled':'enabled')}
+ if(c.key){if(c.mode==='ap'){setk('wpasupplicant.status','disabled');setk('aaa.status','enabled');setk('aaa.1.status','enabled');setk('aaa.1.devname','ath0');setk('aaa.1.br.devname','br0');setk('aaa.1.driver','madwifi');
+   setk('aaa.1.wpa','2');setk('aaa.1.wpa.1.pairwise','CCMP');setk('aaa.1.wpa.key.1.mgmt','WPA-PSK');setk('aaa.1.wpa.psk',c.key);setk('wireless.1.security.type','wpa2aes')}
+  else{setk('aaa.status','disabled');setk('wpasupplicant.status','enabled');setk('wpasupplicant.device.1.status','enabled');setk('wpasupplicant.device.1.devname','ath0');setk('wpasupplicant.device.1.driver','madwifi');setk('wpasupplicant.device.1.profile','AUTO');
+   setk('wpasupplicant.profile.1.name','AUTO');setk('wpasupplicant.profile.1.network.1.ssid',c.ssid);setk('wpasupplicant.profile.1.network.1.psk',c.key);
+   setk('wpasupplicant.profile.1.network.1.key_mgmt.1.name','WPA-PSK');setk('wpasupplicant.profile.1.network.1.pairwise.1.name','CCMP');setk('wpasupplicant.profile.1.network.1.proto.1.name','RSN');setk('wireless.1.security.type','wpa2aes')}}
+ else{setk('aaa.status','disabled');setk('aaa.1.status','disabled');setk('wpasupplicant.status','disabled');setk('wireless.1.security.type','none')}
+ if(c.ip){let N=null;for(const dn of ['br0','ath0']){const l=L.find(l=>new RegExp('^netconf\\.(\\d+)\\.devname='+dn+'$').test(l));if(l){N=l.match(/^netconf\.(\d+)\./)[1];break}}
+  if(N!=null){setk('netconf.'+N+'.ip',c.ip);setk('netconf.'+N+'.netmask',c.mask);setk('netconf.'+N+'.status','enabled');setk('netconf.'+N+'.up','enabled')}else emit&&emit('!! مش لاقي واجهة br0 — الآي بي متغيرش');
+  setk('dhcpc.status','disabled');setk('dhcpc.1.status','disabled')}
+ if(c.gw){setk('route.status','enabled');setk('route.1.status','enabled');setk('route.1.ip','0.0.0.0');setk('route.1.netmask','0');setk('route.1.gateway',c.gw);setk('route.1.devname','br0')}
+ if(c.dns){setk('resolv.status','enabled');setk('resolv.nameserver.status','enabled');setk('resolv.nameserver.1.status','enabled');setk('resolv.nameserver.1.ip',c.dns)}
+ if(c.name){setk('resolv.host.1.status','enabled');setk('resolv.host.1.name',c.name)}
+ return L.join('\n')+'\n'}
+async function ubntWebLogin(c,emit){let S=null,last='';
+ for(const pr of ['https','http']){const s=new WSess(pr+'://'+c.host);const r=await s.req('GET','/',{timeout:8000});if(r.err){last=r.err;continue}S=s;break}
+ if(!S)throw last||'TIMEOUT|web';
+ emit&&emit('OK صفحة الجهاز ردت ('+S.base.split(':')[0].toUpperCase()+')');
+ const mp=multipart([['uri','/'],['username',c.user],['password',c.pass],['country','56'],['ui_language','en_US'],['lang_changed','no']]);
+ let r=await S.req('POST','/login.cgi',{headers:{'Content-Type':mp.type,'Referer':S.base+'/login.cgi'},body:mp.body});
+ if(r.err)throw r.err;
+ r=await S.req('GET','/cfg.cgi');if(r.err)throw r.err;
+ if(r.status!==200||!/radio\.1\.|wireless\.1\./.test(r.text)){if(/login/i.test(r.text)||r.status===302||r.status===401)throw 'AUTH|airOS';throw 'ERR|الصفحة مش airOS 6 (مفيش cfg.cgi) — airOS 8 لسه مش مدعوم من الويب'}
+ return{S,cfg:r.text}}
+async function ubntWebRun(c,plan,emit){const sec=t=>{emit('');emit('== '+t)};
+ sec('🔐 الدخول على صفحة airOS');const {S,cfg}=await ubntWebLogin(c,emit);emit('@@sys connected');emit('OK اتقرا ملف الإعدادات ('+cfg.split('\n').length+' سطر)');
+ if(plan.op==='info'){const g=k=>((cfg.match(new RegExp('^'+k.replace(/\./g,'\\.')+'=(.*)$','m'))||[])[1]||'');
+  emit('K=radio.1.mode|'+g('radio.1.mode'));emit('K=wireless.1.ssid|'+g('wireless.1.ssid'));emit('HOST='+g('resolv.host.1.name'));
+  const N=((cfg.match(/^netconf\.(\d+)\.devname=br0$/m)||[])[1]);emit('BRIP='+(N?g('netconf.'+N+'.ip'):''));emit('MODEL=airOS (ويب)');emit('END=1');return 0}
+ sec('✏️ تعديل الإعدادات');const nc=ubntCfgEdit(cfg,plan.c,emit);
+ sec('⬆️ رفع الإعدادات الجديدة (/system.cgi)');
+ const mp=multipart([['cfgfile',nc,'system.cfg'],['cfgupload','Upload'],['action','cfgupload']]);
+ let r=await S.req('POST','/system.cgi',{headers:{'Content-Type':mp.type,'Referer':S.base+'/system.cgi'},body:mp.body,timeout:30000});
+ if(r.err)throw r.err;if(r.status>=400)throw httpErr(r);
+ r=await S.req('GET','/cfg.cgi');const ok=!r.err&&r.text.includes('wireless.1.ssid='+plan.c.ssid);
+ if(!ok)throw 'ERR|الجهاز ماقبلش ملف الإعدادات (اتأكد من الموديل والسوفت)';
+ emit('OK الجهاز استلم الإعدادات واتأكدت منها');
+ sec('💾 حفظ وتطبيق (/apply.cgi) — الجهاز هيعمل ريستارت');emit('@@MS_DONE@@');
+ r=await S.req('GET','/apply.cgi?testmode=&_='+Date.now(),{headers:{'X-Requested-With':'XMLHttpRequest','Referer':S.base+'/system.cgi'},timeout:15000});
+ emit(r.err?'ℹ الجهاز قفل الاتصال (طبيعي مع الريستارت)':'OK apply.cgi رد '+r.status);
+ return 0}
+
+
+/* =================== v3.2: towers, auto PC bridge, random SSID, channel tags =================== */
+function rndName(){const w=['Fast','Net','Speed','Max','Pro','Sky','Star','Zone','Wave','Link'];return w[Math.random()*w.length|0]+'_'+(1000+(Math.random()*9000|0))}
+$$('.rnd[data-rnd]').forEach(b=>b.onclick=e=>{e.preventDefault();const i=$('#'+b.dataset.rnd);i.value=rndName();i.dispatchEvent(new Event('input'))});
+let utowers=load('utowers',[]);
+function renderTowers(){$('#utCount').textContent=utowers.length;
+ $('#utList').innerHTML=utowers.length?utowers.map((t,i)=>'<div class="hist"><span><b>'+esc(t.name)+'</b> • '+(t.mode==='ap'?'إرسال':'استقبال')+' • <span class="ltr c5">'+esc(t.ssid)+'</span>'+(t.bssid?' • <span class="ltr">'+esc(t.bssid)+'</span>':'')+(t.mode==='ap'?' • '+(t.freq==='0'?'Auto':esc(t.freq)):'')+'</span><span><button class="ib cy" data-ut="'+i+'">تطبيق</button> <button class="ib rd" data-utd="'+i+'">✕</button></span></div>').join(''):'<div class="empty">لسه مفيش أبراج محفوظة.</div>';
+ $$('#utList [data-ut]').forEach(b=>b.onclick=()=>{const t=utowers[+b.dataset.ut];const mb=$('#uMode button[data-v="'+t.mode+'"]');if(mb)mb.click();
+  $('#u_ssid').value=t.ssid;$('#u_key').value=t.key||'';$('#u_bssid').value=t.bssid||'';if(t.freq)$('#u_freq').value=t.freq;if(t.bw)$('#u_bw').value=t.bw;saveU();toast('تم تطبيق البرج "'+t.name+'"')});
+ $$('#utList [data-utd]').forEach(b=>b.onclick=()=>{utowers.splice(+b.dataset.utd,1);store('utowers',utowers);renderTowers()})}
+$('#utSave').onclick=()=>{const name=$('#utName').value.trim();const ssid=$('#u_ssid').value.trim();if(!name)return toast('اكتب اسم البرج');if(!ssid)return toast('اكتب الـ SSID الأول');
+ const t={name,mode:stU.mode,ssid,key:$('#u_key').value,bssid:$('#u_bssid').value.trim(),freq:$('#u_freq').value,bw:$('#u_bw').value};
+ const i=utowers.findIndex(x=>x.name===name);if(i>=0)utowers[i]=t;else utowers.push(t);store('utowers',utowers);$('#utName').value='';renderTowers();toast('تم حفظ البرج "'+name+'"')};
+renderTowers();
+$$('#u_freq option').forEach(o=>{const f=+o.value;if(!f)return;const ch=(f-5000)/5;o.textContent=f+' MHz — القناة '+ch+([36,48,157].includes(ch)?' (موصى به)':ch>=149?' (عالي الطاقة)':(ch>=52&&ch<=144)?' (DFS)':'')});
+/* auto PC bridge: router on another range → offer to put the PC card on that range */
+let nicWait=null;const _onNic=window.MS_onNic;window.MS_onNic=(ok,msg)=>{_onNic(ok,msg);if(nicWait){const f=nicWait;nicWait=null;f(ok)}};
+function pickNic(){let nics=[];try{nics=JSON.parse(Native.nics())}catch(e){}
+ nics=nics.filter(n=>!/vmware|virtualbox|vethernet|loopback|hyper-v|bluetooth|tap|tun/i.test(n.name));
+ return nics.find(n=>/ethernet|إيثرنت|local area|اتصال محلي/i.test(n.name))||nics[0]||null}
+function autoBridge(host){return new Promise(res=>{
+ if(!isPC||typeof Native.nicStatic!=='function'||!ipRe.test(host)||reachable(host))return res(false);
+ const n=pickNic();if(!n)return res(false);
+ const last=+host.split('.')[3];const ip=host.split('.').slice(0,3).join('.')+'.'+(last===250?251:250);
+ askConfirm('الجهاز على رينج مختلف',[['🔗','الجهاز','<span class="ltr">'+esc(host)+'</span> مش على نفس رينج الكمبيوتر'],['🖧','كارت الشبكة',esc(n.name)+' <span class="ltr">('+esc(n.cidr||'-')+')</span>'],['🌐','الآي بي اللي هيتحط','<span class="ltr g">'+ip+'</span>'],['🛡','ملحوظة','ويندوز هيطلب صلاحية المسؤول. ترجّعه DHCP من تاب الأجهزة.']],()=>{
+  nicWait=ok=>{if(ok)setTimeout(()=>res(true),2500);else res(false)};Native.nicStatic(n.name,ip,'255.255.255.0');toast('⏳ وافق على رسالة صلاحية المسؤول...')});
+ const cn=$('#cfCancel');const oc=cn.onclick;cn.onclick=()=>{cn.onclick=oc;oc&&oc();res(false)}})}
 
 const UI_VER=+(document.querySelector('meta[name=ui-ver]')||{}).content||0;
 const fmtVer=v=>Math.floor(v/100)+'.'+Math.floor(v%100/10)+'.'+(v%10);
